@@ -230,16 +230,6 @@ View LinkedIn
 
 ## [GitHub projects](https://github.com/nimobenne)
 
-### [WidgetAI](https://github.com/nimobenne/widgetai)
-
-Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
-
-Language: TypeScript · Updated: November 2026
-
-A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · product page
-
-All limits are reserved in Postgres before any model call, and every check fails closed. md. Without DATABASEURL it uses an in-memory store. example). Built by Nimo Benne as a portfolio project. It is added to sites on request; there is no self-service sign-up.
-
 ### [VolleyMaps](https://github.com/nimobenne/volleymaps)
 
 Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
@@ -249,6 +239,16 @@ Language: TypeScript · Updated: November 2026
 VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
 
 Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
+
+### [WidgetAI](https://github.com/nimobenne/widgetai)
+
+Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
+
+Language: TypeScript · Updated: November 2026
+
+A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · product page
+
+All limits are reserved in Postgres before any model call, and every check fails closed. md. Without DATABASEURL it uses an in-memory store. example). Built by Nimo Benne as a portfolio project. It is added to sites on request; there is no self-service sign-up.
 
 ### [Build-Readiness Dashboard for InvenTree](https://github.com/nimobenne/inventree-build-readiness)
 
