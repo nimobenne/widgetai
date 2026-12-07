@@ -230,6 +230,16 @@ View LinkedIn
 
 ## [GitHub projects](https://github.com/nimobenne)
 
+### [AI-Run Satellite Cybersecurity Testbed on One Box](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: NASA cFS, OpenC3 COSMOS, Scapy, Zeek, Suricata, Wazuh, Open vSwitch, Grafana, Prometheus, Loki, local LLM (Qwen 3.6 35B), Python
+
+Updated: December 2026
+
+Status: Completed. Demoed live at BEST Defence 2026. You can't attack a real satellite to train or test a security team. A flatsat is a ground copy of a satellite's systems that you can attack safely. Most flatsats are custom lab setups that are hard to copy and move. This testbed runs on one field-deployable box with no cloud. It runs real NASA flight software and a real ground station. One AI picks and launches an attack, sensors try to catch it, and a second AI writes the incident note.
+
 ### [Lead Automation Pipeline](https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline)
 
 Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
@@ -241,14 +251,6 @@ Updated: December 2026
 Status: Built and used in real outreach. Stopped when the company removed access to the contact-data API in July 2026. Outreach to companies in several countries meant the same research for every lead. Is the company a fit? Who should we contact? What is their email? What should the first message say, and in which language? Done by hand, that capped us at a few companies a day. A LangGraph pipeline. Each step does one job:
 
 18 tests, each with the outside APIs mocked.
-
-### [Satellite Cybersecurity Testbed on a Single Edge Node](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
-
-Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
-
-Updated: December 2026
-
-You can't run attacks against a real satellite to test or train security teams. A "flatsat" solves that: it copies a satellite's systems on the ground so you can attack and defend them safely. Most flatsats are custom lab setups that are expensive to copy. This paper shows one approach: a small flatsat that runs on one portable edge-compute node, built only from open-source software, that can detect a real attack on a satellite's command system. Start small.
 
 ### [Self-Hosted RAG Knowledgebase](https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase)
 
@@ -270,16 +272,6 @@ Updated: December 2026
 
 Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide. The finished guides also feed the knowledge base as source documents.
 
-### [VolleyMaps](https://github.com/nimobenne/volleymaps)
-
-Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
-
-Language: TypeScript · Updated: December 2026
-
-VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
-
-Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
-
 ### [WidgetAI](https://github.com/nimobenne/widgetai)
 
 Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
@@ -289,6 +281,16 @@ Language: TypeScript · Updated: December 2026
 A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · product page
 
 All limits are reserved in Postgres before any model call, and every check fails closed. md. Without DATABASEURL it uses an in-memory store. example). Built by Nimo Benne as a portfolio project. It is added to sites on request; there is no self-service sign-up.
+
+### [VolleyMaps](https://github.com/nimobenne/volleymaps)
+
+Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
+
+Language: TypeScript · Updated: December 2026
+
+VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
+
+Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
 
 ### [Build-Readiness Dashboard for InvenTree](https://github.com/nimobenne/inventree-build-readiness)
 
