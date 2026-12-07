@@ -168,6 +168,16 @@ A document template I built from scratch. It matches the brand and is ready to p
 HTML/CSS
 ffmpeg
 
+### [Satellite Cybersecurity Testbed](https://nimobenne.github.io/#projects)
+
+↗
+
+A satellite security lab on one box, running real NASA flight software and a real ground station. One AI picks an attack, sensors try to catch it, and a second AI writes the incident note. I demoed it live at BEST Defence 2026.
+
+NASA cFS
+Suricata
+Local AI
+
 ### [VolleyMaps](https://nimobenne.github.io/#projects)
 
 ↗
