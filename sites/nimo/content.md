@@ -154,7 +154,7 @@ Live
 
 ↗
 
-A knowledge base that runs on a computer with no graphics card (Ollama and AnythingLLM). Halfway through, I had to move it to a new platform because of a bug nobody had fixed.
+A knowledge base that runs on a computer with no graphics card (Ollama and Open WebUI). It answers questions and names the file it used. A bug in the first tool made me switch platforms, then switch back once it was fixed.
 
 Ollama
 Docker
@@ -163,7 +163,7 @@ Docker
 
 ↗
 
-A document template I built from scratch. It matches the brand and is ready to print. I used it for 8 real hardware guides.
+A document template I built from scratch. It matches the brand and is ready to print. Every new hardware service guide now starts from it.
 
 HTML/CSS
 ffmpeg
@@ -230,11 +230,51 @@ View LinkedIn
 
 ## [GitHub projects](https://github.com/nimobenne)
 
+### [Lead Automation Pipeline](https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: Python, LangGraph, Claude API, Tavily search API, Apollo API, pytest
+
+Updated: December 2026
+
+Status: Built and used in real outreach. Stopped when the company removed access to the contact-data API in July 2026. Outreach to companies in several countries meant the same research for every lead. Is the company a fit? Who should we contact? What is their email? What should the first message say, and in which language? Done by hand, that capped us at a few companies a day. A LangGraph pipeline. Each step does one job:
+
+18 tests, each with the outside APIs mocked.
+
+### [Satellite Cybersecurity Testbed on a Single Edge Node](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Updated: December 2026
+
+You can't run attacks against a real satellite to test or train security teams. A "flatsat" solves that: it copies a satellite's systems on the ground so you can attack and defend them safely. Most flatsats are custom lab setups that are expensive to copy. This paper shows one approach: a small flatsat that runs on one portable edge-compute node, built only from open-source software, that can detect a real attack on a satellite's command system. Start small.
+
+### [Self-Hosted RAG Knowledgebase](https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: Ollama, Open WebUI, Docker Compose, Python, Qwen2.5 7B
+
+Updated: December 2026
+
+Status: Running on a self-hosted VM. Product facts and internal workflows (quoting, invoicing, shipping) were spread across many folders. To get an answer you had to know which file to open. The goal was to ask a question and get an answer that names its source. A bug in the first tool. Open WebUI would not search the knowledge collection automatically. It only worked when you attached files by hand to each message. I tried the documented workaround and a clean downgrade, and neither worked.
+
+### [Technical Documentation System](https://github.com/nimobenne/portfolio/tree/main/technical-documentation-system)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: HTML and CSS (print layout), ffmpeg, headless Chromium
+
+Updated: December 2026
+
+Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide. The finished guides also feed the knowledge base as source documents.
+
 ### [VolleyMaps](https://github.com/nimobenne/volleymaps)
 
 Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
 
-Language: TypeScript · Updated: November 2026
+Language: TypeScript · Updated: December 2026
 
 VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
 
@@ -244,7 +284,7 @@ Organizers can submit games and venues through the site. Approved listings appea
 
 Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
 
-Language: TypeScript · Updated: November 2026
+Language: TypeScript · Updated: December 2026
 
 A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · product page
 
@@ -257,54 +297,6 @@ Build-readiness dashboard on top of InvenTree: how many kits can ship today, and
 Language: Python · Updated: September 2026
 
 How many can we ship today, and what is stopping the rest? InvenTree knows every part and every stock level, but answering that one question still meant opening several BOMs and doing arithmetic by hand. This is a small Flask app that answers it on one screen. For each kit assembly it shows how many are buildable from same-day stock, how many more become buildable once a one-day transfer lands, and which single part is the bottleneck on the rest.
-
-### [Lead Automation Pipeline](https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline)
-
-Type: Solo build, shipped and ran in production — Apollo API access was later removed 2026-07-27 (company decision), so it's not running today
-
-Stack: Python, LangGraph, Anthropic Claude API, Tavily search API, Apollo API, pytest
-
-Updated: August 2026
-
-International B2B outreach (across multiple countries and languages) requires the same repeated research cycle per company: is this company a fit, who's the right contact, what's their verified email, and what should the opening message say — before a single email gets sent. Done manually per lead, this doesn't scale past a handful of companies a day.
-
-### [Partner-Facing Technical Documentation System](https://github.com/nimobenne/portfolio/tree/main/technical-documentation-system)
-
-Type: Solo build, in production use
-
-Stack: HTML/CSS (print-optimized), ffmpeg, headless Chromium (PDF verification)
-
-Updated: August 2026
-
-Hardware maintenance and warranty guides for a physical product line existed only as informal notes, if they existed at all. There was no consistent, brand-accurate format for partner-facing documentation, and no repeatable process for turning a hands-on repair procedure into a shippable document. A reusable HTML template system, not a one-off document:
-
-The gold-standard format for all future partner-facing hardware documentation at the company. The same 16-file guide set also became the seed content for a separate RAG knowledgebase project — one build feeding directly into another.
-
-### [Satellite Cybersecurity Testbed (Flatsat) — Solo Systems Build](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
-
-Type: First solo engineering assignment, in progress, July 2026
-
-Stack: NASA cFS (Core Flight System), Proxmox/Scale Computing HCI, Suricata, Zeek, Wazuh SIEM — all open source
-
-Updated: August 2026
-
-Real satellites can't be used for cybersecurity testing or training — they're single-instance, must stay operational, and touching a flight vehicle is not an option. A "flatsat" solves this by replicating satellite subsystems on the ground so researchers can attack, defend, and train against something realistic without risk. Existing flatsats are bespoke, fixed-lab installations, expensive to replicate. The assignment: build one that runs on a single portable edge-compute node, entirely from open-source software, as a general capability demonstration — a working proof, not a slideware pitch.
-
-### [Self-Hosted RAG Knowledgebase](https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase)
-
-Type: Solo build, live and in active use, July 2026 - present
-
-Stack: Ollama, AnythingLLM, Docker Compose, Python, Qwen2.5-7B, nomic-embed-text
-
-Updated: August 2026
-
-A 7-person team's product and process knowledge (hardware specs, quoting/invoicing/shipping workflows) lived scattered across folders. New hires and existing staff had to know which file to open rather than being able to ask a question and get a sourced answer. Proposed and built a searchable, AI-queryable internal knowledgebase to fix it — private, since some of the underlying content is business-sensitive, and low-maintenance, since there's no dedicated IT/ops function.
-
-### [AI Customer Support Chatbot](https://github.com/nimobenne/chatBotAI)
-
-Language: CSS · Updated: January 2026
-
-This project is a web-based AI chatbot that answers customer service questions and escalates to a human when needed.
 
 
 ## [Projects in private repos](https://nimobenne.github.io/#projects)
