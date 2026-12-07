@@ -240,6 +240,16 @@ View LinkedIn
 
 ## [GitHub projects](https://github.com/nimobenne)
 
+### [WidgetAI](https://github.com/nimobenne/widgetai)
+
+Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
+
+Language: TypeScript · Updated: December 2026
+
+A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · product page
+
+All limits are reserved in Postgres before any model call, and every check fails closed. md. Without DATABASEURL it uses an in-memory store. example). Built by Nimo Benne as a portfolio project. It is added to sites on request; there is no self-service sign-up.
+
 ### [AI-Run Satellite Cybersecurity Testbed on One Box](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
 
 Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
@@ -281,16 +291,6 @@ Stack: HTML and CSS (print layout), ffmpeg, headless Chromium
 Updated: December 2026
 
 Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide. The finished guides also feed the knowledge base as source documents.
-
-### [WidgetAI](https://github.com/nimobenne/widgetai)
-
-Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
-
-Language: TypeScript · Updated: December 2026
-
-A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · product page
-
-All limits are reserved in Postgres before any model call, and every check fails closed. md. Without DATABASEURL it uses an in-memory store. example). Built by Nimo Benne as a portfolio project. It is added to sites on request; there is no self-service sign-up.
 
 ### [VolleyMaps](https://github.com/nimobenne/volleymaps)
 
