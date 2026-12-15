@@ -240,6 +240,16 @@ View LinkedIn
 
 ## [GitHub projects](https://github.com/nimobenne)
 
+### [VolleyMaps](https://github.com/nimobenne/volleymaps)
+
+Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
+
+Language: TypeScript · Updated: December 2026
+
+VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
+
+Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
+
 ### [WidgetAI](https://github.com/nimobenne/widgetai)
 
 Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
@@ -291,16 +301,6 @@ Stack: HTML and CSS (print layout), ffmpeg, headless Chromium
 Updated: December 2026
 
 Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide. The finished guides also feed the knowledge base as source documents.
-
-### [VolleyMaps](https://github.com/nimobenne/volleymaps)
-
-Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
-
-Language: TypeScript · Updated: December 2026
-
-VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
-
-Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
 
 ### [Build-Readiness Dashboard for InvenTree](https://github.com/nimobenne/inventree-build-readiness)
 
