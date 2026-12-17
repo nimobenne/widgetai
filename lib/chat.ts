@@ -2,14 +2,14 @@ import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { runAssistant, validateChatInput } from './ai';
 import { getSite } from './sites';
-import { getStore } from './store';
+import { getStore, type DataStore } from './store';
 import { usageInput } from './limits';
 import { verifyWidgetToken } from './widgetToken';
 import { BodyError, originAllowed, readBody, requestHost, widgetJson } from './widgetHttp';
 import { logFailure, requiredEnv, type FailureService } from './observability';
 import type { Site } from './types';
 
-export function createChatHandler(deps = { getStore, runAssistant }) {
+export function createChatHandler(deps: { getStore: () => Pick<DataStore, 'reserveUsage' | 'logQuestion'>; runAssistant: typeof runAssistant } = { getStore, runAssistant }) {
   return async (req: NextRequest) => {
     let site: Site | null = null;
     let service: FailureService = 'request';
@@ -41,7 +41,7 @@ export function createChatHandler(deps = { getStore, runAssistant }) {
       const result = await deps.runAssistant(site, input);
       service = 'db';
       await store.logQuestion(site.siteId, input.message, result.answered);
-      return widgetJson(req, site, { message: result.message, sources: result.sources });
+      return widgetJson(req, site, { message: result.message, sources: result.sources, answered: result.answered });
     } catch (error) {
       if (error instanceof BodyError) return widgetJson(req, site, { message: error.message }, error.status);
       if (error instanceof z.ZodError) return widgetJson(req, site, { message: 'Please send a message of 1 to 500 characters.' }, 400);

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  outputFileTracingIncludes: { '/api/**/*': ['./sites/**/*'] },
+  outputFileTracingIncludes: { '/api/**/*': ['./sites/**/*'], '/admin': ['./sites/*/site.json'] },
   async headers() {
     return [
       {

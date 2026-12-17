@@ -100,7 +100,7 @@
       :host([data-theme="auto"]) .launcher-label { box-shadow: 0 2px 8px #00000030; }
     }
     * { box-sizing: border-box; }
-    button, input { font: inherit; }
+    button, input, textarea { font: inherit; }
     button { cursor: pointer; }
     .container { position: relative; }
     .launcher-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
@@ -211,6 +211,7 @@
       gap: 12px;
     }
     .bubble {
+      flex-shrink: 0;
       max-width: 88%;
       align-self: flex-start;
       background: var(--wa-surface);
@@ -276,6 +277,14 @@
       padding: 8px 12px;
     }
     .input:focus { border-color: var(--wa-focus); }
+    .handoff { width: 100%; flex-shrink: 0; display: grid; gap: 10px; padding: 12px; border: 1px solid var(--wa-border, var(--wa-default-border)); border-radius: 12px; font-size: 13px; }
+    .handoff[hidden] { display: none; }
+    .handoff p { margin: 0; }
+    .handoff label { display: grid; gap: 4px; }
+    .handoff .input { width: 100%; font-size: 16px; }
+    .handoff textarea { resize: vertical; min-height: 72px; max-height: 180px; }
+    .handoff .consent { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+    .consent input { flex: 0 0 auto; margin-top: 3px; }
     .send, .retry {
       border: 0;
       border-radius: 12px;
@@ -710,6 +719,92 @@
     token = (await response.json()).widgetToken;
   }
 
+  function addHandoff(question) {
+    if (config?.handoff !== true) return;
+    const handoff = document.createElement('form');
+    handoff.className = 'handoff';
+    handoff.setAttribute('aria-label', 'Contact the site owner');
+    const heading = document.createElement('p');
+    heading.textContent = "Leave your email and I'll get back to you";
+    handoff.append(heading);
+    function field(text, tag, type, maxLength, required) {
+      const label = document.createElement('label');
+      label.textContent = text;
+      const control = document.createElement(tag);
+      control.className = 'input';
+      if (type) control.type = type;
+      control.maxLength = maxLength;
+      control.required = required;
+      label.append(control);
+      handoff.append(label);
+      return control;
+    }
+    const email = field('Email', 'input', 'email', 254, true);
+    email.autocomplete = 'email';
+    const name = field('Name (optional)', 'input', 'text', 100, false);
+    name.autocomplete = 'name';
+    const message = field('Question', 'textarea', '', 1000, true);
+    message.value = question.slice(0, 1000);
+    const consentLabel = document.createElement('label');
+    consentLabel.className = 'consent';
+    const consent = document.createElement('input');
+    consent.type = 'checkbox';
+    consent.required = true;
+    const consentText = document.createElement('span');
+    consentText.textContent = 'Send my email and question to the site owner. It is not stored.';
+    consentLabel.append(consent, consentText);
+    const submit = document.createElement('button');
+    submit.className = 'retry';
+    submit.type = 'submit';
+    submit.textContent = 'Send to site owner';
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.tabIndex = -1;
+    handoff.append(consentLabel, submit, status);
+    let sending = false;
+    handoff.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (sending || !handoff.reportValidity()) return;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        status.textContent = 'Enter a valid email address.';
+        email.focus();
+        return;
+      }
+      const body = JSON.stringify({ siteId, sessionId, email: email.value.trim(), name: name.value.trim(), message: message.value.trim(), consent: consent.checked });
+      sending = true;
+      const controls = [email, name, message, consent, submit];
+      controls.forEach(control => { control.disabled = true; });
+      handoff.setAttribute('aria-busy', 'true');
+      status.textContent = 'Sending…';
+      try {
+        const post = () => fetch(`${apiBase}/api/widget/handoff`, {
+          method: 'POST', headers: { 'content-type': 'application/json', 'x-widget-token': token }, body
+        });
+        let response = await post();
+        if (response.status === 401) { await refreshToken(); response = await post(); }
+        const result = await response.json();
+        if (response.status === 503) {
+          config.handoff = false;
+          shadow.querySelectorAll('.handoff').forEach(element => { element.hidden = true; });
+          addBubble('The handoff form is unavailable. Please use the site contact link.', 'assistant');
+          return;
+        }
+        if (!response.ok || !result.ok) throw new Error(result.message || 'The message could not be delivered. Please try again.');
+        status.textContent = 'Sent to the site owner. Your details are not stored by WidgetAI.';
+        handoff.replaceChildren(status);
+        status.focus();
+      } catch (error) {
+        status.textContent = error.name === 'TypeError' || error.name === 'SyntaxError'
+          ? 'The message could not be delivered. Please try again.' : error.message;
+      } finally {
+        sending = false;
+        controls.forEach(control => { control.disabled = false; });
+        handoff.setAttribute('aria-busy', 'false');
+      }
+    });
+    messages.append(handoff);
+  }
+
   async function ask(value, refocusAfter = false) {
     const question = value.trim();
     if (!question || busy) return;
@@ -763,6 +858,7 @@
         throw new Error(answer.message || 'Your question could not be sent.');
       } else {
         addBubble(answer.message || 'I could not find an answer on this site.', 'assistant', answer.sources || [], true);
+        if (answer.answered === false) addHandoff(question);
         history.push(
           { role: 'user', content: question },
           { role: 'assistant', content: answer.message || '' },
@@ -816,8 +912,8 @@
     if (mode !== 'launcher' || !panelWrap.classList.contains('open') || event.key !== 'Tab') return;
 
     const focusable = Array.from(frame.querySelectorAll(
-      'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
-    ));
+      'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+    )).filter(element => element.getClientRects().length > 0);
     if (!focusable.length) {
       event.preventDefault();
       frame.focus();

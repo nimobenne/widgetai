@@ -10,7 +10,7 @@ Conversation history comes from the client. Only the last two turns (four user/a
 
 Neon Postgres, accessed with `@neondatabase/serverless`, stores only usage counter rows and question logs. Question rows have `site_id`, the question (at most 500 characters), an `answered` flag, and `created_at`. No conversation history, assistant replies, raw IP addresses, or session IDs are stored in the question table. The answered flag means a factual reply includes a known source; small talk is logged as unanswered. It is not a human accuracy rating. Questions older than 30 days and expired counters are pruned daily. Session counter keys contain a hash of the site and session ID and expire 24 hours after their first admitted request.
 
-There are no bookings, calendar integrations, accounts, billing, email delivery, or admin dashboards.
+There are no bookings, calendar integrations, visitor accounts, billing, or email delivery. Visitors can request a human reply via Telegram. A private, read-only `/admin` page shows usage, question logs and handoff counts.
 
 ## Environment and local setup
 
@@ -27,18 +27,25 @@ Use Node.js 22 or newer (required by the OpenAI SDK). Install with `npm install`
 | `DAILY_MESSAGE_CAP` | Global UTC daily reservation cap, default `60` |
 | `MONTHLY_MESSAGE_CAP` | Global UTC calendar month reservation cap, default `1200` |
 | `CRON_SECRET` | Bearer secret protecting `/api/cron/prune` |
+| `TELEGRAM_BOT_TOKEN` | Server-only Telegram bot token for handoff notifications |
+| `TELEGRAM_CHAT_ID` | Site owner's Telegram destination; both Telegram settings enable the form |
+| `ADMIN_USER` | Private admin username |
+| `ADMIN_PASS` | Private admin password |
+| `HUB_STATS_KEY` | Server-only bearer key for the hub summary; at least 24 characters |
 
 Use separate random values for the signing secret, IP salt, and cron secret. A global cap of `0` blocks all model calls. Invalid caps fail closed. Request failures log fixed error classes, numeric upstream statuses, and safe reason codes such as `openai_401`, `db_timeout`, and `missing_openai_api_key`. Missing required settings are reported on the first request that needs them. Logs never include exception messages, upstream bodies, prompts, IPs, tokens, or session IDs. Without `DATABASE_URL`, development and tests use an in-memory store behind the same interface. Production and Vercel deployments require Postgres and never fall back to memory after an error. Memory counters reset with the local process and are unsuitable for production.
 
 ## Database setup
 
-`db/schema.sql` idempotently creates `usage_counters`, `questions`, and their expiry indexes. Supply `DATABASE_URL` in the process environment and run:
+`db/schema.sql` idempotently creates `usage_counters`, `questions`, `widget_handoff_daily`, `widget_question_daily`, and their expiry indexes. Supply `DATABASE_URL` in the process environment and run:
 
 ```sh
 npm run db:setup
 ```
 
 The standalone scripts read process environment variables; they do not load `.env.local` automatically. Provision the database in the existing Neon `dayfold` project outside this repository workflow. The setup script creates tables and sets existing infinite session counters to expire after 24 hours. Repeating setup does not extend finite expiries.
+
+The same setup command applies schema additions and backfills anonymous question totals from the retained question log without reducing existing totals. Question text is kept for 30 days; anonymous question totals are kept for 90 UTC days. Handoff totals contain only site, UTC day and count and remain available for all-time totals. Days without retained history are zero-filled.
 
 Vercel runs `/api/cron/prune` once daily at `0 0 * * *` (UTC), compatible with Hobby cron frequency. Set `CRON_SECRET` in Vercel so scheduled requests carry `Authorization: Bearer <CRON_SECRET>`. Unauthorized requests cannot prune data.
 
@@ -121,15 +128,26 @@ For example, set `--wa-bg: var(--bg)`, `--wa-text: var(--text)`, `--wa-muted: va
 
 | Route | Request | Response |
 | --- | --- | --- |
-| `GET /api/widget/config?siteId=X` | Allowed Origin | `{siteId,name,greeting,starters,widgetToken}` |
+| `GET /api/widget/config?siteId=X` | Allowed Origin | `{siteId,name,greeting,starters,widgetToken,handoff}` |
 | `POST /api/widget/token/refresh` | `x-widget-token`, JSON `{siteId}` | `{widgetToken}` |
-| `POST /api/chat` | `x-widget-token`, JSON `{siteId,sessionId,message,history?}` | `{message,sources:[{title,url}]}` |
+| `POST /api/chat` | `x-widget-token`, JSON `{siteId,sessionId,message,history?}` | `{message,sources:[{title,url}],answered}` |
+| `POST /api/widget/handoff` | `x-widget-token`, JSON `{siteId,sessionId,email,name?,message,consent:true}` | `{ok:true}` on delivery |
 
 History entries contain `role: "user" | "assistant"` and `content`. Unknown sites return 404, blocked origins 403, and invalid tokens 401. Tokens expire after one hour; refresh accepts up to five minutes of expiry grace. Missing signing secrets block access. Same-origin requests without an Origin header use the request hostname and still require it to be in the site's allowlist.
 
 All widget routes support OPTIONS. An explicit `?siteId=X` checks that site's origin allowlist. Preflights without a site ID accept only origins registered to an existing site, because browsers do not include the POST body in preflights. Every actual POST rechecks the requested site and token. Allowed origins are echoed in CORS response headers. Config responses are not cached.
 
 Rate/cap failures return 429 `{message,limited:true}` with a friendly contact link. Disabled chat and backend/model failures return 503 `{message,limited:true}`. Invalid JSON returns 400; oversized bodies return 413.
+
+### Human handoff and admin
+
+When chat returns `answered:false` and config has `handoff:true`, the widget offers a labeled form with required email and consent, optional name and an editable question. Both Telegram settings are required; otherwise config returns `handoff:false` and handoff requests return 503. Handoff bodies are limited to 8 KB, email to 254 characters, name to 100 and question to 1–1000. Control characters are removed. The endpoint rechecks the same origin allowlist, signed token and session format as chat, but never calls OpenAI or adds handoff text to the question log.
+
+Before sending, Postgres atomically reserves at most 3 handoffs per IP hash across all sites and 20 per site per UTC day. Reservations fail closed. Telegram receives plain text with site ID, name, email, question and page origin only, with a 5-second timeout. Failed deliveries return 502, release their reservations and do not add to the handoff totals. Only successful deliveries increment `widget_handoff_daily`; names, emails and handoff questions are never stored or logged by WidgetAI. A timeout can leave delivery uncertain; a retry may deliver a duplicate.
+
+`/admin` requires `ADMIN_USER`, `ADMIN_PASS` and the existing `WIDGET_SIGNING_SECRET`. Wrong logins wait 1.5 seconds. Its httpOnly, SameSite Strict cookie holds only an expiry and signature, lasts 12 hours, uses Secure in production and becomes invalid when credentials change. Lock clears it. The page has noindex/nofollow, is disallowed in robots and has no sitemap entry or analytics. It loads on open and Refresh only, showing per-site messages and handoffs today / 7 / 30 UTC days, shared global message cap reservations, site handoff cap reservations and the 30-day question log with an unanswered filter. Message totals count logged questions; cap reservations also include failed or rejected attempts.
+
+`GET /api/admin/summary` is the counts-only hub endpoint for site `widgetai`, with goal label `Handoffs`. It requires `Authorization: Bearer <HUB_STATS_KEY>`; missing or short server configuration returns 503, wrong authorization returns 401 `{ok:false}`. Responses use `Cache-Control: no-store` and `X-Robots-Tag: noindex`. The hub's `visits` field counts questions asked (question-log rows), not sessions or distinct days. Conversion is handoffs divided by questions over the last 30 UTC days, as a percent rounded to one decimal. `topSource` is null. The daily series has 90 UTC entries, oldest first, zero-filled; it uses anonymous question totals so text pruning does not erase history.
 
 ## Cost-cap layers
 
