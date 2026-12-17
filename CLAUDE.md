@@ -10,6 +10,8 @@ Next.js App Router + TypeScript on Vercel Hobby (project `chat-bot-widget`, host
 
 ## Rules
 
+- Admin login: 5 failed tries per IP per 15 min (`lib/adminLoginLimit.ts`, in-memory). Security pass 2026-12-17: issue #4.
+
 - Cost must stay hard-capped. Layers: dedicated OpenAI project key with prepaid credit and auto-recharge off; `CHAT_ENABLED` kill switch (anything but `true` = off); per-IP, per-session, daily and monthly caps reserved in Postgres before any OpenAI call; checks fail closed. Never add a path that calls OpenAI before the reservation.
 - Answers come only from the site snapshot. No outside knowledge, no tools.
 - Store no IPs (salted hash only), no session ids in the question log, nothing personal. Never log prompts, tokens or upstream bodies.

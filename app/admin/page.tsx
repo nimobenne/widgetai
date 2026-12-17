@@ -18,7 +18,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <form action={login} className="admin-login">
       <label>Username<input name="user" autoComplete="username" required /></label>
       <label>Password<input name="pass" type="password" autoComplete="current-password" required /></label>
-      {params.error && <p role="alert">Wrong username or password, or admin is unavailable.</p>}
+      {params.error && <p role="alert">{params.error === 'limited' ? 'Too many tries, wait 15 minutes.' : 'Wrong username or password, or admin is unavailable.'}</p>}
       <button type="submit">Log in</button>
     </form>
   </main>;

@@ -1,12 +1,16 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { setTimeout } from 'node:timers/promises';
 import { ADMIN_COOKIE, credentialsOk, newAdminSession } from '@/lib/adminAuth';
+import { isAdminLoginLimited, recordAdminLoginFailure } from '@/lib/adminLoginLimit';
 
 export async function login(form: FormData) {
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  if (isAdminLoginLimited(ip)) redirect('/admin?error=limited');
   if (!credentialsOk(String(form.get('user') ?? ''), String(form.get('pass') ?? ''))) {
+    recordAdminLoginFailure(ip);
     await setTimeout(1500);
     redirect('/admin?error=1');
   }

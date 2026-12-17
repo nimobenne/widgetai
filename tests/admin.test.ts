@@ -6,6 +6,7 @@ import { createSummaryHandler } from '../lib/adminStats';
 import { MemoryStore } from '../lib/store';
 import { createRequire } from 'node:module';
 import { login, logout } from '../app/admin/actions';
+import { isAdminLoginLimited, recordAdminLoginFailure } from '../lib/adminLoginLimit';
 
 const require = createRequire(import.meta.url);
 
@@ -32,6 +33,16 @@ test('admin sessions are signed, expire, bind to credentials, and never contain 
   delete process.env.ADMIN_USER;
   assert.equal(credentialsOk('', 'replacement-test-password'), false);
   assert.equal(verifyAdminSession(session.value), false);
+});
+
+test('admin login limit blocks after five failures in a rolling 15-minute window', () => {
+  const base = Date.now();
+  const ip = `admin-limit-test-${base}`;
+  assert.equal(isAdminLoginLimited(ip, base), false);
+  for (let i = 0; i < 5; i++) recordAdminLoginFailure(ip, base + i);
+  assert.equal(isAdminLoginLimited(ip, base + 5), true);
+  assert.equal(isAdminLoginLimited(ip, base + 15 * 60 * 1000 - 1), true);
+  assert.equal(isAdminLoginLimited(ip, base + 15 * 60 * 1000 + 4), false);
 });
 
 test('summary rejects missing/short configuration and incorrect keys without touching the DB', async () => {
@@ -125,6 +136,7 @@ test('wrong admin credentials wait 1.5 seconds; login sets a private cookie and 
   const nextHeaders = require('next/headers') as typeof import('next/headers');
   const written: any[][] = [];
   const deleted: any[] = [];
+  t.mock.method(nextHeaders, 'headers', async () => new Headers({ 'x-forwarded-for': 'admin-action-test-ip' }));
   t.mock.method(nextHeaders, 'cookies', async () => ({ set: (...args: any[]) => written.push(args), delete: (value: any) => deleted.push(value) }) as any);
   const form = new FormData();
   form.set('user', 'test-admin');
