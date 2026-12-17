@@ -1,0 +1,18 @@
+.admin { padding-top: 48px; padding-bottom: 64px; }
+.admin h1 { font-size: 36px; margin: 0; }
+.admin h2 { font-size: 24px; }
+.admin small { font-size: 14px; font-weight: normal; }
+.admin-head, .admin-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.admin-login { display: grid; gap: 20px; max-width: 360px; margin-top: 32px; }
+.admin-login label { display: grid; gap: 6px; }
+.admin button, .admin-login input { font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.admin button { cursor: pointer; }
+.admin-login input { min-width: 0; width: 100%; }
+.admin input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.admin-site { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+.admin-table { overflow-x: auto; }
+.admin table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.admin caption { text-align: left; font-weight: bold; padding: 12px 0; }
+.admin th, .admin td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.admin-question { width: 65%; min-width: 160px; overflow-wrap: anywhere; white-space: pre-wrap; }
+@media (max-width: 480px) { .admin h1 { font-size: 28px; } .admin th, .admin td { padding: 8px 4px; } }

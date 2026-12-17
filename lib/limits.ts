@@ -12,14 +12,20 @@ function cap(name: 'DAILY_MESSAGE_CAP' | 'MONTHLY_MESSAGE_CAP', fallback: number
 }
 
 export function usageInput(headers: Headers, siteId: string, sessionId: string): UsageInput {
+  return {
+    ipHash: ipHash(headers),
+    sessionHash: createHash('sha256').update(JSON.stringify([siteId, sessionId])).digest('hex'),
+    ...messageCaps()
+  };
+}
+
+export function messageCaps() {
+  return { dailyCap: cap('DAILY_MESSAGE_CAP', 60), monthlyCap: cap('MONTHLY_MESSAGE_CAP', 1200) };
+}
+
+export function ipHash(headers: Headers): string {
   const salt = requiredEnv('IP_SALT');
   const ip = ['x-vercel-forwarded-for', 'x-real-ip', 'x-forwarded-for']
     .map(name => headers.get(name)?.split(',')[0].trim()).find(Boolean) || 'unknown';
-  const hash = (value: string) => createHash('sha256').update(value).digest('hex');
-  return {
-    ipHash: hash(`${ip}${salt}`),
-    sessionHash: hash(JSON.stringify([siteId, sessionId])),
-    dailyCap: cap('DAILY_MESSAGE_CAP', 60),
-    monthlyCap: cap('MONTHLY_MESSAGE_CAP', 1200)
-  };
+  return createHash('sha256').update(`${ip}${salt}`).digest('hex');
 }

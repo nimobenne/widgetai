@@ -35,8 +35,8 @@ export class BodyError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-export async function readBody(req: NextRequest): Promise<unknown> {
-  if (Number(req.headers.get('content-length')) > 4096) throw new BodyError(413, 'Request is too large');
+export async function readBody(req: NextRequest, maxBytes = 4096): Promise<unknown> {
+  if (Number(req.headers.get('content-length')) > maxBytes) throw new BodyError(413, 'Request is too large');
   const reader = req.body?.getReader();
   if (!reader) throw new BodyError(400, 'JSON body required');
   const chunks: Uint8Array[] = [];
@@ -46,7 +46,7 @@ export async function readBody(req: NextRequest): Promise<unknown> {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 4096) { await reader.cancel(); throw new BodyError(413, 'Request is too large'); }
+      if (size > maxBytes) { await reader.cancel(); throw new BodyError(413, 'Request is too large'); }
       chunks.push(value);
     }
   } finally { reader.releaseLock(); }

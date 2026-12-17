@@ -51,7 +51,7 @@ test('chat reserves before model call and stores only the question fields', asyn
   const h = harness();
   const response = await h.handler(request());
   assert.equal(response.status, 200);
-  assert.deepEqual(Object.keys(await response.json()).sort(), ['message', 'sources']);
+  assert.deepEqual(Object.keys(await response.json()).sort(), ['answered', 'message', 'sources']);
   assert.equal(response.headers.get('access-control-allow-origin'), 'https://nimobenne.github.io');
   assert.equal(h.modelCalls(), 1);
   assert.equal(h.store.questions[0].question, payload.message);
@@ -144,7 +144,7 @@ test('config contract, same-host allowlist, refresh authentication and preflight
   const response = await config(new NextRequest(url, { headers }));
   assert.equal(response.status, 200);
   const body = await response.json();
-  assert.deepEqual(Object.keys(body).sort(), ['greeting', 'name', 'siteId', 'starters', 'widgetToken']);
+  assert.deepEqual(Object.keys(body).sort(), ['greeting', 'handoff', 'name', 'siteId', 'starters', 'widgetToken']);
   assert.equal(body.starters.length, 3);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal((await config(new NextRequest(url, { headers: { origin: 'https://chat-bot-widget-two.vercel.app' } }))).status, 403);
