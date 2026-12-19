@@ -63,7 +63,7 @@
       --wa-surface: #eeefeb;
       --wa-head: #f0f0ec;
       --wa-accent: ${accent};
-      --wa-accent-fg: #ffffff;
+      --wa-accent-fg: #fbf8f3;
       --wa-link: var(--wa-accent);
       --wa-focus: var(--wa-accent);
       --wa-default-shadow: 0 16px 48px #20221b24;
@@ -127,10 +127,10 @@
       box-shadow: 0 5px 18px #20221b38;
       display: grid;
       place-items: center;
-      transition: transform 160ms ease, box-shadow 160ms ease;
+      transition: transform 160ms cubic-bezier(.16,1,.3,1);
     }
     .launcher { position: relative; }
-    .launcher svg { position: absolute; width: 25px; height: 25px; transition: opacity 150ms ease, transform 150ms ease; }
+    .launcher svg { position: absolute; width: 25px; height: 25px; transition: opacity 150ms cubic-bezier(.16,1,.3,1), transform 150ms cubic-bezier(.16,1,.3,1); }
     .launcher .icon-close { opacity: 0; transform: rotate(-45deg) scale(.8); }
     .launcher[aria-expanded="true"] .icon-chat { opacity: 0; transform: rotate(45deg) scale(.8); }
     .launcher[aria-expanded="true"] .icon-close { opacity: 1; transform: rotate(0) scale(1); }
@@ -150,7 +150,7 @@
       line-height: 1.2;
       opacity: 0;
       transform: translateY(4px);
-      transition: opacity 220ms ease, transform 220ms ease;
+      transition: opacity 220ms cubic-bezier(.16,1,.3,1), transform 220ms cubic-bezier(.16,1,.3,1);
     }
     .launcher-label.visible { opacity: 1; transform: translateY(0); }
     .launcher-label[hidden] { display: none; }
@@ -166,9 +166,9 @@
       transform: translateY(8px) scale(.97);
       transform-origin: var(--wa-panel-origin, bottom right);
       pointer-events: none;
-      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+      transition: opacity 180ms cubic-bezier(.16,1,.3,1), transform 180ms cubic-bezier(.16,1,.3,1);
     }
-    .panel-wrap.open { visibility: visible; opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; transition: opacity 180ms ease, transform 180ms ease, visibility 0s; }
+    .panel-wrap.open { visibility: visible; opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; transition: opacity 180ms cubic-bezier(.16,1,.3,1), transform 180ms cubic-bezier(.16,1,.3,1); }
     .head {
       padding: 12px 16px;
       border-bottom: 1px solid var(--wa-border, var(--wa-default-border));
@@ -180,7 +180,7 @@
     }
     .heading { min-width: 0; }
     .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 700; }
-    .subtitle { margin-top: 0; color: var(--wa-muted, var(--wa-default-muted)); font-size: 11px; line-height: 1.35; }
+    .subtitle { margin-top: 0; color: var(--wa-muted, var(--wa-default-muted)); font-size: 12px; line-height: 1.35; }
     .close {
       flex: 0 0 auto;
       background: transparent;
@@ -242,7 +242,7 @@
       border-radius: 999px;
       padding: 4px 8px;
       color: var(--wa-muted, var(--wa-default-muted));
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.25;
       text-decoration: none;
     }
@@ -298,9 +298,9 @@
     .send:disabled { cursor: wait; }
     .send[aria-busy="true"] svg { opacity: .48; }
     .send-spinner { position: absolute; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: wa-spin 800ms linear infinite; }
-    .counter { text-align: right; color: var(--wa-muted, var(--wa-default-muted)); font-size: 11px; height: 16px; }
+    .counter { text-align: right; color: var(--wa-muted, var(--wa-default-muted)); font-size: 12px; height: 16px; }
     .counter.hidden { visibility: hidden; }
-    .footer { text-align: center; color: var(--wa-muted, var(--wa-default-muted)); font-size: 10px; padding: 0 8px 2px; }
+    .footer { text-align: center; color: var(--wa-muted, var(--wa-default-muted)); font-size: 12px; padding: 0 8px 2px; }
     .footer a { color: inherit; }
     .inline { width: min(100%, 420px); height: 560px; }
     .inline .panel-wrap { display: block !important; height: 100%; margin: 0; position: static; visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
