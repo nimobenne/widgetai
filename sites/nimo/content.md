@@ -16,8 +16,6 @@ LinkedIn
 
 GitHub
 
-Experience
-
 ## [Where I've worked](https://nimobenne.github.io/#experience)
 
 
@@ -58,8 +56,6 @@ Mar 2022 – Mar 2023
 
 Contract
 
-Credentials
-
 ## [Degree, certificates, medals](https://nimobenne.github.io/#credentials)
 
 Education
@@ -93,8 +89,6 @@ Canada West 2nd Team All-Star and Team MVP
 Canada West Rookie of the Year (Thompson Rivers University)
 
 Netherlands U20 European Championships
-
-Projects
 
 ## [Things I've built](https://nimobenne.github.io/#projects)
 
@@ -188,8 +182,6 @@ Next.js
 MapLibre
 Live
 
-About
-
 ## [A bit about me](https://nimobenne.github.io/#about)
 
 I work in technical sales. My computer science degree is only the start. I taught myself AI tools, running AI on my own computers, and search systems, because this field moves faster than any class. When something at work is slow, I would rather build a fix than ask someone else to.
@@ -213,8 +205,6 @@ Stack
 Python · TypeScript · Next.js · LangGraph · Claude API · Docker · Supabase · Vercel
 
 Baden Volleys SSC Karlsruhe, Bundesliga 2025-26
-
-Contact
 
 ## [Get in touch](https://nimobenne.github.io/#contact)
 
