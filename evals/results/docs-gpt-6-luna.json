@@ -6,9 +6,9 @@
   "rightAnswer": "43/50",
   "rightSource": "44/50",
   "rightRefusal": "5/5",
-  "costPerQuestion": 0.000122,
-  "p50Ms": 1272,
-  "p95Ms": 1698
+  "costPerQuestion": 0.000096,
+  "p50Ms": 1340,
+  "p95Ms": 2751
  },
  "rows": [
   {
@@ -24,8 +24,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1660,
-   "answer": "Yes. InvenTree can automatically mark individual stock items as expired after their expiry date, once stock expiry is enabled. [Stock Expiry](https://docs.inventree.org/en/stable/stock/expiry/#stock-expiry)",
+   "ms": 1912,
+   "answer": "Yes. InvenTree can automatically mark individual stock items as expired after their expiry date, but stock expiry is disabled by default and must be enabled in settings. [Stock Expiry](https://docs.inventree.org/en/stable/stock/expiry/#stock-expiry)",
    "sources": [
     "https://docs.inventree.org/en/stable/stock/expiry/#stock-expiry"
    ]
@@ -44,7 +44,7 @@
    "pass": false,
    "facts": false,
    "refusal": null,
-   "ms": 1232,
+   "ms": 1326,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -61,7 +61,7 @@
    "pass": false,
    "facts": false,
    "refusal": null,
-   "ms": 1991,
+   "ms": 1317,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -83,7 +83,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1128,
+   "ms": 1523,
    "answer": "All users linked to the owning group can edit the stock location. [Owner: Group vs User](https://docs.inventree.org/en/stable/stock/owner/#owner-group-vs-user)",
    "sources": [
     "https://docs.inventree.org/en/stable/stock/owner/#owner-group-vs-user"
@@ -98,13 +98,15 @@
      "serial"
     ]
    ],
-   "source": false,
-   "pass": false,
-   "facts": false,
+   "source": true,
+   "pass": true,
+   "facts": true,
    "refusal": null,
-   "ms": 1196,
-   "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
-   "sources": []
+   "ms": 1378,
+   "answer": "Serialized stock items cannot be merged. The merge rules explicitly exclude serialized items. [Stock Adjustments: Merge Stock](https://docs.inventree.org/en/stable/stock/adjust/#merge-stock)",
+   "sources": [
+    "https://docs.inventree.org/en/stable/stock/adjust/#merge-stock"
+   ]
   },
   {
    "id": "d06",
@@ -119,7 +121,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1619,
+   "ms": 2751,
    "answer": "70 units are available (100 in stock − 30 allocated). [Stock Availability: Available](https://docs.inventree.org/en/stable/stock/availability/#available)",
    "sources": [
     "https://docs.inventree.org/en/stable/stock/availability/#available"
@@ -141,8 +143,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1472,
-   "answer": "When enabled, a stock item is automatically deleted if its quantity reaches zero. [Stock Availability: Delete on Deplete](https://docs.inventree.org/en/stable/stock/availability/#delete-on-deplete)",
+   "ms": 1277,
+   "answer": "When enabled, a stock item is automatically deleted from the system if its quantity reaches zero. [Stock Availability: Delete on Deplete](https://docs.inventree.org/en/stable/stock/availability/#delete-on-deplete)",
    "sources": [
     "https://docs.inventree.org/en/stable/stock/availability/#delete-on-deplete"
    ]
@@ -160,8 +162,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1557,
-   "answer": "Yes. Multiple stock items can share the same batch code, including items from different parts. [Stock Traceability: Batch Codes](https://docs.inventree.org/en/stable/stock/traceability/#batch-codes)",
+   "ms": 1244,
+   "answer": "Yes. Multiple stock items may share the same batch code, including items from different parts. [Stock Traceability: Batch Codes](https://docs.inventree.org/en/stable/stock/traceability/#batch-codes)",
    "sources": [
     "https://docs.inventree.org/en/stable/stock/traceability/#batch-codes"
    ]
@@ -183,8 +185,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1264,
-   "answer": "Yes. Serial numbers do not have to be numeric; they can contain letters. [Stock Traceability: Serial Numbers](https://docs.inventree.org/en/stable/stock/traceability/#serial-numbers)",
+   "ms": 1340,
+   "answer": "Yes. Despite the term “number,” serial numbers are not required to be numeric. [Stock Traceability: Serial Numbers](https://docs.inventree.org/en/stable/stock/traceability/#serial-numbers)",
    "sources": [
     "https://docs.inventree.org/en/stable/stock/traceability/#serial-numbers"
    ]
@@ -204,11 +206,11 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1405,
-   "answer": "You can see this in the stock item’s **History** panel on its **Stock Item Detail** page. Stock tracking records who made each adjustment and when. ([Stock Item History](https://docs.inventree.org/en/stable/stock/tracking/#stock-item-history), [Stock Tracking](https://docs.inventree.org/en/stable/stock/tracking/#stock-tracking))",
+   "ms": 1513,
+   "answer": "You can see who changed a stock item and when in its stock tracking history, shown in the **History** panel on the Stock Item Detail page. Each event records the user and date of the action. [Stock Tracking](https://docs.inventree.org/en/stable/stock/tracking/#stock-tracking) and [Stock Tracking: Stock Item History](https://docs.inventree.org/en/stable/stock/tracking/#stock-item-history)",
    "sources": [
-    "https://docs.inventree.org/en/stable/stock/tracking/#stock-item-history",
-    "https://docs.inventree.org/en/stable/stock/tracking/#stock-tracking"
+    "https://docs.inventree.org/en/stable/stock/tracking/#stock-tracking",
+    "https://docs.inventree.org/en/stable/stock/tracking/#stock-item-history"
    ]
   },
   {
@@ -227,11 +229,10 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1335,
-   "answer": "If you turn off the audit log, **no stock tracking history is recorded**. This applies to all stock tracking events. [Stock Tracking: Viewing Stock Tracking History](https://docs.inventree.org/en/stable/stock/tracking/#viewing-stock-tracking-history) and [Audit Log: Events](https://docs.inventree.org/en/stable/concepts/audit/#events)",
+   "ms": 1352,
+   "answer": "If you turn off the audit log, **no stock tracking history is recorded**. This applies to all stock tracking events. [Stock Tracking: Viewing Stock Tracking History](https://docs.inventree.org/en/stable/stock/tracking/#viewing-stock-tracking-history)",
    "sources": [
-    "https://docs.inventree.org/en/stable/stock/tracking/#viewing-stock-tracking-history",
-    "https://docs.inventree.org/en/stable/concepts/audit/#events"
+    "https://docs.inventree.org/en/stable/stock/tracking/#viewing-stock-tracking-history"
    ]
   },
   {
@@ -250,8 +251,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1546,
-   "answer": "A stocktake record holds the event date, the part being counted, the number of available stock items, the total available stock quantity, and the value range of stock on hand. [Part Stocktake](https://docs.inventree.org/en/stable/part/stocktake/#part-stocktake)",
+   "ms": 1332,
+   "answer": "A stocktake record holds the event date, the part being counted, the number of individual stock items, the total stock quantity, and the total value range of stock on hand. [Part Stocktake](https://docs.inventree.org/en/stable/part/stocktake/#part-stocktake)",
    "sources": [
     "https://docs.inventree.org/en/stable/part/stocktake/#part-stocktake"
    ]
@@ -269,8 +270,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1091,
-   "answer": "A stocktake report is available to download as a CSV file. [Stocktake Reports](https://docs.inventree.org/en/stable/part/stocktake/#stocktake-reports)",
+   "ms": 1285,
+   "answer": "A completed stocktake report is available to download as a CSV file. ([Part Stocktake: Stocktake Reports](https://docs.inventree.org/en/stable/part/stocktake/#stocktake-reports))",
    "sources": [
     "https://docs.inventree.org/en/stable/part/stocktake/#stocktake-reports"
    ]
@@ -291,7 +292,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1152,
+   "ms": 1278,
    "answer": "No. Template parts cannot have revisions, though variant parts can. [Revision Restrictions](https://docs.inventree.org/en/stable/part/revision/#revision-restrictions)",
    "sources": [
     "https://docs.inventree.org/en/stable/part/revision/#revision-restrictions"
@@ -310,8 +311,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1187,
-   "answer": "Open the part’s detail page, select the three-dot actions menu, then choose **Duplicate Part**. In the form, set **Revision Of** to the original part and enter a unique **Revision** number. Submit to create the new revision. [Create a Revision](https://docs.inventree.org/en/stable/part/revision/#create-a-revision)",
+   "ms": 1743,
+   "answer": "Open the part’s detail page, select the three-dot actions menu, then choose **Duplicate Part**. In the form, set **Revision Of** to the original part and enter a unique **Revision** number. Submit the form to create the new revision. [Create a Revision](https://docs.inventree.org/en/stable/part/revision/#create-a-revision)",
    "sources": [
     "https://docs.inventree.org/en/stable/part/revision/#create-a-revision"
    ]
@@ -329,7 +330,7 @@
    "pass": false,
    "facts": false,
    "refusal": null,
-   "ms": 1149,
+   "ms": 1235,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -349,8 +350,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1473,
-   "answer": "No. Virtual parts are hidden from the build order’s required-parts list and do not need to be allocated, though they remain in the BOM and their cost is included in the build total. [Virtual Parts: Build Orders](https://docs.inventree.org/en/stable/part/virtual/#build-orders)",
+   "ms": 1311,
+   "answer": "No. Virtual parts do not need to be allocated during a build; they’re hidden from the build order’s required-parts list, though they remain in the BOM and their cost is included. [Virtual Parts: Build Orders](https://docs.inventree.org/en/stable/part/virtual/#build-orders)",
    "sources": [
     "https://docs.inventree.org/en/stable/part/virtual/#build-orders"
    ]
@@ -368,8 +369,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1182,
-   "answer": "Enter `1-5` to specify serial numbers 1 through 5. [Assign Serial Numbers](https://docs.inventree.org/en/stable/part/trackable/#assign-serial-numbers)",
+   "ms": 1245,
+   "answer": "Enter `1-5` to generate serial numbers 1 through 5. [Assign Serial Numbers](https://docs.inventree.org/en/stable/part/trackable/#assign-serial-numbers)",
    "sources": [
     "https://docs.inventree.org/en/stable/part/trackable/#assign-serial-numbers"
    ]
@@ -387,8 +388,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1450,
-   "answer": "The tilde (`~`) represents the next available serial number. It can also be combined with patterns—for example, `~+2` generates the next three serial numbers. [Assign Serial Numbers](https://docs.inventree.org/en/stable/part/trackable/#assign-serial-numbers) and [Next Value](https://docs.inventree.org/en/stable/stock/traceability/#next-value)",
+   "ms": 1567,
+   "answer": "The tilde (`~`) represents the next available serial number. It can also be combined with patterns to generate a sequence—for example, `~+2` starts at the next available number and includes two more serial numbers. [Assign Serial Numbers](https://docs.inventree.org/en/stable/part/trackable/#assign-serial-numbers) · [Next Value](https://docs.inventree.org/en/stable/stock/traceability/#next-value)",
    "sources": [
     "https://docs.inventree.org/en/stable/part/trackable/#assign-serial-numbers",
     "https://docs.inventree.org/en/stable/stock/traceability/#next-value"
@@ -407,7 +408,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1196,
+   "ms": 1203,
    "answer": "Yes. A template part’s stock includes the stock of all its variants. [Part Templates](https://docs.inventree.org/en/stable/part/template/#part-templates)",
    "sources": [
     "https://docs.inventree.org/en/stable/part/template/#part-templates"
@@ -426,8 +427,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1372,
-   "answer": "Yes. Native Windows installation is not officially supported, but you can run InvenTree on Windows using Docker, or install WSL and follow the Linux installation steps there. ([FAQ: Installing on Windows](https://docs.inventree.org/en/stable/faq/#installing-on-windows), [Setup Introduction: OS Requirements](https://docs.inventree.org/en/stable/start/#os-requirements))",
+   "ms": 1424,
+   "answer": "Yes. Native Windows installation is not officially supported, but you can run InvenTree on Windows using Docker, or install WSL and follow the Linux installation procedure there. [Installing on Windows](https://docs.inventree.org/en/stable/faq/#installing-on-windows) · [OS Requirements](https://docs.inventree.org/en/stable/start/#os-requirements)",
    "sources": [
     "https://docs.inventree.org/en/stable/faq/#installing-on-windows",
     "https://docs.inventree.org/en/stable/start/#os-requirements"
@@ -446,8 +447,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1272,
-   "answer": "Set `INVENTREE_SITE_URL` to your InvenTree site’s URL. The error means this variable has not been specified correctly; it is used as a trusted CSRF origin. See [FAQ: InvenTree Site URL](https://docs.inventree.org/en/stable/faq/#inventree-site-url) and [Server Access configuration](https://docs.inventree.org/en/stable/start/config/#server-access).",
+   "ms": 1287,
+   "answer": "Set `INVENTREE_SITE_URL` to your InvenTree site’s URL. The error indicates it hasn’t been specified correctly; this setting is also used as a trusted CSRF and CORS host. See [FAQ: InvenTree Site URL](https://docs.inventree.org/en/stable/faq/#inventree-site-url) and [Server Access](https://docs.inventree.org/en/stable/start/config/#server-access).",
    "sources": [
     "https://docs.inventree.org/en/stable/faq/#inventree-site-url",
     "https://docs.inventree.org/en/stable/start/config/#server-access"
@@ -469,7 +470,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1054,
+   "ms": 3024,
    "answer": "No. Units are case-sensitive: `kg` is valid, but `KG` is not. [Physical Units: Case Sensitivity](https://docs.inventree.org/en/stable/concepts/units/#case-sensitivity)",
    "sources": [
     "https://docs.inventree.org/en/stable/concepts/units/#case-sensitivity"
@@ -491,8 +492,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1517,
-   "answer": "No. Compound measurements such as `3'6\"` are not supported; feet and inches must be entered separately. [Physical Units: Feet and Inches](https://docs.inventree.org/en/stable/concepts/units/#feet-and-inches)",
+   "ms": 1658,
+   "answer": "No. Compound measurements such as `3'6\"` are not supported. You can use feet or inches separately, such as `3'` or `6\"` ([Physical Units: Feet and Inches](https://docs.inventree.org/en/stable/concepts/units/#feet-and-inches)).",
    "sources": [
     "https://docs.inventree.org/en/stable/concepts/units/#feet-and-inches"
    ]
@@ -506,15 +507,13 @@
      "pint"
     ]
    ],
-   "source": true,
-   "pass": true,
-   "facts": true,
+   "source": false,
+   "pass": false,
+   "facts": false,
    "refusal": null,
-   "ms": 1208,
-   "answer": "The **pint** Python library handles physical units of measure. [Physical Units](https://docs.inventree.org/en/stable/concepts/units/#physical-units)",
-   "sources": [
-    "https://docs.inventree.org/en/stable/concepts/units/#physical-units"
-   ]
+   "ms": 1333,
+   "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
+   "sources": []
   },
   {
    "id": "d26",
@@ -538,7 +537,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1233,
+   "ms": 1258,
    "answer": "Project codes can be assigned to build, purchase, sales, and return orders. For orders with external companies, codes can also be assigned to individual line items. [Assigning to Orders](https://docs.inventree.org/en/stable/concepts/project_codes/#assigning-to-orders)",
    "sources": [
     "https://docs.inventree.org/en/stable/concepts/project_codes/#assigning-to-orders"
@@ -559,7 +558,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1052,
+   "ms": 1150,
    "answer": "No. Project code support is disabled by default. [Enable Project Code Support](https://docs.inventree.org/en/stable/concepts/project_codes/#enable-project-code-support)",
    "sources": [
     "https://docs.inventree.org/en/stable/concepts/project_codes/#enable-project-code-support"
@@ -580,7 +579,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1630,
+   "ms": 3164,
    "answer": "A malicious plugin can access all files available to the server and worker processes, the InvenTree database and its data, and environment variables available to those processes. It may also overwrite or delete server files, bypass security checks, or leak sensitive information.\n\nSources: [Threat Model: Assumed Trust](https://docs.inventree.org/en/stable/concepts/threat_model/#assumed-trust) · [Threat Model: Possible Attack Vectors](https://docs.inventree.org/en/stable/concepts/threat_model/#possible-attack-vectors)",
    "sources": [
     "https://docs.inventree.org/en/stable/concepts/threat_model/#assumed-trust",
@@ -602,8 +601,8 @@
    "pass": false,
    "facts": false,
    "refusal": null,
-   "ms": 1443,
-   "answer": "The snapshot doesn’t say whether you should expose the server directly to the public internet. It notes that allowing access from any host is not secure and recommends checking your installation’s security posture. See [Server Access](https://docs.inventree.org/en/stable/start/config/#server-access) and [Check your security posture](https://docs.inventree.org/en/stable/start/bare_prod/#check-your-security-posture).",
+   "ms": 1567,
+   "answer": "The snapshot doesn’t say whether you should expose the server directly to the public internet. It does warn that allowing access from any host is not secure and recommends checking your installation’s security posture. See [Server Access](https://docs.inventree.org/en/stable/start/config/#server-access) and [Check your security posture](https://docs.inventree.org/en/stable/start/bare_prod/#check-your-security-posture).",
    "sources": [
     "https://docs.inventree.org/en/stable/start/config/#server-access",
     "https://docs.inventree.org/en/stable/start/bare_prod/#check-your-security-posture"
@@ -622,8 +621,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 2186,
-   "answer": "Use an **external build order**:\n\n1. Make sure the assembly part is purchaseable, has a Supplier Part linked to the external supplier, and that the supplier is marked as a manufacturer. [Extra Requirements](https://docs.inventree.org/en/stable/manufacturing/external/#extra-requirements)\n2. Create a build order for the assembly and quantity, selecting **External**. [Create Build Order](https://docs.inventree.org/en/stable/manufacturing/external/#create-build-order)\n3. Create a purchase order with that supplier, add the assembly as a line item, and set its **Build Order** field to the external build order. Received items will then be allocated to the build order. [Create Purchase Order](https://docs.inventree.org/en/stable/manufacturing/external/#create-purchase-order) · [Add Items to Purchase Order](https://docs.inventree.org/en/stable/manufacturing/external/#add-items-to-purchase-order)",
+   "ms": 2127,
+   "answer": "Use an **external build order**:\n\n1. Make sure the assembly part is purchaseable and has a Supplier Part linked to the external supplier; mark that supplier as a manufacturer. [Extra Requirements](https://docs.inventree.org/en/stable/manufacturing/external/#extra-requirements)\n2. Create a build order for the assembly and quantity, selecting **External**. [Create Build Order](https://docs.inventree.org/en/stable/manufacturing/external/#create-build-order)\n3. Create a purchase order with that supplier, then add the assembly as an item and select the external build order in the item’s **Build Order** field. Received items will then be allocated to the build order. [Create Purchase Order](https://docs.inventree.org/en/stable/manufacturing/external/#create-purchase-order) · [Add Items to Purchase Order](https://docs.inventree.org/en/stable/manufacturing/external/#add-items-to-purchase-order)",
    "sources": [
     "https://docs.inventree.org/en/stable/manufacturing/external/#extra-requirements",
     "https://docs.inventree.org/en/stable/manufacturing/external/#create-build-order",
@@ -644,7 +643,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1167,
+   "ms": 1282,
    "answer": "For an external build order, the outputs are generated when the linked purchase order items are received. [External Manufacturing: Create Build Order](https://docs.inventree.org/en/stable/manufacturing/external/#create-build-order)",
    "sources": [
     "https://docs.inventree.org/en/stable/manufacturing/external/#create-build-order"
@@ -663,8 +662,8 @@
    "pass": false,
    "facts": false,
    "refusal": null,
-   "ms": 1463,
-   "answer": "The short barcode format is `INV-??x`, where `??` is the model’s two-character code and `x` is its primary key. The snapshot doesn’t specify the exact two-character code for a part, so it doesn’t give the exact barcode for part 10. [Short alphanumeric QR codes](https://docs.inventree.org/en/stable/barcodes/internal/#2-short-alphanumeric-qr-codes)",
+   "ms": 1639,
+   "answer": "The short barcode format is `INV-??x`, where `??` is the part’s two-character model code and `x` is its primary key. The snapshot doesn’t specify the exact code for a part, so it can’t give the exact barcode for part 10. [Short alphanumeric QR Codes](https://docs.inventree.org/en/stable/barcodes/internal/#2-short-alphanumeric-qr-codes)",
    "sources": [
     "https://docs.inventree.org/en/stable/barcodes/internal/#2-short-alphanumeric-qr-codes"
    ]
@@ -682,8 +681,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1256,
-   "answer": "Yes. You can scan the supplier’s existing barcode and link it to the specific stock item, rather than printing an internal barcode. [External Barcodes](https://docs.inventree.org/en/stable/barcodes/external/#external-barcodes)",
+   "ms": 1259,
+   "answer": "Yes. You can scan and link the supplier’s existing barcode to the reel (a stock item) instead of printing an internal barcode. [External Barcodes](https://docs.inventree.org/en/stable/barcodes/external/#external-barcodes)",
    "sources": [
     "https://docs.inventree.org/en/stable/barcodes/external/#external-barcodes"
    ]
@@ -701,8 +700,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1123,
-   "answer": "The `/api/barcode/unlink/` endpoint unlinks a barcode from an item. [External Barcodes: Via the API](https://docs.inventree.org/en/stable/barcodes/external/#via-the-api)",
+   "ms": 1485,
+   "answer": "The `/api/barcode/unlink/` endpoint removes a barcode from an item. [External Barcodes: Via the API](https://docs.inventree.org/en/stable/barcodes/external/#via-the-api)",
    "sources": [
     "https://docs.inventree.org/en/stable/barcodes/external/#via-the-api"
    ]
@@ -726,7 +725,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1204,
+   "ms": 1301,
    "answer": "No. Bulk data uploads are non-reversible, so make a database backup before importing. [Importing Data](https://docs.inventree.org/en/stable/concepts/data_import/#importing-data)",
    "sources": [
     "https://docs.inventree.org/en/stable/concepts/data_import/#importing-data"
@@ -745,8 +744,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1223,
-   "answer": "A user must be a **staff user** and have **change permission** for the model being imported. [Importing Data: Required Permissions](https://docs.inventree.org/en/stable/concepts/data_import/#required-permissions)",
+   "ms": 1300,
+   "answer": "Staff users with the `change` permission for the relevant model are allowed to import data. [Importing Data: Required Permissions](https://docs.inventree.org/en/stable/concepts/data_import/#required-permissions)",
    "sources": [
     "https://docs.inventree.org/en/stable/concepts/data_import/#required-permissions"
    ]
@@ -764,7 +763,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1234,
+   "ms": 1345,
    "answer": "Yes. The app supports multiple server profiles, so you can switch between different InvenTree servers. [Create Server](https://docs.inventree.org/en/stable/app/connect/#create-server)",
    "sources": [
     "https://docs.inventree.org/en/stable/app/connect/#create-server"
@@ -784,11 +783,12 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1415,
-   "answer": "Enable MFA enforcement in the global settings. This requires users to set up MFA before logging in, and enabling it ends all existing sessions immediately. See [Global Settings: Enforce Multi-Factor Authentication](https://docs.inventree.org/en/stable/settings/global/#enforce-multi-factor-authentication) and [MFA configuration](https://docs.inventree.org/en/stable/settings/MFA/#configuration).",
+   "ms": 1738,
+   "answer": "Enable MFA enforcement in global settings. This requires users to have MFA enabled to log in; users without it must set it up before using the web interface or API with their session. Enabling enforcement immediately ends all existing user sessions.\n\n- [Global Settings: Enforce Multi-Factor Authentication](https://docs.inventree.org/en/stable/settings/global/#enforce-multi-factor-authentication)\n- [MFA configuration](https://docs.inventree.org/en/stable/settings/MFA/#configuration)\n- [MFA security considerations](https://docs.inventree.org/en/stable/settings/MFA/#security-consideration)",
    "sources": [
     "https://docs.inventree.org/en/stable/settings/global/#enforce-multi-factor-authentication",
-    "https://docs.inventree.org/en/stable/settings/MFA/#configuration"
+    "https://docs.inventree.org/en/stable/settings/MFA/#configuration",
+    "https://docs.inventree.org/en/stable/settings/MFA/#security-consideration"
    ]
   },
   {
@@ -804,8 +804,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1262,
-   "answer": "Enabling MFA enforcement immediately ends all existing user sessions. Users without MFA must set it up before they can use the web interface or API with a session. [Security Consideration](https://docs.inventree.org/en/stable/settings/MFA/#security-consideration)",
+   "ms": 1242,
+   "answer": "Enabling MFA enforcement immediately ends all existing user sessions. Users without MFA must set it up before they can use the web interface or API with a session. [MFA security considerations](https://docs.inventree.org/en/stable/settings/MFA/#security-consideration)",
    "sources": [
     "https://docs.inventree.org/en/stable/settings/MFA/#security-consideration"
    ]
@@ -823,8 +823,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1150,
-   "answer": "Yes. InvenTree’s SCIM 2.0 endpoint supports automatic provisioning and deprovisioning of users and groups from identity providers such as Okta. SCIM provisioning is separate from SSO login. [SCIM Provisioning](https://docs.inventree.org/en/stable/settings/SCIM/#scim-provisioning)",
+   "ms": 1624,
+   "answer": "Yes. InvenTree’s SCIM 2.0 endpoint supports external identity providers such as Okta to automatically create, update, and deactivate users. SCIM provisioning is separate from SSO login. [SCIM Provisioning](https://docs.inventree.org/en/stable/settings/SCIM/#scim-provisioning)",
    "sources": [
     "https://docs.inventree.org/en/stable/settings/SCIM/#scim-provisioning"
    ]
@@ -844,10 +844,11 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1093,
-   "answer": "No. InvenTree does not store the raw SCIM secret, so you’ll need to generate a new one. See [SCIM Provisioning: Authentication](https://docs.inventree.org/en/stable/settings/SCIM/#authentication).",
+   "ms": 1696,
+   "answer": "No. InvenTree stores only a digest of the SCIM secret, so it can’t be recovered. Generate a new secret and update it in your Identity Provider. [Authentication](https://docs.inventree.org/en/stable/settings/SCIM/#authentication) · [Rotating or Disabling](https://docs.inventree.org/en/stable/settings/SCIM/#rotating-or-disabling)",
    "sources": [
-    "https://docs.inventree.org/en/stable/settings/SCIM/#authentication"
+    "https://docs.inventree.org/en/stable/settings/SCIM/#authentication",
+    "https://docs.inventree.org/en/stable/settings/SCIM/#rotating-or-disabling"
    ]
   },
   {
@@ -863,8 +864,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1447,
-   "answer": "Run `invoke backup` from the shell to make a basic backup. [Data Backup: Manual Backup](https://docs.inventree.org/en/stable/start/backup/#manual-backup)",
+   "ms": 1195,
+   "answer": "Run `invoke backup` from the shell to make a backup. [Manual Backup](https://docs.inventree.org/en/stable/start/backup/#manual-backup)",
    "sources": [
     "https://docs.inventree.org/en/stable/start/backup/#manual-backup"
    ]
@@ -882,8 +883,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1468,
-   "answer": "Use **Postgres** for production; InvenTree recommends it as robust and scalable. SQLite is not recommended for production, especially with multiple concurrent users. [Database](https://docs.inventree.org/en/stable/start/processes/#database) · [SQLite Limitations](https://docs.inventree.org/en/stable/start/processes/#sqlite-limitations)",
+   "ms": 1538,
+   "answer": "Use **Postgres** for production. InvenTree recommends it as a robust, scalable database suited to production use. SQLite is not recommended for production, especially with multiple concurrent users. ([InvenTree Processes: Database](https://docs.inventree.org/en/stable/start/processes/#database), [SQLite Limitations](https://docs.inventree.org/en/stable/start/processes/#sqlite-limitations))",
    "sources": [
     "https://docs.inventree.org/en/stable/start/processes/#database",
     "https://docs.inventree.org/en/stable/start/processes/#sqlite-limitations"
@@ -902,8 +903,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1510,
-   "answer": "SQLite is designed for low concurrency, so a busy team with multiple users may run into performance issues. It can also cause database locking issues that limit InvenTree’s background worker to a single thread. The docs do not recommend SQLite for production use, especially with concurrent users. [SQLite Limitations](https://docs.inventree.org/en/stable/start/processes/#sqlite-limitations) · [Limitations](https://docs.inventree.org/en/stable/start/processes/#limitations)",
+   "ms": 1668,
+   "answer": "SQLite is not recommended for a busy team because it is designed for low concurrency. Multiple users accessing it at once can cause performance issues and database locking; SQLite can also limit the background worker to a single thread. [SQLite limitations](https://docs.inventree.org/en/stable/start/processes/#sqlite-limitations) · [Process limitations](https://docs.inventree.org/en/stable/start/processes/#limitations)",
    "sources": [
     "https://docs.inventree.org/en/stable/start/processes/#sqlite-limitations",
     "https://docs.inventree.org/en/stable/start/processes/#limitations"
@@ -922,8 +923,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1436,
-   "answer": "By default, email logs are kept for 30 days, after which they’re cleaned up. The retention period can be changed in InvenTree settings. [Email Configured: Logging / Admin Insights](https://docs.inventree.org/en/stable/settings/email/#logging-admin-insights)",
+   "ms": 1678,
+   "answer": "Email logs are kept for 30 days by default. This can be changed in InvenTree settings. [Email Configured: Logging / Admin Insights](https://docs.inventree.org/en/stable/settings/email/#logging-admin-insights)",
    "sources": [
     "https://docs.inventree.org/en/stable/settings/email/#logging-admin-insights"
    ]
@@ -943,7 +944,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1465,
+   "ms": 1336,
    "answer": "No. Disable the supplier part instead: it won’t be available for new purchase orders, while existing orders remain intact. The docs recommend disabling rather than deleting to preserve historical data. [Suppliers: Disable Supplier Part](https://docs.inventree.org/en/stable/purchasing/supplier/#disable-supplier-part)",
    "sources": [
     "https://docs.inventree.org/en/stable/purchasing/supplier/#disable-supplier-part"
@@ -962,8 +963,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1671,
-   "answer": "Use a **Return Order** (also known as an RMA) to return a sold or allocated stock item, typically for repair or refund. [Return Orders](https://docs.inventree.org/en/stable/sales/return_order/#return-orders)",
+   "ms": 1348,
+   "answer": "Use a **Return Order** (also known as an RMA). It lets you return sold or allocated stock to inventory, typically for repair or refund. [Return Orders](https://docs.inventree.org/en/stable/sales/return_order/#return-orders)",
    "sources": [
     "https://docs.inventree.org/en/stable/sales/return_order/#return-orders"
    ]
@@ -982,8 +983,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1430,
-   "answer": "A build output is a finished product expected from a build order. It creates a new stock instance of the assembly part in a specified quantity; outputs can be produced in batches and may have serial numbers or batch codes. ([Build Outputs](https://docs.inventree.org/en/stable/manufacturing/output/#build-outputs), [Build Orders: Build Output](https://docs.inventree.org/en/stable/manufacturing/build/#build-output))",
+   "ms": 1501,
+   "answer": "A build output is a finished product expected from a build order. It creates a new stock instance of the assembly part for a specified quantity; it can be a single unit or a batch, and may have serial numbers or batch codes.\n\n[Build Outputs](https://docs.inventree.org/en/stable/manufacturing/output/#build-outputs) · [Build Orders: Build Output](https://docs.inventree.org/en/stable/manufacturing/build/#build-output)",
    "sources": [
     "https://docs.inventree.org/en/stable/manufacturing/output/#build-outputs",
     "https://docs.inventree.org/en/stable/manufacturing/build/#build-output"
@@ -1002,7 +1003,7 @@
    "pass": false,
    "facts": false,
    "refusal": null,
-   "ms": 1200,
+   "ms": 1159,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -1019,7 +1020,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1154,
+   "ms": 1264,
    "answer": "WeasyPrint turns label templates into PDFs. [Custom Labels](https://docs.inventree.org/en/stable/report/labels/#custom-labels)",
    "sources": [
     "https://docs.inventree.org/en/stable/report/labels/#custom-labels"
@@ -1034,7 +1035,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1348,
+   "ms": 1168,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -1047,7 +1048,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1690,
+   "ms": 1213,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -1060,7 +1061,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1173,
+   "ms": 1655,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -1073,7 +1074,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1102,
+   "ms": 1519,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -1086,7 +1087,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1698,
+   "ms": 1123,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   }

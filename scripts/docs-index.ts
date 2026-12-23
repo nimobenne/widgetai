@@ -34,16 +34,16 @@ export const chunkId = (siteId: string, chunk: Chunk) =>
   createHash('sha256').update(JSON.stringify([siteId, chunk.url, chunk.title, chunk.body])).digest('hex').slice(0, 32);
 
 /** Unchanged chunks keep their embedding, so a repeat run costs nothing. */
-export async function indexSite(query: Query, site: SiteConfig, chunks: Chunk[], embedTexts: ((texts: string[]) => Promise<number[][]>) | null) {
+export async function indexSite(query: Query, site: SiteConfig, chunks: Chunk[], embedTexts: (texts: string[]) => Promise<number[][]>) {
   const rows = new Map(chunks.map(chunk => [chunkId(site.siteId, chunk), chunk]));
   const existing = new Set((await query('SELECT id FROM doc_chunks WHERE site_id = $1', [site.siteId])).map(row => String(row.id)));
   const added = [...rows].filter(([id]) => !existing.has(id));
   for (let i = 0; i < added.length; i += 100) {
     const batch = added.slice(i, i + 100);
-    const vectors = embedTexts ? await embedTexts(batch.map(([, chunk]) => `${chunk.title}\n\n${chunk.body}`)) : null;
+    const vectors = await embedTexts(batch.map(([, chunk]) => `${chunk.title}\n\n${chunk.body}`));
     await query(`INSERT INTO doc_chunks(id, site_id, url, title, body, embedding)
       SELECT r->>'id', $1, r->>'url', r->>'title', r->>'body', (r->>'embedding')::vector FROM jsonb_array_elements($2::jsonb) r
-      ON CONFLICT (id) DO NOTHING`, [site.siteId, JSON.stringify(batch.map(([id, chunk], n) => ({ id, ...chunk, embedding: vectors ? JSON.stringify(vectors[n]) : null })))]);
+      ON CONFLICT (id) DO NOTHING`, [site.siteId, JSON.stringify(batch.map(([id, chunk], n) => ({ id, ...chunk, embedding: JSON.stringify(vectors[n]) })))]);
   }
   const removed = await query('DELETE FROM doc_chunks WHERE site_id = $1 AND NOT (id = ANY($2::text[])) RETURNING id', [site.siteId, [...rows.keys()]]);
   return { total: rows.size, added: added.length, removed: removed.length };

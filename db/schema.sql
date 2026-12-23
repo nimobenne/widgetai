@@ -39,7 +39,6 @@ CREATE TABLE IF NOT EXISTS doc_chunks (
   url text NOT NULL,
   title text NOT NULL,
   body text NOT NULL,
-  embedding vector(1536),
-  fts tsvector GENERATED ALWAYS AS (setweight(to_tsvector('english', title), 'A') || setweight(to_tsvector('english', body), 'B')) STORED
+  embedding vector(1536) NOT NULL
 );
-CREATE INDEX IF NOT EXISTS doc_chunks_fts_idx ON doc_chunks USING gin(fts);
+CREATE INDEX IF NOT EXISTS doc_chunks_site_idx ON doc_chunks(site_id);

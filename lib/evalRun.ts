@@ -6,7 +6,6 @@ import type { Site } from './types';
 
 // USD per million tokens, from https://developers.openai.com/api/docs/pricing
 const PRICES: Record<string, { input: number; cached: number; output: number }> = {
-  'gpt-4o-mini': { input: 0.15, cached: 0.075, output: 0.6 },
   'gpt-6-luna': { input: 0.1, cached: 0.01, output: 0.5 }
 };
 const EMBEDDING_PRICE = 0.02;

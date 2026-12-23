@@ -3,12 +3,12 @@ import { z } from 'zod';
 import { siteIdSchema } from './sites';
 import type { HistoryMessage, Site, Source } from './types';
 import { requiredEnv } from './observability';
-import { chunksToContent, embed, searchDocs, type SearchMethod } from './search';
+import { chunksToContent, type embed, searchDocs } from './search';
 import { getQuery, type Query } from './store';
 
 export const DEFAULT_MODEL = 'gpt-6-luna';
 export interface AnswerUsage { inputTokens: number; cachedTokens: number; outputTokens: number; embeddingTokens: number }
-export interface SearchOptions { query?: Query; method?: SearchMethod; embed?: typeof embed }
+export interface SearchOptions { query?: Query; embed?: typeof embed }
 
 const inputSchema = z.object({
   siteId: siteIdSchema,
@@ -85,18 +85,17 @@ export async function runAssistant(site: Site, input: { message: string; history
   }
   let embeddingTokens = 0;
   if (site.docs) {
-    const found = await searchDocs(search.query ?? getQuery(), site.siteId, searchText(input), search.method ?? 'combined', search.embed);
+    const found = await searchDocs(search.query ?? getQuery(), site.siteId, searchText(input), search.embed);
     embeddingTokens = found.embeddingTokens;
     if (!found.chunks.length) return { message: uncoveredMessage(site), sources: [] as Source[], answered: false };
     site = { ...site, content: chunksToContent(found.chunks) };
   }
   const client = new OpenAI({ apiKey: requiredEnv('OPENAI_API_KEY'), maxRetries: 0, timeout: 15_000 });
-  const model = process.env.OPENAI_MODEL || DEFAULT_MODEL;
   const response = await client.chat.completions.create({
-    model,
+    model: process.env.OPENAI_MODEL || DEFAULT_MODEL,
     max_completion_tokens: 300,
-    // Thinking tokens count against the reply limit, so keep them off. gpt-4o models reject the setting.
-    ...(model.startsWith('gpt-4') ? {} : { reasoning_effort: 'none' as const }),
+    // Thinking tokens count against the reply limit, so keep them off.
+    reasoning_effort: 'none',
     temperature: 0.1,
     messages: [
       { role: 'system', content: `You are the site assistant for ${site.name}.
