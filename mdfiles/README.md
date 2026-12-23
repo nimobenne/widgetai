@@ -4,7 +4,7 @@ WidgetAI is an embeddable site assistant and a portfolio project by Nimo Benne. 
 
 ## Architecture
 
-Next.js 16 App Router serves the widget APIs. Site settings and public content snapshots live in `sites/<siteId>/site.json` and `content.md`. OpenAI Chat Completions generates answers with `gpt-4o-mini` by default, no tools, no retries, a 15-second timeout, and at most 300 output tokens. The prompt requires answers under 120 words and exact source URLs from the snapshot. Replies marked `[[unanswered]]`, empty replies, and replies without a supporting section become a contact fallback. Uncited replies are kept when both the question and answer match a snapshot section; that section supplies the source. Greetings and thanks receive a fixed friendly reply with starter topics and no model call. Trimming preserves line breaks and uses the last complete sentence within 119 words where possible; extra brackets around Markdown links are removed. Source links and fallback sections come only from the snapshot; matching a section does not independently verify every claim a model makes.
+Next.js 16 App Router serves the widget APIs. Site settings and public content snapshots live in `sites/<siteId>/site.json` and `content.md`. OpenAI Chat Completions generates answers with `gpt-6-luna` by default, reasoning off, no tools, no retries, a 15-second timeout, and at most 300 output tokens. The prompt requires answers under 120 words and exact source URLs from the snapshot. Replies marked `[[unanswered]]`, empty replies, and replies without a supporting section become a contact fallback. Uncited replies are kept when both the question and answer match a snapshot section; that section supplies the source. Greetings and thanks receive a fixed friendly reply with starter topics and no model call. Trimming preserves line breaks and uses the last complete sentence within 119 words where possible; extra brackets around Markdown links are removed. Source links and fallback sections come only from the snapshot; matching a section does not independently verify every claim a model makes.
 
 Conversation history comes from the client. Only the last two turns (four user/assistant messages), each truncated to 500 characters, reach the model. New messages are limited to 500 characters and request bodies to 4 KB before JSON parsing.
 
@@ -19,7 +19,7 @@ Use Node.js 22 or newer (required by the OpenAI SDK). Install with `npm install`
 | Variable | Purpose |
 | --- | --- |
 | `OPENAI_API_KEY` | Server-only key for a dedicated OpenAI project |
-| `OPENAI_MODEL` | Chat Completions model, defaults to `gpt-4o-mini`; must support `max_tokens` and `temperature` |
+| `OPENAI_MODEL` | Optional. Defaults to `gpt-6-luna`; must accept `max_completion_tokens`, `temperature` and `reasoning_effort: none` |
 | `CHAT_ENABLED` | Only `true` permits model calls; absent or any other value disables chat |
 | `DATABASE_URL` | Neon Postgres connection URL; required in production |
 | `WIDGET_SIGNING_SECRET` | Random secret for site/hostname-bound HMAC tokens; required in all environments |
@@ -98,6 +98,21 @@ The `nimo` snapshot also includes public GitHub project descriptions and cleaned
 
 Do not sync `widgetai` from an older deployed page while its new product page is pending. Keep its hand-written snapshot until the public page matches it.
 
+## Document search
+
+A site with a `docs` setting in `site.json` is answered by search instead of its snapshot. `docs` names a GitHub repo, a pinned tag, the folder of Markdown files, folders to skip and the published base URL. `sites/inventree-docs` is the example.
+
+- `npm run docs:index -- inventree-docs` downloads the pinned docs, splits them at headings (at most 1,500 characters), embeds new sections and stores them in `doc_chunks`. Repeat runs only embed what changed. Production builds on Vercel run `db:setup` and this script before `next build` (`vercel-build` in `package.json`), so a new docs tag indexes itself on deploy. To run it by hand, put `DATABASE_URL` and `OPENAI_API_KEY` in `.env.local`.
+- A question is embedded, and the 6 nearest sections go to the model. The embedding call happens after the usage reservation, like every other OpenAI call.
+- Search needs Postgres with pgvector. There is no in-memory version.
+
+## Answer quality
+
+- `npm run eval` asks the 30 questions in `evals/site-questions.json` about the two snapshot sites.
+- `npm run eval:docs` checks whether search finds the right page for 50 questions about the InvenTree docs, in a local in-memory Postgres. Add `-- --answers` to score full answers too, including 5 questions the docs do not cover.
+- An answer passes when it has the expected words and cites the right section. A question the content does not cover passes when it is refused. The word check is simple, so read the saved answers before trusting a small difference.
+- Results go to `evals/results/`. A run stops at $0.10. These runs use the API key directly and do not touch the live message counters or question log.
+
 ## Embed and API contract
 
 ```html
@@ -156,7 +171,7 @@ Before sending, Postgres atomically reserves at most 3 handoffs per IP hash acro
 3. Origin allowlists and mandatory signed site/hostname tokens guard the widget endpoints. These limit browser use; they are not a secret authentication system for public websites.
 4. Before any OpenAI call, one atomic Postgres statement reserves all five windows: per IP 5/minute, per IP 30/UTC day, per session 20/24 hours, global 60/UTC day, global 1200/UTC calendar month. The IP uses SHA-256 of the first nonempty client hop from `x-vercel-forwarded-for`, then `x-real-ip`, then `x-forwarded-for`, plus `IP_SALT`. The deployment must supply and overwrite the trusted client IP header; Vercel supplies `x-vercel-forwarded-for`. Session IDs are client-provided; IP and global caps remain effective if visitors start new sessions.
 5. Minute/day/month counters are fixed UTC windows. Session counters expire 24 hours after the first admitted request and reset on reuse after expiry. Global windows are incremented first; only if both pass are IP windows incremented, and only if both IP windows pass is the session touched. Rejected reservations can make the assistant stop earlier, but cannot create extra model calls or unbounded new IP/session rows. Failed model calls retain their reservation. Database or config errors block the call.
-6. The SDK has no automatic retries, a 15-second timeout, and `max_tokens: 300`. These are message/output limits, not a guaranteed dollar budget; input size and model choice also affect cost.
+6. The SDK has no automatic retries, a 15-second timeout, and `max_completion_tokens: 300`. These are message/output limits, not a guaranteed dollar budget; input size and model choice also affect cost.
 7. Use a **dedicated OpenAI project key with prepaid credit and auto-recharge off** as the spending backstop. Keep the key server-side. Check usage in the OpenAI dashboard.
 
 ## Verification

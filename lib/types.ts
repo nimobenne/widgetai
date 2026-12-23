@@ -8,6 +8,8 @@ export interface SiteConfig {
   contactUrl: string;
   github?: { user: string; exclude?: string[]; monorepos?: string[] };
   extraFiles?: string[];
+  /** Set when the site is answered by document search instead of a snapshot. */
+  docs?: { repo: string; ref: string; path: string; exclude: string[]; baseUrl: string };
 }
 
 export interface Site extends SiteConfig { content: string }

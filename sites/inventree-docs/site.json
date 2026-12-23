@@ -1,0 +1,10 @@
+{
+  "siteId": "inventree-docs",
+  "name": "InvenTree docs (unofficial demo)",
+  "allowedDomains": ["chat-bot-widget-two.vercel.app", "localhost"],
+  "greeting": "Ask me about the InvenTree docs. This is an unofficial demo.",
+  "starters": ["How do I back up my data?", "How do I make MFA mandatory?", "What is a build output?"],
+  "sourceUrls": ["https://docs.inventree.org/en/stable/"],
+  "contactUrl": "https://nimobenne.github.io/#contact",
+  "docs": { "repo": "inventree/InvenTree", "ref": "1.7.7", "path": "docs/docs", "exclude": ["releases/"], "baseUrl": "https://docs.inventree.org/en/stable/" }
+}

@@ -14,7 +14,9 @@ test('OpenAI uses bounded history, configured model, fixed token budget, no tool
     assert.equal(this._client.maxRetries, 0);
     assert.equal(this._client.timeout, 15000);
     assert.equal(params.model, 'test-model');
-    assert.equal(params.max_tokens, 300);
+    assert.equal(params.max_completion_tokens, 300);
+    assert.equal(params.max_tokens, undefined);
+    assert.equal(params.reasoning_effort, 'none');
     assert.equal(params.temperature, 0.1);
     assert.equal(params.tools, undefined);
     assert.equal(params.messages.length, 6);
@@ -38,7 +40,7 @@ test('unsupported, empty and refused answers fall back to the site contact URL',
   const site = (await getSite('nimo'))!;
   let output = '';
   t.mock.method(OpenAI.Chat.Completions.prototype, 'create', async (params: Record<string, any>) => {
-    assert.equal(params.model, 'gpt-4o-mini');
+    assert.equal(params.model, 'gpt-6-luna');
     return { choices: [{ message: { content: output } }] };
   });
   for (const value of ['', 'Made-up claim [fake](https://evil.com/)', '[[unanswered]] See [contact](https://nimobenne.github.io/#contact)']) {
