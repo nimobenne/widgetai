@@ -31,3 +31,15 @@ CREATE TABLE IF NOT EXISTS widget_question_daily (
 INSERT INTO widget_question_daily(site_id, day, count)
 SELECT site_id, (created_at AT TIME ZONE 'UTC')::date, count(*)::int FROM questions GROUP BY 1, 2
 ON CONFLICT (site_id, day) DO UPDATE SET count = GREATEST(widget_question_daily.count, EXCLUDED.count);
+
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE IF NOT EXISTS doc_chunks (
+  id text PRIMARY KEY,
+  site_id text NOT NULL,
+  url text NOT NULL,
+  title text NOT NULL,
+  body text NOT NULL,
+  embedding vector(1536),
+  fts tsvector GENERATED ALWAYS AS (setweight(to_tsvector('english', title), 'A') || setweight(to_tsvector('english', body), 'B')) STORED
+);
+CREATE INDEX IF NOT EXISTS doc_chunks_fts_idx ON doc_chunks USING gin(fts);

@@ -250,16 +250,28 @@ export class MemoryStore implements DataStore {
 // Next bundles routes separately; local routes share one process-wide development store.
 const local = globalThis as typeof globalThis & { widgetaiMemoryStore?: MemoryStore };
 const memoryStore = local.widgetaiMemoryStore ??= new MemoryStore();
-let postgres: { url: string; store: DataStore } | undefined;
-export function getStore(): DataStore {
+let postgres: { url: string; query: Query; store: DataStore } | undefined;
+function connect() {
   const url = process.env.DATABASE_URL?.trim();
-  if (url) {
-    if (postgres?.url !== url) {
-      const sql = neon(url);
-      postgres = { url, store: new PostgresStore((text, params) => sql.query(text, params)) };
-    }
-    return postgres.store;
+  if (!url) return undefined;
+  if (postgres?.url !== url) {
+    const sql = neon(url);
+    const query: Query = (text, params) => sql.query(text, params);
+    postgres = { url, query, store: new PostgresStore(query) };
   }
+  return postgres;
+}
+
+/** Document search needs Postgres; there is no in-memory version. */
+export function getQuery(): Query {
+  const connection = connect();
+  if (!connection) throw new ConfigurationError('DATABASE_URL');
+  return connection.query;
+}
+
+export function getStore(): DataStore {
+  const connection = connect();
+  if (connection) return connection.store;
   if (process.env.NODE_ENV === 'production' || process.env.VERCEL) throw new ConfigurationError('DATABASE_URL');
   return memoryStore;
 }

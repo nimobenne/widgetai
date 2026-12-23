@@ -98,6 +98,21 @@ The `nimo` snapshot also includes public GitHub project descriptions and cleaned
 
 Do not sync `widgetai` from an older deployed page while its new product page is pending. Keep its hand-written snapshot until the public page matches it.
 
+## Document search
+
+A site with a `docs` setting in `site.json` is answered by search instead of its snapshot. `docs` names a GitHub repo, a pinned tag, the folder of Markdown files, folders to skip and the published base URL. `sites/inventree-docs` is the example.
+
+- `npm run docs:index -- inventree-docs` downloads the pinned docs, splits them at headings (at most 1,500 characters), embeds new sections and stores them in `doc_chunks`. It needs `DATABASE_URL` and `OPENAI_API_KEY` in `.env.local`, and `npm run db:setup` first. Repeat runs only embed what changed.
+- A question runs a keyword search and a vector search, merges both rankings, and sends the best 6 sections to the model. The embedding call happens after the usage reservation, like every other OpenAI call.
+- Search needs Postgres with pgvector. There is no in-memory version.
+
+## Answer quality
+
+- `npm run eval` asks the 30 questions in `evals/site-questions.json` about the two snapshot sites.
+- `npm run eval:docs` checks whether search finds the right page for 50 questions about the InvenTree docs, in a local in-memory Postgres. Without a key it tests keyword search only. Add `-- --answers` to score full answers too, including 5 questions the docs do not cover.
+- An answer passes when it has the expected words and cites the right section. A question the content does not cover passes when it is refused. The word check is simple, so read the saved answers before trusting a small difference.
+- Results go to `evals/results/`. A run stops at $0.10. These runs use the API key directly and do not touch the live message counters or question log.
+
 ## Embed and API contract
 
 ```html

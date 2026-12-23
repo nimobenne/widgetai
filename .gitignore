@@ -6,3 +6,4 @@ npm-debug.log*
 
 tsconfig.tsbuildinfo
 .vercel
+.cache/

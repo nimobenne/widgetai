@@ -3,6 +3,11 @@ import { z } from 'zod';
 import { siteIdSchema } from './sites';
 import type { HistoryMessage, Site, Source } from './types';
 import { requiredEnv } from './observability';
+import { chunksToContent, embed, searchDocs, type SearchMethod } from './search';
+import { getQuery, type Query } from './store';
+
+export interface AnswerUsage { inputTokens: number; cachedTokens: number; outputTokens: number; embeddingTokens: number }
+export interface SearchOptions { query?: Query; method?: SearchMethod; embed?: typeof embed }
 
 const inputSchema = z.object({
   siteId: siteIdSchema,
@@ -66,10 +71,23 @@ function trimAnswer(raw: string): string {
   return prefix + '…';
 }
 
-export async function runAssistant(site: Site, input: { message: string; history?: HistoryMessage[] }) {
+/** Follow-ups such as "how do I turn that on?" need the question before them to find the right page. */
+function searchText(input: { message: string; history?: HistoryMessage[] }): string {
+  const previous = trimHistory(input.history).filter(item => item.role === 'user').at(-1)?.content;
+  return [previous, input.message.slice(0, 500)].filter(Boolean).join('\n');
+}
+
+export async function runAssistant(site: Site, input: { message: string; history?: HistoryMessage[] }, search: SearchOptions = {}) {
   if (/^(?:(?:hi|hello|hey|good morning|good afternoon|good evening)|(?:thanks|thank you|thanks a lot))(?:[\s!.?,]+)?$/i.test(input.message.trim())) {
     const greeting = /^(thanks|thank you)/i.test(input.message.trim()) ? "You're welcome!" : 'Hi!';
     return { message: `${greeting} Ask me about ${site.name}. Try: ${site.starters.join(' ')}`, sources: [] as Source[], answered: false };
+  }
+  let embeddingTokens = 0;
+  if (site.docs) {
+    const found = await searchDocs(search.query ?? getQuery(), site.siteId, searchText(input), search.method ?? 'combined', search.embed);
+    embeddingTokens = found.embeddingTokens;
+    if (!found.chunks.length) return { message: uncoveredMessage(site), sources: [] as Source[], answered: false };
+    site = { ...site, content: chunksToContent(found.chunks) };
   }
   const client = new OpenAI({ apiKey: requiredEnv('OPENAI_API_KEY'), maxRetries: 0, timeout: 15_000 });
   const response = await client.chat.completions.create({
@@ -93,11 +111,17 @@ ${site.content}
       { role: 'user', content: input.message.slice(0, 500) }
     ]
   });
+  const usage: AnswerUsage = {
+    inputTokens: response.usage?.prompt_tokens ?? 0,
+    cachedTokens: response.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+    outputTokens: response.usage?.completion_tokens ?? 0,
+    embeddingTokens
+  };
   const raw = response.choices[0]?.message.content?.trim() || '';
-  if (!raw || raw.includes('[[unanswered]]')) return { message: uncoveredMessage(site), sources: [] as Source[], answered: false };
+  if (!raw || raw.includes('[[unanswered]]')) return { message: uncoveredMessage(site), sources: [] as Source[], answered: false, usage };
   const message = trimAnswer(raw.replace(/\[+(\[[^\]\n]+\]\(https?:\/\/[^\s)]+\))\]+/g, '$1'));
   let sources = parseSources(message, site.content);
   if (!sources.length) sources = matchingSource(site, input.message, message);
-  if (!message || !sources.length) return { message: uncoveredMessage(site), sources: [] as Source[], answered: false };
-  return { message, sources, answered: true };
+  if (!message || !sources.length) return { message: uncoveredMessage(site), sources: [] as Source[], answered: false, usage };
+  return { message, sources, answered: true, usage };
 }

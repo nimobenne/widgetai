@@ -1,21 +1,6 @@
-'use client';
-
-import { useEffect } from 'react';
+import WidgetDemo from './WidgetDemo';
 
 export default function HomePage() {
-  useEffect(() => {
-    const host = document.getElementById('widgetai-demo');
-    if (!host || host.querySelector('script')) return;
-    const script = document.createElement('script');
-    script.src = '/widget.js';
-    script.dataset.site = 'widgetai';
-    script.dataset.mode = 'inline';
-    script.dataset.target = '#widgetai-demo';
-    script.dataset.theme = 'auto';
-    script.dataset.accent = '#8c442c';
-    host.append(script);
-  }, []);
-
   return (
     <main className="site-shell">
       <header className="topbar"><a className="wordmark" href="#top">WidgetAI</a></header>
@@ -25,8 +10,8 @@ export default function HomePage() {
       </section>
 
       <section className="demo-section" aria-labelledby="demo-title">
-        <div><h2 id="demo-title">Ask WidgetAI about WidgetAI</h2><p className="subtle">This live assistant is limited to information about this project.</p></div>
-        <div id="widgetai-demo" className="demo-mount" aria-label="Live WidgetAI assistant demo" />
+        <div><h2 id="demo-title">Ask WidgetAI about WidgetAI</h2><p className="subtle">This live assistant is limited to information about this project. <a href="/docs-demo">Try it on 200 pages of documentation</a>.</p></div>
+        <WidgetDemo site="widgetai" label="Live WidgetAI assistant demo" />
       </section>
 
       <section className="site-setup-section" id="setup" aria-labelledby="site-setup-title">

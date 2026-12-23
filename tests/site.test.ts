@@ -15,7 +15,7 @@ test('sites load snapshots and reject unknown IDs and path traversal', async () 
   }
   assert.equal(await getSite('../nimo'), null);
   assert.equal(await getSite('missing'), null);
-  assert.equal((await listSites()).length, 2);
+  assert.equal((await listSites()).length, 3);
 });
 
 test('sync extracts headings with real ancestor anchors, text and entities', async () => {
