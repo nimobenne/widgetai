@@ -19,7 +19,7 @@ Use Node.js 22 or newer (required by the OpenAI SDK). Install with `npm install`
 | Variable | Purpose |
 | --- | --- |
 | `OPENAI_API_KEY` | Server-only key for a dedicated OpenAI project |
-| `OPENAI_MODEL` | Optional. Defaults to `gpt-6-luna`; must accept `max_completion_tokens`, `temperature` and `reasoning_effort: none` |
+| `CHAT_MODEL` | Optional. Defaults to `gpt-6-luna`; must accept `max_completion_tokens`, `temperature` and `reasoning_effort: none` |
 | `CHAT_ENABLED` | Only `true` permits model calls; absent or any other value disables chat |
 | `DATABASE_URL` | Neon Postgres connection URL; required in production |
 | `WIDGET_SIGNING_SECRET` | Random secret for site/hostname-bound HMAC tokens; required in all environments |

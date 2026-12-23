@@ -6,7 +6,7 @@ import { getSite } from '../lib/sites';
 
 test('OpenAI uses bounded history, configured model, fixed token budget, no tools or retries', async t => {
   process.env.OPENAI_API_KEY = 'test-key';
-  process.env.OPENAI_MODEL = 'test-model';
+  process.env.CHAT_MODEL = 'test-model';
   const site = (await getSite('nimo'))!;
   let calls = 0;
   t.mock.method(OpenAI.Chat.Completions.prototype, 'create', async function (this: { _client: OpenAI }, params: Record<string, any>) {
@@ -36,7 +36,7 @@ test('OpenAI uses bounded history, configured model, fixed token budget, no tool
 
 test('unsupported, empty and refused answers fall back to the site contact URL', async t => {
   process.env.OPENAI_API_KEY = 'test-key';
-  delete process.env.OPENAI_MODEL;
+  delete process.env.CHAT_MODEL;
   const site = (await getSite('nimo'))!;
   let output = '';
   t.mock.method(OpenAI.Chat.Completions.prototype, 'create', async (params: Record<string, any>) => {

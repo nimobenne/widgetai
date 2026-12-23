@@ -92,7 +92,7 @@ export async function runAssistant(site: Site, input: { message: string; history
   }
   const client = new OpenAI({ apiKey: requiredEnv('OPENAI_API_KEY'), maxRetries: 0, timeout: 15_000 });
   const response = await client.chat.completions.create({
-    model: process.env.OPENAI_MODEL || DEFAULT_MODEL,
+    model: process.env.CHAT_MODEL || DEFAULT_MODEL,
     max_completion_tokens: 300,
     // Thinking tokens count against the reply limit, so keep them off.
     reasoning_effort: 'none',
