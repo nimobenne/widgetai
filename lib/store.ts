@@ -61,9 +61,13 @@ export class PostgresStore implements DataStore {
           expires_at = CASE WHEN usage_counters.expires_at <= now() THEN EXCLUDED.expires_at ELSE usage_counters.expires_at END
         RETURNING count
       )
-      SELECT count(*) = 1 AND bool_and(count <= 20) AS allowed FROM session
+      SELECT count(*) = 1 AND bool_and(count <= 20) AS allowed, (SELECT array_agg(key) FROM globals) AS reserved FROM session
     `, [input.ipHash, input.sessionHash, input.dailyCap, input.monthlyCap]);
-    return rows.length === 1 && rows[0].allowed === true;
+    if (rows.length !== 1) return false;
+    if (rows[0].allowed === true) return true;
+    // A refused request never reaches OpenAI, so it must not use up the shared allowance.
+    await this.query('UPDATE usage_counters SET count = GREATEST(count - 1, 0) WHERE key = ANY($1::text[])', [rows[0].reserved]);
+    return false;
   }
 
   async logQuestion(siteId: string, question: string, answered: boolean): Promise<void> {
@@ -169,9 +173,12 @@ export class MemoryStore implements DataStore {
       this.counters.set(key, { count, expiresAt });
       return count <= cap;
     };
-    if (!windows.slice(2).map(increment).every(Boolean)) return false;
-    if (!windows.slice(0, 2).map(increment).every(Boolean)) return false;
-    return increment([`session:${input.sessionHash}`, 20, now.getTime() + 86400000]);
+    const globals = windows.slice(2);
+    if (globals.map(increment).every(Boolean)
+      && windows.slice(0, 2).map(increment).every(Boolean)
+      && increment([`session:${input.sessionHash}`, 20, now.getTime() + 86400000])) return true;
+    for (const [key] of globals) this.counters.get(key)!.count--;
+    return false;
   }
 
   async logQuestion(siteId: string, question: string, answered: boolean) {

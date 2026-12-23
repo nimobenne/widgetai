@@ -87,6 +87,25 @@ test('IP uses first forwarded hop and salt; session keys contain no raw session'
   assert.throws(() => usageInput(new Headers(), 'nimo', 's'));
 });
 
+test('refused requests hand the shared allowance back, so one visitor cannot use it up', async () => {
+  const store = new MemoryStore(() => now);
+  const reserve = (ip: string, session: string) => store.reserveUsage({ ...input(ip, session), dailyCap: 60, monthlyCap: 1200 });
+  const shared = async () => (await store.readStats()).counters.filter(c => c.key.startsWith('global:')).map(c => c.count);
+  for (let i = 0; i < 60; i++) await reserve('noisy', String(i));
+  assert.deepEqual(await shared(), [5, 5]);
+  assert.equal(await reserve('other', 'other'), true);
+  for (let i = 0; i < 100; i++) await reserve(String(i), String(i));
+  assert.deepEqual(await shared(), [60, 60]);
+});
+
+test('Postgres hands back exactly the shared windows it reserved for a refused request', async () => {
+  const calls: unknown[][] = [];
+  const keys = ['global:day:2026-01-31', 'global:month:2026-01'];
+  const store = new PostgresStore(async (_sql, params) => { calls.push(params); return calls.length === 1 ? [{ allowed: false, reserved: keys }] : []; });
+  assert.equal(await store.reserveUsage(input()), false);
+  assert.deepEqual(calls[1], [keys]);
+});
+
 test('IP headers prefer Vercel, then real IP, then forwarded IP, skipping empty hops', () => {
   process.env.IP_SALT = 'test-salt';
   const hash = (values: Record<string, string>) => usageInput(new Headers(values), 'nimo', 's').ipHash;
