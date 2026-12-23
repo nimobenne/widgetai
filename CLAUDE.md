@@ -15,6 +15,7 @@ Next.js App Router + TypeScript on Vercel Hobby (project `chat-bot-widget`, host
 - Cost must stay hard-capped. Layers: dedicated OpenAI project key with prepaid credit and auto-recharge off; `CHAT_ENABLED` kill switch (anything but `true` = off); per-IP, per-session, daily and monthly caps reserved in Postgres before any OpenAI call; checks fail closed. Never add a path that calls OpenAI before the reservation.
 - Answers come only from the site snapshot, or from `doc_chunks` for a site with a `docs` setting. No outside knowledge, no tools.
 - A change to the prompt, model or search gets scored with `npm run eval` and `npm run eval:docs` first (`mdfiles/README.md`).
+- Production builds run `vercel-build`: schema, docs index, then `next build`. The model is set in code (`DEFAULT_MODEL`); `CHAT_MODEL` overrides it. After a model or request change, ask one live question right after deploy.
 - Store no IPs (salted hash only), no session ids in the question log, nothing personal. Never log prompts, tokens or upstream bodies.
 - Handoff names, emails and questions go to Telegram only and are never stored by WidgetAI; only anonymous daily handoff counts are stored.
 - No phone numbers or private contact details anywhere in the app or site snapshots.

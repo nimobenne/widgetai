@@ -4,7 +4,9 @@ A small AI assistant that any website can add with one script tag. It answers vi
 
 **Live:** [nimobenne.github.io](https://nimobenne.github.io) (chat button, bottom right) · [document search demo](https://chat-bot-widget-two.vercel.app/docs-demo) · [product page](https://chat-bot-widget-two.vercel.app)
 
-![WidgetAI answering a question on nimobenne.github.io](docs/screenshot.png)
+![WidgetAI answering two questions from the InvenTree docs and declining an off-topic one](docs/demo.gif)
+
+[Watch as video](docs/demo.mp4), 54 seconds, recorded on the live demo.
 
 ## What it does
 
@@ -47,7 +49,7 @@ Limits of these numbers: the sets are small, the fact check looks for expected w
 
 ### What broke and what changed
 
-- **The model swap would have taken chat offline.** `gpt-6-luna` rejects `max_tokens`. A test call showed it before release.
+- **The model swap took chat offline for about 5 minutes.** A test call had shown that `gpt-6-luna` rejects `max_tokens`, so the code was updated. But production still had the old model name in a setting, and the old model rejects the new request. The first check after release caught it. The model setting now has a new name and a safe default.
 - **The new model first scored 24 to 26.** It gave correct answers but also marked them as unanswered, so the code dropped them. A clearer rule for that marker fixed it.
 - **Keyword search missed plain wording.** "Send something back for repair" shares almost no words with "Return Orders". Vector search finds it.
 - **Still wrong:** 7 of 55, such as how to model labour costs (virtual parts) and how to plan for broken parts (attrition). The search did not bring up the right page for most of them.

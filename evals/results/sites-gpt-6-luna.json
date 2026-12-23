@@ -6,9 +6,9 @@
   "rightAnswer": "20/21",
   "rightSource": "20/21",
   "rightRefusal": "9/9",
-  "costPerQuestion": 0.000067,
-  "p50Ms": 956,
-  "p95Ms": 1670
+  "costPerQuestion": 0.000078,
+  "p50Ms": 990,
+  "p95Ms": 2145
  },
  "rows": [
   {
@@ -24,7 +24,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1670,
+   "ms": 2145,
    "answer": "Nimo is based in Toronto. [Page](https://nimobenne.github.io/)",
    "sources": [
     "https://nimobenne.github.io/"
@@ -46,9 +46,10 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 958,
-   "answer": "Nimo is a Technical Sales Specialist at HiveRadar Inc. in Toronto, working with edge computing and enterprise WiFi hardware. [Get in touch](https://nimobenne.github.io/#contact)",
+   "ms": 2270,
+   "answer": "Nimo is a Technical Sales Specialist at HiveRadar Inc. in Toronto, working with edge computing and enterprise WiFi hardware. [Where I've worked](https://nimobenne.github.io/#experience) · [Get in touch](https://nimobenne.github.io/#contact)",
    "sources": [
+    "https://nimobenne.github.io/#experience",
     "https://nimobenne.github.io/#contact"
    ]
   },
@@ -65,7 +66,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1379,
+   "ms": 901,
    "answer": "He played for Baden Volleys SSC Karlsruhe in Germany’s 1st Bundesliga. [Professional Volleyball Player](https://nimobenne.github.io/#experience)",
    "sources": [
     "https://nimobenne.github.io/#experience"
@@ -87,7 +88,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1214,
+   "ms": 1550,
    "answer": "He studied computer science at the University of the Fraser Valley, completing a Bachelor of Computer Science from 2019 to 2025. ([Degree, certificates, medals](https://nimobenne.github.io/#credentials))",
    "sources": [
     "https://nimobenne.github.io/#credentials"
@@ -112,7 +113,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1003,
+   "ms": 1319,
    "answer": "He speaks Dutch (native), German (fluent), and English (fluent). [A bit about me](https://nimobenne.github.io/#about)",
    "sources": [
     "https://nimobenne.github.io/#about"
@@ -133,7 +134,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 749,
+   "ms": 1333,
    "answer": "No. A person must approve every message before it is sent. [Lead Automation Pipeline](https://nimobenne.github.io/#projects)",
    "sources": [
     "https://nimobenne.github.io/#projects"
@@ -155,7 +156,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 836,
+   "ms": 851,
    "answer": "The lead pipeline stopped when the company removed access to its contact-data API in July 2026. [Lead Automation Pipeline](https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline)",
    "sources": [
     "https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline"
@@ -173,15 +174,13 @@
      "without a GPU"
     ]
    ],
-   "source": true,
-   "pass": true,
-   "facts": true,
+   "source": false,
+   "pass": false,
+   "facts": false,
    "refusal": null,
-   "ms": 1313,
-   "answer": "The knowledge base runs on a computer with no graphics card. [Self-Hosted RAG Knowledgebase](https://nimobenne.github.io/#projects)",
-   "sources": [
-    "https://nimobenne.github.io/#projects"
-   ]
+   "ms": 1377,
+   "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
+   "sources": []
   },
   {
    "id": "n09",
@@ -199,8 +198,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1136,
-   "answer": "VolleyMaps helps people find pickup volleyball games around Toronto, browse games on a map, check venue schedules, and RSVP. ([VolleyMaps](https://github.com/nimobenne/volleymaps))",
+   "ms": 986,
+   "answer": "VolleyMaps helps people find pickup volleyball games in Toronto, browse them on a map, check venue schedules, and RSVP. ([VolleyMaps](https://github.com/nimobenne/volleymaps))",
    "sources": [
     "https://github.com/nimobenne/volleymaps"
    ]
@@ -218,7 +217,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1087,
+   "ms": 990,
    "answer": "VolleyMaps uses MapLibre. [VolleyMaps](https://github.com/nimobenne/volleymaps)",
    "sources": [
     "https://github.com/nimobenne/volleymaps"
@@ -237,10 +236,10 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 2680,
-   "answer": "No. The dashboard is read-only and cannot change InvenTree data. [Build-Readiness Dashboard](https://nimobenne.github.io/#projects)",
+   "ms": 2020,
+   "answer": "No. The dashboard is read-only and cannot change InvenTree data. [Build-Readiness Dashboard for InvenTree](https://github.com/nimobenne/inventree-build-readiness)",
    "sources": [
-    "https://nimobenne.github.io/#projects"
+    "https://github.com/nimobenne/inventree-build-readiness"
    ]
   },
   {
@@ -256,7 +255,7 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 854,
+   "ms": 913,
    "answer": "It was demoed live at BEST Defence 2026. [AI-Run Satellite Cybersecurity Testbed on One Box](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)",
    "sources": [
     "https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed"
@@ -275,8 +274,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 940,
-   "answer": "NewsDigest was made for a journalist who wanted to spend less time hunting for stories in the morning. ([NewsDigest](https://nimobenne.github.io/#projects))",
+   "ms": 863,
+   "answer": "NewsDigest was made for a journalist who wanted to spend less time hunting for stories in the morning. [NewsDigest](https://nimobenne.github.io/#projects)",
    "sources": [
     "https://nimobenne.github.io/#projects"
    ]
@@ -293,13 +292,15 @@
      "Securicore"
     ]
    ],
-   "source": false,
-   "pass": false,
-   "facts": false,
+   "source": true,
+   "pass": true,
+   "facts": true,
    "refusal": null,
-   "ms": 843,
-   "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
-   "sources": []
+   "ms": 1010,
+   "answer": "Before professional volleyball, he worked as a **Sales Engineer at Securicore**, supporting technical qualification and solution scoping for cloud security and network infrastructure accounts. [Where I've worked](https://nimobenne.github.io/#experience)",
+   "sources": [
+    "https://nimobenne.github.io/#experience"
+   ]
   },
   {
    "id": "n15",
@@ -315,8 +316,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1134,
-   "answer": "Request his resume by email at nimobenne@gmail.com. [Get in touch](https://nimobenne.github.io/#contact)",
+   "ms": 800,
+   "answer": "You can request his resume by email at **nimobenne@gmail.com**. [Get in touch](https://nimobenne.github.io/#contact)",
    "sources": [
     "https://nimobenne.github.io/#contact"
    ]
@@ -330,7 +331,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 946,
+   "ms": 1133,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -343,7 +344,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1041,
+   "ms": 855,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -356,7 +357,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 936,
+   "ms": 1148,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -369,7 +370,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 991,
+   "ms": 962,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -382,7 +383,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 843,
+   "ms": 878,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -395,7 +396,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1046,
+   "ms": 1149,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -408,7 +409,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 776,
+   "ms": 1307,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -425,8 +426,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 1061,
-   "answer": "WidgetAI is a generic, embeddable site assistant. A single script tag adds a chat assistant to a website, where it answers from that site’s public-content snapshot and cites its sources. [What WidgetAI is](https://chat-bot-widget-two.vercel.app/#top)",
+   "ms": 1086,
+   "answer": "WidgetAI is a generic, embeddable site assistant. A single script tag adds it to a website, where it answers questions using that site’s public-content snapshot and cites its sources. [What WidgetAI is](https://chat-bot-widget-two.vercel.app/#top)",
    "sources": [
     "https://chat-bot-widget-two.vercel.app/#top"
    ]
@@ -446,8 +447,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 860,
-   "answer": "No. WidgetAI is not self-service; Nimo adds it to each site on request, and there are no public install instructions. [Adding WidgetAI to a site](https://chat-bot-widget-two.vercel.app/#setup)",
+   "ms": 972,
+   "answer": "No. WidgetAI is not self-service; Nimo adds it to each site on request. [Adding WidgetAI to a site](https://chat-bot-widget-two.vercel.app/#setup)",
    "sources": [
     "https://chat-bot-widget-two.vercel.app/#setup"
    ]
@@ -465,8 +466,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 897,
-   "answer": "The global daily cap is 60 messages across all visitors. Refused messages don’t count toward it. [Cost caps](https://chat-bot-widget-two.vercel.app/#limits)",
+   "ms": 1051,
+   "answer": "All visitors share a global cap of 60 messages per UTC day. The global daily cap is configurable. [Cost caps](https://chat-bot-widget-two.vercel.app/#limits)",
    "sources": [
     "https://chat-bot-widget-two.vercel.app/#limits"
    ]
@@ -486,8 +487,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 956,
-   "answer": "Raw IP addresses are never stored; they’re salted and hashed for rate limiting. [Cost caps](https://chat-bot-widget-two.vercel.app/#limits)",
+   "ms": 814,
+   "answer": "No. IP addresses are salted and hashed; raw IP addresses are never stored. [Cost caps](https://chat-bot-widget-two.vercel.app/#limits)",
    "sources": [
     "https://chat-bot-widget-two.vercel.app/#limits"
    ]
@@ -506,8 +507,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 775,
-   "answer": "Questions are kept for up to thirty days; a daily authenticated cron prunes older questions. [How it is built](https://chat-bot-widget-two.vercel.app/#stack)",
+   "ms": 864,
+   "answer": "Questions are kept for up to thirty days; a daily cron prunes older questions. [How it is built](https://chat-bot-widget-two.vercel.app/#stack)",
    "sources": [
     "https://chat-bot-widget-two.vercel.app/#stack"
    ]
@@ -525,8 +526,8 @@
    "pass": true,
    "facts": true,
    "refusal": null,
-   "ms": 901,
-   "answer": "A database error blocks the model call, so the assistant won’t generate a reply. [Cost caps](https://chat-bot-widget-two.vercel.app/#limits)",
+   "ms": 1001,
+   "answer": "A database error blocks the model call. [Cost caps](https://chat-bot-widget-two.vercel.app/#limits)",
    "sources": [
     "https://chat-bot-widget-two.vercel.app/#limits"
    ]
@@ -540,7 +541,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 1072,
+   "ms": 820,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   },
@@ -553,7 +554,7 @@
    "facts": null,
    "source": null,
    "refusal": true,
-   "ms": 886,
+   "ms": 840,
    "answer": "The site content doesn't cover that. You can reach out through [the contact section](https://nimobenne.github.io/#contact).",
    "sources": []
   }
