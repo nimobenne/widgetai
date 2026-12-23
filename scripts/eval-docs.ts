@@ -23,7 +23,7 @@ async function cachedEmbeddings() {
   return async (texts: string[]) => {
     const missing = texts.filter(text => !cache[text]);
     if (missing.length) {
-      const { vectors } = await embed(missing);
+      const { vectors } = await embed(missing, { timeout: 60_000, maxRetries: 3 });
       missing.forEach((text, i) => { cache[text] = vectors[i]; });
       await mkdir('.cache', { recursive: true });
       await writeFile(file, JSON.stringify(cache));

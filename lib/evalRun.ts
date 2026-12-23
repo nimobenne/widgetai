@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { AnswerUsage, runAssistant, SearchOptions } from './ai';
+import { DEFAULT_MODEL, type AnswerUsage, type runAssistant, type SearchOptions } from './ai';
 import { percentile, score, type Question } from './evalScore';
 import type { Site } from './types';
 
@@ -12,7 +12,7 @@ const PRICES: Record<string, { input: number; cached: number; output: number }> 
 const EMBEDDING_PRICE = 0.02;
 const MAX_SPEND = 0.1;
 
-export const evalModel = () => process.env.OPENAI_MODEL || 'gpt-4o-mini';
+export const evalModel = () => process.env.OPENAI_MODEL || DEFAULT_MODEL;
 
 export function costOf(model: string, usage: AnswerUsage): number {
   const price = PRICES[model];

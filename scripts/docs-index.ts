@@ -57,7 +57,7 @@ async function main(siteId: string) {
   const sql = neon(url);
   let tokens = 0;
   const result = await indexSite((text, params) => sql.query(text, params), site, await loadChunks(site), async texts => {
-    const batch = await embed(texts);
+    const batch = await embed(texts, { timeout: 60_000, maxRetries: 3 });
     tokens += batch.tokens;
     return batch.vectors;
   });

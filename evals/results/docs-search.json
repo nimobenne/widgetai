@@ -19,5 +19,26 @@
    "d47",
    "d49"
   ]
+ },
+ "vector": {
+  "rightPageFirst": "40/50",
+  "rightPageInTop6": "46/50",
+  "missed": [
+   "d02",
+   "d16",
+   "d29",
+   "d49"
+  ]
+ },
+ "combined": {
+  "rightPageFirst": "35/50",
+  "rightPageInTop6": "45/50",
+  "missed": [
+   "d03",
+   "d16",
+   "d19",
+   "d29",
+   "d49"
+  ]
  }
 }

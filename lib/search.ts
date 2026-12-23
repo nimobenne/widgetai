@@ -16,8 +16,8 @@ const KEYWORD = `SELECT id, url, title, body FROM doc_chunks,
 const VECTOR = `SELECT id, url, title, body FROM doc_chunks
   WHERE site_id = $1 AND embedding IS NOT NULL ORDER BY embedding <=> $2::vector, id LIMIT $3`;
 
-export async function embed(texts: string[]): Promise<{ vectors: number[][]; tokens: number }> {
-  const client = new OpenAI({ apiKey: requiredEnv('OPENAI_API_KEY'), maxRetries: 0, timeout: 15_000 });
+export async function embed(texts: string[], { timeout = 15_000, maxRetries = 0 } = {}): Promise<{ vectors: number[][]; tokens: number }> {
+  const client = new OpenAI({ apiKey: requiredEnv('OPENAI_API_KEY'), maxRetries, timeout });
   const response = await client.embeddings.create({ model: EMBEDDING_MODEL, input: texts, encoding_format: 'float' });
   return { vectors: response.data.map(item => item.embedding), tokens: response.usage?.total_tokens ?? 0 };
 }

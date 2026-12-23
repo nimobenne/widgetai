@@ -1,5 +1,5 @@
 [
-  {"id":"n01","site":"nimo","ask":"Where is Nimo based?","must":[["Toronto"]],"source":["https://nimobenne.github.io/"]},
+  {"id":"n01","site":"nimo","ask":"Where is Nimo based?","must":[["Toronto"]],"source":["https://nimobenne.github.io/","https://nimobenne.github.io/#hero","https://nimobenne.github.io/#contact"]},
   {"id":"n02","site":"nimo","ask":"What does Nimo do for work right now?","must":[["technical sales"],["HiveRadar"]],"source":["https://nimobenne.github.io/#experience","https://nimobenne.github.io/#hero","https://nimobenne.github.io/#contact","https://nimobenne.github.io/#about"]},
   {"id":"n03","site":"nimo","ask":"Which team did he play pro volleyball for?","must":[["Karlsruhe"]],"source":["https://nimobenne.github.io/#experience","https://nimobenne.github.io/#credentials","https://nimobenne.github.io/#about"]},
   {"id":"n04","site":"nimo","ask":"What did he study, and where?","must":[["computer science"],["Fraser Valley"]],"source":["https://nimobenne.github.io/#credentials","https://nimobenne.github.io/#about"]},
