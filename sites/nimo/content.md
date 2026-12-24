@@ -13,7 +13,7 @@ Message me on LinkedIn
 What have you built?
 What do you sell?
 Where have you worked?
-Which languages do you use?
+How did you get here?
 
 AI answers from this site and my public projects. Questions are kept for 30 days without your name.
 
@@ -37,9 +37,9 @@ Reads about a company, decides if it is a good fit and shows its proof. A person
 
 Counts how many products you can build from the parts on the shelf and names the part you run out of first. The public version runs on made-up data.
 
-### [VolleyMaps](https://nimobenne.github.io/#projects)
+### [Lead Automation Pipeline](https://nimobenne.github.io/#projects)
 
-Shows where you can play pickup volleyball in Toronto, on a map with a list of games and filters.
+Looks up a lead, checks the fit and drafts a message in their language. A bad fit stops early.
 
 ### [More projects](https://nimobenne.github.io/#projects)
 
@@ -53,9 +53,9 @@ Finds the best moments in a long video and turns them into tall clips with capti
 
 Made for a client. It cuts long videos into captioned shorts and posts them on a schedule. The code is private
 
-### [Lead Automation Pipeline](https://nimobenne.github.io/#projects)
+### [VolleyMaps](https://nimobenne.github.io/#projects)
 
-Looks up a lead, checks the fit and drafts a message in their language
+Shows where you can play pickup volleyball in Toronto, on a map with a list of games and filters
 
 ### [Self-Hosted Knowledge Base](https://nimobenne.github.io/#projects)
 
@@ -85,13 +85,11 @@ Securicore, sales engineer March 2022 to March 2023
 
 Read what I did in each job
 
-## [Which languages do you use?](https://nimobenne.github.io/#languages)
+## [How did you get here?](https://nimobenne.github.io/#story)
 
-Dutch Native, I run technical calls in it
+I played pro volleyball, then started over in tech
 
-German Fluent, I run technical calls in it
-
-English Fluent
+I was born in the Netherlands and grew up in many countries. I got my computer science degree while I played, reached Germany's top league and chose tech over another contract. Now I sell hardware in Toronto and build with AI.
 
 ## [Where I've worked](https://nimobenne.github.io/#experience)
 
@@ -101,7 +99,7 @@ May 2026 to now
 
 HiveRadar, Toronto
 
-I sell edge computing hardware and WiFi survey kits, with technical calls in Dutch and German. I also build AI tools for the slow parts of my own work.
+I sell edge computing hardware and WiFi survey kits, with technical calls in Dutch and German. I also build go-to-market tools with AI, from finding leads to outreach.
 
 September 2025 to May 2026
 
@@ -159,7 +157,7 @@ Netherlands U20, European Championships
 
 I was born in the Netherlands and grew up in many countries, so I speak a few languages. For most of my life I had one goal: to be a pro volleyball player. I made it. Then I chose to start over. I got my computer science degree while I played and got into AI after that. Now I live in Toronto and I am building a second career from both.
 
-I work with Python, TypeScript, Next.js, LangGraph, the Claude API, Docker, Supabase and Vercel.
+I speak Dutch (native), German (fluent) and English (fluent). I work with Python, TypeScript, Next.js, LangGraph, the Claude API, Docker, Supabase and Vercel.
 
 Baden Volleys, 2025-26 season
 
