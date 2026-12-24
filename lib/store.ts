@@ -19,8 +19,9 @@ export interface DailyCount { site_id: string; day: string; questions: number; h
 export interface StoredStats { daily: DailyCount[]; handoffsAll: number; counters: { key: string; count: number }[] }
 
 // Visitors before this moment were promised 30 days, everyone after it 12 months.
-// shortcut: the 30-day branch is dead code once those questions are gone, remove it after 2027-01-24
 export const LONG_RETENTION_FROM = '2026-12-25T00:00:00Z';
+// The privacy page of these sites still promises 30 days. Change that page before removing a site here.
+export const SHORT_RETENTION_SITES = ['hookwerk'];
 
 export type Query = (text: string, params: unknown[]) => Promise<Record<string, unknown>[]>;
 
@@ -143,10 +144,10 @@ export class PostgresStore implements DataStore {
     const rows = await this.query(`
       WITH counters AS (DELETE FROM usage_counters WHERE expires_at <= now() RETURNING 1),
       questions AS (DELETE FROM questions WHERE created_at < now() - interval '12 months'
-        OR (created_at < $1::timestamptz AND created_at < now() - interval '30 days') RETURNING 1),
+        OR ((created_at < $1::timestamptz OR site_id = ANY($2::text[])) AND created_at < now() - interval '30 days') RETURNING 1),
       daily AS (DELETE FROM widget_question_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 89)
       SELECT (SELECT count(*)::int FROM counters) AS counters, (SELECT count(*)::int FROM questions) AS questions
-    `, [LONG_RETENTION_FROM]);
+    `, [LONG_RETENTION_FROM, SHORT_RETENTION_SITES]);
     if (rows.length !== 1) throw new Error('Pruning failed');
     return { counters: Number(rows[0].counters), questions: Number(rows[0].questions) };
   }
@@ -240,8 +241,8 @@ export class MemoryStore implements DataStore {
     const before = this.questions.length;
     const yearAgo = new Date(now);
     yearAgo.setUTCFullYear(yearAgo.getUTCFullYear() - 1);
-    const retained = this.questions.filter(({ created_at }) => created_at >= yearAgo
-      && (created_at.getTime() >= Date.parse(LONG_RETENTION_FROM) || created_at.getTime() >= now - 30 * 86400000));
+    const retained = this.questions.filter(({ site_id, created_at }) => created_at >= yearAgo
+      && ((created_at.getTime() >= Date.parse(LONG_RETENTION_FROM) && !SHORT_RETENTION_SITES.includes(site_id)) || created_at.getTime() >= now - 30 * 86400000));
     this.questions.splice(0, this.questions.length, ...retained);
     const firstDay = new Date(Date.parse(new Date(now).toISOString().slice(0, 10)) - 89 * 86400000).toISOString().slice(0, 10);
     for (const [key, row] of this.daily) {

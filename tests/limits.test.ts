@@ -165,20 +165,21 @@ test('questions asked after the switch are kept for twelve months, earlier ones 
   await db.exec(await readFile('db/schema.sql', 'utf8'));
   // The database clock is real, so shift the rows and the switch date together.
   const switchAt = Date.parse(LONG_RETENTION_FROM);
-  const asked = { 'old, 31 days': [switchAt - 86400000, 30], 'new, 31 days': [switchAt, 31], 'new, 364 days': [switchAt, 364], 'new, 367 days': [switchAt, 367] } as const;
-  const left = { 'old, 31 days': 0, 'new, 31 days': 1, 'new, 364 days': 1, 'new, 367 days': 0 } as const;
+  const asked = { 'old, 31 days': [switchAt - 86400000, 30], 'new, 31 days': [switchAt, 31], 'new, 364 days': [switchAt, 364], 'new, 367 days': [switchAt, 367], 'hookwerk, 29 days': [switchAt, 29], 'hookwerk, 31 days': [switchAt, 31] } as const;
+  const left = { 'old, 31 days': 0, 'new, 31 days': 1, 'new, 364 days': 1, 'new, 367 days': 0, 'hookwerk, 29 days': 1, 'hookwerk, 31 days': 0 } as const;
   for (const name of Object.keys(asked) as (keyof typeof asked)[]) {
     const [at, days] = asked[name];
+    const site = name.startsWith('hookwerk') ? 'hookwerk' : 'nimo';
     let clock = new Date(at);
     const memory = new MemoryStore(() => clock);
-    await memory.logQuestion('nimo', name, true);
+    await memory.logQuestion(site, name, true);
     clock = new Date(switchAt + days * 86400000 + 1000);
     await memory.prune();
     assert.equal(memory.questions.length, left[name], `memory: ${name}`);
 
     const shift = Date.now() - clock.getTime();
     await db.query('DELETE FROM questions');
-    await db.query('INSERT INTO questions(site_id, question, answered, created_at) VALUES ($1, $2, true, $3)', ['nimo', name, new Date(at + shift).toISOString()]);
+    await db.query('INSERT INTO questions(site_id, question, answered, created_at) VALUES ($1, $2, true, $3)', [site, name, new Date(at + shift).toISOString()]);
     const shifted = new Date(switchAt + shift).toISOString();
     const store = new PostgresStore(async (text, params) =>
       (await db.query<Record<string, unknown>>(text, params.map(value => value === LONG_RETENTION_FROM ? shifted : value))).rows);
