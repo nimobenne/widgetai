@@ -6,7 +6,7 @@ Setup, env vars, adding a site, embed snippet: `mdfiles/README.md`.
 
 ## Stack
 
-Next.js App Router + TypeScript on Vercel Hobby (project `chat-bot-widget`, host chat-bot-widget-two.vercel.app). OpenAI chat completions, no tools. Neon Postgres (project `dayfold`, database `widgetai`) holds only usage counters, anonymous daily totals and a 12-month question log (30 days for hookwerk, see `SHORT_RETENTION_SITES`). Site config and content snapshots live in the repo under `sites/<siteId>/`.
+Next.js App Router + TypeScript on Vercel Hobby (project `chat-bot-widget`, host chat-bot-widget-two.vercel.app). OpenAI chat completions, no tools. Neon Postgres (project `dayfold`, database `widgetai`) holds only usage counters, anonymous daily totals and a 12-month question log. Site config and content snapshots live in the repo under `sites/<siteId>/`.
 
 ## Rules
 

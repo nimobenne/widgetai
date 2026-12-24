@@ -47,7 +47,7 @@ npm run db:setup
 
 The standalone scripts read process environment variables; they do not load `.env.local` automatically. Provision the database in the existing Neon `dayfold` project outside this repository workflow. The setup script creates tables and sets existing infinite session counters to expire after 24 hours. Repeating setup does not extend finite expiries.
 
-The same setup command applies schema additions and backfills anonymous question totals from the retained question log without reducing existing totals. Question text is kept for 12 months (30 days for questions asked before 25 December 2026 and for sites in `SHORT_RETENTION_SITES`, whose own privacy page promises 30); anonymous question totals are kept for 90 UTC days. Handoff totals contain only site, UTC day and count and remain available for all-time totals. Days without retained history are zero-filled.
+The same setup command applies schema additions and backfills anonymous question totals from the retained question log without reducing existing totals. Question text is kept for 12 months (30 days for questions asked before 25 December 2026); anonymous question totals are kept for 90 UTC days. Handoff totals contain only site, UTC day and count and remain available for all-time totals. Days without retained history are zero-filled.
 
 Vercel runs `/api/cron/prune` once daily at `0 0 * * *` (UTC), compatible with Hobby cron frequency. Set `CRON_SECRET` in Vercel so scheduled requests carry `Authorization: Bearer <CRON_SECRET>`. Unauthorized requests cannot prune data.
 
