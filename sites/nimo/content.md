@@ -119,7 +119,7 @@ Postgres
 
 ↗
 
-An AI agent that reads about a company, decides if it is a good fit and drafts a first message. It must back every decision with exact quotes, and a person approves every draft. In a test on 30 made-up companies it got all 30 right, and simple keyword rules got 14. The pages were short, so it was an easy test.
+An AI agent that reads about a company, decides if it is a good fit and drafts a first message. It has to quote the pages behind every decision, and a person approves every draft. I tested it on 30 made-up companies with short, easy pages. It got all 30 right. Simple keyword rules got 14.
 
 Python
 OpenAI API
@@ -130,7 +130,7 @@ Evals
 
 ↗
 
-Finds the best moments in a long talking video and turns them into tall clips with captions. I tested it blind against random clips: I would have posted 6 of its 10 picks and 2 of the 10 random ones. That is promising, but it is one small test.
+Finds the best moments in a long talking video and turns them into tall clips with captions. I watched its 10 picks mixed with 10 random clips, without knowing which was which. I would have posted 6 of its picks and 2 of the random ones. The test is too small to prove it works.
 
 Python
 Whisper
@@ -252,6 +252,14 @@ View LinkedIn
 
 ## [GitHub projects](https://github.com/nimobenne)
 
+### [lead-agent](https://github.com/nimobenne/lead-agent)
+
+AI agent that researches a company, judges fit and drafts a message for a person to approve.
+
+Language: Python · Updated: December 2026
+
+A command-line agent that checks whether a company could resell portable rugged computer kits. It reads local pages, checks past contact and gives a decision with source quotes. A fit gets a short draft in the contact's language. A person can approve, edit or reject it. There is no send function. All companies, pages and contacts are invented.
+
 ### [AI-Run Satellite Cybersecurity Testbed on One Box](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
 
 Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
@@ -292,22 +300,6 @@ Updated: December 2026
 
 Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide.
 
-### [lead-agent](https://github.com/nimobenne/lead-agent)
-
-AI agent that researches a company, judges fit and drafts a message for a person to approve.
-
-Language: Python · Updated: December 2026
-
-A command-line agent that checks whether a company could resell portable rugged computer kits. It reads local pages, checks past contact and gives a decision with source quotes. A fit gets a short draft in the contact's language. A person can approve, edit or reject it. There is no send function. All companies, pages and contacts are invented.
-
-### [clip-finder](https://github.com/nimobenne/clip-finder)
-
-Finds the best moments in a long video and makes captioned vertical clips.
-
-Language: Python · Updated: December 2026
-
-Turn a talking video into captioned vertical clips. Files stay on disk. There are no accounts, uploads or posting features.
-
 ### [WidgetAI](https://github.com/nimobenne/widgetai)
 
 Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
@@ -317,6 +309,14 @@ Language: TypeScript · Updated: December 2026
 A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · document search demo · product page
 
 Watch as video, 54 seconds, recorded on the live demo.
+
+### [clip-finder](https://github.com/nimobenne/clip-finder)
+
+Finds the best moments in a long video and makes captioned vertical clips.
+
+Language: Python · Updated: December 2026
+
+Turn a talking video into captioned vertical clips. Files stay on disk. There are no accounts, uploads or posting features.
 
 ### [VolleyMaps](https://github.com/nimobenne/volleymaps)
 
