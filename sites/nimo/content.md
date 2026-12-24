@@ -15,7 +15,7 @@ What do you sell?
 Where have you worked?
 Which languages do you use?
 
-Typed questions go to an AI that answers from this site and my public projects. They are kept for 30 days without your name.
+AI answers from this site and my public projects. Questions are kept for 30 days without your name.
 
 ## [What have you built?](https://nimobenne.github.io/#projects)
 
