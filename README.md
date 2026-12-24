@@ -20,7 +20,7 @@ A small AI assistant that any website can add with one script tag. It answers vi
   4. daily and monthly global caps,
   5. short answers, a small model, no retries.
   All limits are reserved in Postgres before any model call, and every check fails closed.
-- **Private by design.** No IP addresses are stored (salted hashes only for rate limits). Questions are kept for 30 days without any visitor identity so answers can be improved.
+- **Private by design.** No IP addresses are stored (salted hashes only for rate limits). Questions are kept for 12 months without any visitor identity so answers can be improved.
 - **Fits the host site.** The widget is dependency-free and runs in a Shadow DOM. It inherits the host's font, takes the accent colour from a data attribute, follows light and dark mode, and works with the keyboard and at phone width.
 - **Stays current.** A weekly GitHub Action re-syncs the site snapshot and the owner's public GitHub projects.
 
@@ -75,7 +75,7 @@ flowchart LR
 | App and APIs | Next.js (App Router), TypeScript, on Vercel |
 | Answers | OpenAI Chat Completions (`gpt-6-luna`), no tools |
 | Document search | pgvector in Neon Postgres, `text-embedding-3-small` |
-| Data | Neon Postgres: usage counters, a 30-day question log and the searchable docs |
+| Data | Neon Postgres: usage counters, a 12-month question log and the searchable docs |
 | Widget | One plain JavaScript file, Shadow DOM, no dependencies |
 | Quality | Node test runner (74 tests), CI on every push |
 

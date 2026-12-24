@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { isAdmin } from '@/lib/adminAuth';
-import { periodCounts } from '@/lib/adminStats';
+import { mostAsked, periodCounts } from '@/lib/adminStats';
 import { listSites } from '@/lib/sites';
 import { getStore, type StoredStats, type QuestionRow } from '@/lib/store';
 import { messageCaps } from '@/lib/limits';
@@ -38,7 +38,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <label><input type="checkbox" name="unanswered" value="1" defaultChecked={unanswered} /> Unanswered only</label>
       <button type="submit">Refresh</button>
     </form>
-    <p>All dates and daily windows use UTC. Loads on open and Refresh.</p>
+    <p>All dates and daily windows use UTC. Loads on open and Refresh. To test a site without filling this log, open it once with <code>?widgetai-test=1</code> at the end of its address. <code>?widgetai-test=0</code> turns that off.</p>
     {!data ? <p role="alert">Stats are unavailable. Check the server configuration and try Refresh.</p> : <>
       <p>Shared message caps across all sites: today {count(`global:day:${today}`)} / {data.caps.dailyCap}; calendar month {count(`global:month:${today.slice(0, 7)}`)} / {data.caps.monthlyCap}. Reservations include failed or rejected model requests.</p>
       {data.sites.map(site => {
@@ -52,8 +52,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <tbody><tr><th scope="row">Messages</th><td>{messages.today}</td><td>{messages.week}</td><td>{messages.month}</td></tr>
               <tr><th scope="row">Handoffs</th><td>{handoffs.today}</td><td>{handoffs.week}</td><td>{handoffs.month}</td></tr></tbody></table></div>
           <p>Handoff cap reserved today: {count(`handoff:site:day:${site.siteId}:${today}`)} / 20. Each IP hash can reserve 3 per UTC day across all sites.</p>
-          <div className="admin-table"><table><caption>Question log · last 30 UTC days</caption><thead><tr><th scope="col">Question</th><th scope="col">Answered</th><th scope="col">Date (UTC)</th></tr></thead>
-            <tbody>{questions.map((row, i) => <tr key={i}><td className="admin-question">{row.question}</td><td>{row.answered ? 'Yes' : 'No'}</td><td><time dateTime={row.created_at.toISOString()}>{row.created_at.toISOString().replace('T', ' ').slice(0, 19)}</time></td></tr>)}</tbody>
+          <div className="admin-table"><table><caption>Most asked · unanswered first, top 20</caption><thead><tr><th scope="col">Question</th><th scope="col">Asked</th><th scope="col">Unanswered</th><th scope="col">Last (UTC)</th></tr></thead>
+            <tbody>{mostAsked(questions).slice(0, 20).map(row => <tr key={row.question}><td className="admin-question">{row.question}</td><td>{row.times}</td><td>{row.unanswered}</td><td>{row.last.toISOString().slice(0, 10)}</td></tr>)}</tbody>
+          </table></div>
+          <div className="admin-table"><table><caption>Question log · latest 200 of {questions.length}</caption><thead><tr><th scope="col">Question</th><th scope="col">Answered</th><th scope="col">Date (UTC)</th></tr></thead>
+            <tbody>{questions.slice(0, 200).map((row, i) => <tr key={i}><td className="admin-question">{row.question}</td><td>{row.answered ? 'Yes' : 'No'}</td><td><time dateTime={row.created_at.toISOString()}>{row.created_at.toISOString().replace('T', ' ').slice(0, 19)}</time></td></tr>)}</tbody>
           </table>{questions.length === 0 && <p>No questions in this view.</p>}</div>
         </section>;
       })}

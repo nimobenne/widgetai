@@ -26,6 +26,17 @@
     sessionId = crypto.randomUUID();
   }
 
+  // Open a site once with ?widgetai-test=1 to keep your own questions out of its log, =0 to stop.
+  let testMode = false;
+  try {
+    const flag = new URL(location.href).searchParams.get('widgetai-test');
+    if (flag === '1') localStorage.setItem('widgetai-test', '1');
+    if (flag === '0') localStorage.removeItem('widgetai-test');
+    testMode = localStorage.getItem('widgetai-test') === '1';
+  } catch {
+    // Without storage every question counts as a visitor's.
+  }
+
   const root = document.createElement('div');
   root.dataset.widgetai = '';
 
@@ -852,7 +863,7 @@
 
     let answer;
     try {
-      const body = { siteId, sessionId, message: question, history: history.slice(-2) };
+      const body = { siteId, sessionId, message: question, history: history.slice(-2), ...(testMode && { test: true }) };
       let response = await fetch(`${apiBase}/api/chat`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-widget-token': token },

@@ -18,6 +18,10 @@ export interface QuestionRow { site_id: string; question: string; answered: bool
 export interface DailyCount { site_id: string; day: string; questions: number; handoffs: number }
 export interface StoredStats { daily: DailyCount[]; handoffsAll: number; counters: { key: string; count: number }[] }
 
+// Visitors before this moment were promised 30 days, everyone after it 12 months.
+// shortcut: the 30-day branch is dead code once those questions are gone, remove it after 2027-01-24
+export const LONG_RETENTION_FROM = '2026-12-25T00:00:00Z';
+
 export type Query = (text: string, params: unknown[]) => Promise<Record<string, unknown>[]>;
 
 function handoffKeys({ siteId, ipHash, day }: HandoffReservation) {
@@ -131,7 +135,6 @@ export class PostgresStore implements DataStore {
 
   async readQuestions(): Promise<QuestionRow[]> {
     const rows = await this.query(`SELECT site_id, question, answered, created_at FROM questions
-      WHERE created_at >= (((now() AT TIME ZONE 'UTC')::date - 29)::timestamp AT TIME ZONE 'UTC')
       ORDER BY created_at DESC`, []);
     return rows.map(row => ({ site_id: String(row.site_id), question: String(row.question), answered: row.answered === true, created_at: new Date(String(row.created_at)) }));
   }
@@ -139,10 +142,11 @@ export class PostgresStore implements DataStore {
   async prune() {
     const rows = await this.query(`
       WITH counters AS (DELETE FROM usage_counters WHERE expires_at <= now() RETURNING 1),
-      questions AS (DELETE FROM questions WHERE created_at < now() - interval '30 days' RETURNING 1),
+      questions AS (DELETE FROM questions WHERE created_at < now() - interval '12 months'
+        OR (created_at < $1::timestamptz AND created_at < now() - interval '30 days') RETURNING 1),
       daily AS (DELETE FROM widget_question_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 89)
       SELECT (SELECT count(*)::int FROM counters) AS counters, (SELECT count(*)::int FROM questions) AS questions
-    `, []);
+    `, [LONG_RETENTION_FROM]);
     if (rows.length !== 1) throw new Error('Pruning failed');
     return { counters: Number(rows[0].counters), questions: Number(rows[0].questions) };
   }
@@ -224,8 +228,7 @@ export class MemoryStore implements DataStore {
   }
 
   async readQuestions(): Promise<QuestionRow[]> {
-    const since = Date.parse(this.clock().toISOString().slice(0, 10)) - 29 * 86400000;
-    return this.questions.filter(row => row.created_at.getTime() >= since).sort((a, b) => b.created_at.getTime() - a.created_at.getTime());
+    return [...this.questions].sort((a, b) => b.created_at.getTime() - a.created_at.getTime());
   }
 
   async prune() {
@@ -235,7 +238,10 @@ export class MemoryStore implements DataStore {
       if (counter.expiresAt <= now) { this.counters.delete(key); counters++; }
     }
     const before = this.questions.length;
-    const retained = this.questions.filter(question => question.created_at.getTime() >= now - 30 * 86400000);
+    const yearAgo = new Date(now);
+    yearAgo.setUTCFullYear(yearAgo.getUTCFullYear() - 1);
+    const retained = this.questions.filter(({ created_at }) => created_at >= yearAgo
+      && (created_at.getTime() >= Date.parse(LONG_RETENTION_FROM) || created_at.getTime() >= now - 30 * 86400000));
     this.questions.splice(0, this.questions.length, ...retained);
     const firstDay = new Date(Date.parse(new Date(now).toISOString().slice(0, 10)) - 89 * 86400000).toISOString().slice(0, 10);
     for (const [key, row] of this.daily) {

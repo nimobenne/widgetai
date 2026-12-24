@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
 import { NextRequest } from 'next/server';
 import { credentialsOk, newAdminSession, verifyAdminSession } from '../lib/adminAuth';
-import { createSummaryHandler } from '../lib/adminStats';
+import { createSummaryHandler, mostAsked } from '../lib/adminStats';
 import { MemoryStore } from '../lib/store';
 import { createRequire } from 'node:module';
 import { login, logout } from '../app/admin/actions';
@@ -97,6 +97,13 @@ test('summary returns counts only, 90 UTC days, independent 7/30-day totals and 
   const nextBody = await next.json();
   assert.equal(nextBody.goal.month, 1);
   assert.equal(nextBody.conversion.month, 33.3);
+});
+
+test('most asked joins the same question and puts unanswered ones first', () => {
+  const row = (question: string, answered: boolean, day: number) => ({ site_id: 'nimo', question, answered, created_at: new Date(Date.UTC(2026, 0, day)) });
+  const list = mostAsked([row('What do you sell?', true, 5), row('what do  you sell', true, 4), row('Do you travel?', false, 3), row('WHAT DO YOU SELL?!', true, 2), row('Where?', true, 1)]);
+  assert.deepEqual(list.map(({ question, times, unanswered }) => [question, times, unanswered]), [['Do you travel?', 1, 1], ['What do you sell?', 3, 0], ['Where?', 1, 0]]);
+  assert.equal(list[1].last.getUTCDate(), 5);
 });
 
 test('summary returns zero conversion without questions and fails closed on DB errors', async () => {

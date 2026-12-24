@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MemoryStore, PostgresStore, getStore } from '../lib/store';
+import { readFile } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+import { vector } from '@electric-sql/pglite-pgvector';
+import { LONG_RETENTION_FROM, MemoryStore, PostgresStore, getStore } from '../lib/store';
 import { usageInput } from '../lib/limits';
 
 const now = new Date('2026-01-31T12:00:00Z');
@@ -146,7 +149,7 @@ test('production without DATABASE_URL never falls back to memory', () => {
   else Object.assign(process.env, { NODE_ENV: previous });
 });
 
-test('question log truncates and prunes after thirty days with expired counters', async () => {
+test('question log truncates and keeps the thirty days promised before the switch, with expired counters', async () => {
   let clock = now;
   const store = new MemoryStore(() => clock);
   await store.logQuestion('nimo', 'q'.repeat(600), false);
@@ -155,6 +158,34 @@ test('question log truncates and prunes after thirty days with expired counters'
   await store.reserveUsage(input());
   clock = new Date('2026-03-03T00:00:00Z');
   assert.deepEqual(await store.prune(), { counters: 5, questions: 1 });
+});
+
+test('questions asked after the switch are kept for twelve months, earlier ones for thirty days, in both stores', async () => {
+  const db = new PGlite({ extensions: { vector } });
+  await db.exec(await readFile('db/schema.sql', 'utf8'));
+  // The database clock is real, so shift the rows and the switch date together.
+  const switchAt = Date.parse(LONG_RETENTION_FROM);
+  const asked = { 'old, 31 days': [switchAt - 86400000, 30], 'new, 31 days': [switchAt, 31], 'new, 364 days': [switchAt, 364], 'new, 367 days': [switchAt, 367] } as const;
+  const left = { 'old, 31 days': 0, 'new, 31 days': 1, 'new, 364 days': 1, 'new, 367 days': 0 } as const;
+  for (const name of Object.keys(asked) as (keyof typeof asked)[]) {
+    const [at, days] = asked[name];
+    let clock = new Date(at);
+    const memory = new MemoryStore(() => clock);
+    await memory.logQuestion('nimo', name, true);
+    clock = new Date(switchAt + days * 86400000 + 1000);
+    await memory.prune();
+    assert.equal(memory.questions.length, left[name], `memory: ${name}`);
+
+    const shift = Date.now() - clock.getTime();
+    await db.query('DELETE FROM questions');
+    await db.query('INSERT INTO questions(site_id, question, answered, created_at) VALUES ($1, $2, true, $3)', ['nimo', name, new Date(at + shift).toISOString()]);
+    const shifted = new Date(switchAt + shift).toISOString();
+    const store = new PostgresStore(async (text, params) =>
+      (await db.query<Record<string, unknown>>(text, params.map(value => value === LONG_RETENTION_FROM ? shifted : value))).rows);
+    await store.prune();
+    assert.equal((await store.readQuestions()).length, left[name], `postgres: ${name}`);
+  }
+  await db.close();
 });
 
 test('rejected traffic cannot create fresh session or IP rows beyond the gates', async () => {

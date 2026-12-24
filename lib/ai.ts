@@ -14,7 +14,8 @@ const inputSchema = z.object({
   siteId: siteIdSchema,
   sessionId: z.string().trim().min(1).max(128),
   message: z.string().trim().min(1).max(500),
-  history: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string() })).optional()
+  history: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string() })).optional(),
+  test: z.boolean().optional()
 });
 
 export function validateChatInput(payload: unknown) { return inputSchema.parse(payload); }

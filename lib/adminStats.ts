@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { getStore, type DailyCount, type DataStore } from './store';
+import { getStore, type DailyCount, type DataStore, type QuestionRow } from './store';
 import { logFailure } from './observability';
 
 export function periodCounts(rows: DailyCount[], field: 'questions' | 'handoffs', now: Date) {
@@ -8,6 +8,19 @@ export function periodCounts(rows: DailyCount[], field: 'questions' | 'handoffs'
   const dayBefore = (days: number) => new Date(Date.parse(today) - days * 86400000).toISOString().slice(0, 10);
   const sum = (start: string) => rows.filter(row => row.day >= start && row.day <= today).reduce((total, row) => total + row[field], 0);
   return { today: sum(today), week: sum(dayBefore(6)), month: sum(dayBefore(29)) };
+}
+
+/** Same question in other capitals, spacing or end punctuation counts as one. Most often unanswered first. Rows come newest first. */
+export function mostAsked(rows: QuestionRow[]) {
+  const groups = new Map<string, { question: string; times: number; unanswered: number; last: Date }>();
+  for (const row of rows) {
+    const key = row.question.toLowerCase().replace(/\s+/g, ' ').replace(/[\s?!.]+$/, '').trim();
+    const group = groups.get(key) ?? { question: row.question, times: 0, unanswered: 0, last: row.created_at };
+    group.times++;
+    if (!row.answered) group.unanswered++;
+    groups.set(key, group);
+  }
+  return [...groups.values()].sort((a, b) => b.unanswered - a.unanswered || b.times - a.times || b.last.getTime() - a.last.getTime());
 }
 
 export function createSummaryHandler(deps: { getStore: () => Pick<DataStore, 'readStats'>; clock?: () => Date } = { getStore }) {

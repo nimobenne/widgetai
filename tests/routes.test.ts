@@ -58,6 +58,15 @@ test('chat reserves before model call and stores only the question fields', asyn
   assert.equal(h.store.questions[0].answered, true);
 });
 
+test('a test question is answered and capped but stays out of the log', async () => {
+  const h = harness();
+  assert.equal((await h.handler(request({ ...payload, test: true }))).status, 200);
+  assert.equal(h.dbCalls(), 1);
+  assert.equal(h.store.questions.length, 0);
+  assert.equal((await h.store.readStats()).daily.length, 0);
+  assert.equal((await h.handler(request({ ...payload, test: 'yes' }))).status, 400);
+});
+
 test('chat passes trusted headers to reservation so spoofed forwarded IPs share a cap', async () => {
   const store = new MemoryStore();
   const hashes: string[] = [];

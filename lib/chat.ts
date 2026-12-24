@@ -40,7 +40,7 @@ export function createChatHandler(deps: { getStore: () => Pick<DataStore, 'reser
       service = 'openai';
       const result = await deps.runAssistant(site, input);
       service = 'db';
-      await store.logQuestion(site.siteId, input.message, result.answered);
+      if (!input.test) await store.logQuestion(site.siteId, input.message, result.answered);
       return widgetJson(req, site, { message: result.message, sources: result.sources, answered: result.answered, ...('smallTalk' in result && { smallTalk: true }) });
     } catch (error) {
       if (error instanceof BodyError) return widgetJson(req, site, { message: error.message }, error.status);
