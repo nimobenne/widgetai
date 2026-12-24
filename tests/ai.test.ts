@@ -56,7 +56,7 @@ test('unsupported, empty and refused answers fall back to the site contact URL',
 test('uncited on-topic replies use the best matching snapshot section', async t => {
   process.env.OPENAI_API_KEY = 'test-key';
   const site = (await getSite('nimo'))!;
-  const output = 'VolleyMaps helps you find pickup volleyball in Toronto.';
+  const output = 'VolleyMaps shows where you can play pickup volleyball in Toronto.';
   t.mock.method(OpenAI.Chat.Completions.prototype, 'create', async () => ({ choices: [{ message: { content: output } }] }));
   const result = await runAssistant(site, { message: 'What is VolleyMaps?' });
   assert.equal(result.message, output);
