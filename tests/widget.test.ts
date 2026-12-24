@@ -33,7 +33,7 @@ class Element {
   async submit() { await this.listeners.submit({ preventDefault() {} }); }
 }
 
-async function widget(handoff: boolean, answered = false, handoffStatus = 200, lead = '', smallTalk = false) {
+async function widget(handoff: boolean, answered = false, handoffStatus = 200, lead = '', smallTalk = false, limited = false) {
   const elements: Element[] = [];
   const make = (tag: string) => { const element = new Element(tag); elements.push(element); return element; };
   const target = make('target');
@@ -50,6 +50,7 @@ async function widget(handoff: boolean, answered = false, handoffStatus = 200, l
       if (url.includes('/config')) return Response.json({ handoff, widgetToken: 'test-token', greeting: 'Hello', starters: [] });
       if (lead && url.endsWith(lead)) return Response.json({ ok: true });
       if (url.endsWith('/handoff')) return Response.json({ ok: handoffStatus === 200, message: 'Delivery unavailable' }, { status: handoffStatus });
+      if (limited) return Response.json({ message: 'Taking a break', limited: true }, { status: 429 });
       return Response.json({ message: 'The site content does not cover that.', sources: [], answered, smallTalk });
     }
   });
@@ -117,6 +118,12 @@ test('data-lead sends contact details only to the host site, and is offered at a
   assert.deepEqual(requests.at(-1)?.body, { intent: 'chat', email: 'visitor@example.com', name: '', message: 'A public project question?', consent: true });
   assert.equal(requests.some(req => req.url.endsWith('/handoff')), false);
   assert.ok(elements.some(node => node.events?.includes('widgetai:lead')));
+});
+
+test('at the message cap the contact form opens with the question in it', async () => {
+  const { form } = await widget(false, false, 200, '/api/subscribe', false, true);
+  assert.equal(form!.children.find(node => node.textContent === 'Question')!.children[0].value, 'A public project question?');
+  assert.equal((await widget(false, false, 200, '', false, true)).form, undefined);
 });
 
 test('small talk does not open the contact form', async () => {

@@ -1,6 +1,6 @@
 # WidgetAI
 
-Embeddable site assistant. One script tag on any site; answers only from that site's content, cites sections, refuses everything else. Nimo's portfolio project. First tenant: his personal site nimobenne.github.io (`sites/nimo`). Second: the product page itself (`sites/widgetai`). Third: hookwerk.ca (`sites/hookwerk`, Hookwerk sells this as a paid add-on; a message cap per site, #13, comes before the first client).
+Embeddable site assistant. One script tag on any site; answers only from that site's content, cites sections, refuses everything else. Nimo's portfolio project. First tenant: his personal site nimobenne.github.io (`sites/nimo`). Second: the product page itself (`sites/widgetai`). Third: hookwerk.ca (`sites/hookwerk`, Hookwerk sells this as a paid add-on).
 
 Setup, env vars, adding a site, embed snippet: `mdfiles/README.md`.
 
@@ -12,7 +12,7 @@ Next.js App Router + TypeScript on Vercel Hobby (project `chat-bot-widget`, host
 
 - Admin login: 5 failed tries per IP per 15 min (`lib/adminLoginLimit.ts`, in-memory). Security pass 2026-12-17: issue #4.
 
-- Cost must stay hard-capped. Layers: dedicated OpenAI project key with prepaid credit and auto-recharge off; `CHAT_ENABLED` kill switch (anything but `true` = off); per-IP, per-session, daily and monthly caps reserved in Postgres before any OpenAI call; checks fail closed. Never add a path that calls OpenAI before the reservation.
+- Cost must stay hard-capped. Layers: dedicated OpenAI project key with prepaid credit and auto-recharge off; `CHAT_ENABLED` kill switch (anything but `true` = off); per-IP, per-session, per-site and shared daily and monthly caps reserved in Postgres before any OpenAI call; checks fail closed. Never add a path that calls OpenAI before the reservation.
 - Answers come only from the site snapshot, or from `doc_chunks` for a site with a `docs` setting. No outside knowledge, no tools.
 - A change to the prompt, model or search gets scored with `npm run eval` and `npm run eval:docs` first (`mdfiles/README.md`).
 - Production builds run `vercel-build`: schema, docs index, then `next build`. The model is set in code (`DEFAULT_MODEL`); `CHAT_MODEL` overrides it. After a model or request change, ask one live question right after deploy, on a page opened with `?widgetai-test=1` so it stays out of the question log.

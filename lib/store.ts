@@ -33,7 +33,7 @@ export class PostgresStore implements DataStore {
   constructor(private query: Query) {}
 
   async reserveUsage(input: UsageInput): Promise<boolean> {
-    // Lock global windows first; rejected traffic cannot create fresh IP or session rows.
+    // Lock the shared windows (all sites, then this site) first; rejected traffic cannot create fresh IP or session rows.
     const rows = await this.query(`
       WITH windows(key, cap, expires_at) AS (
         VALUES
@@ -44,16 +44,20 @@ export class PostgresStore implements DataStore {
           ('global:day:' || to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD'), $3::int,
             (date_trunc('day', now() AT TIME ZONE 'UTC') + interval '1 day') AT TIME ZONE 'UTC'),
           ('global:month:' || to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM'), $4::int,
+            (date_trunc('month', now() AT TIME ZONE 'UTC') + interval '1 month') AT TIME ZONE 'UTC'),
+          ('site:day:' || $5 || ':' || to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD'), $6::int,
+            (date_trunc('day', now() AT TIME ZONE 'UTC') + interval '1 day') AT TIME ZONE 'UTC'),
+          ('site:month:' || $5 || ':' || to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM'), $7::int,
             (date_trunc('month', now() AT TIME ZONE 'UTC') + interval '1 month') AT TIME ZONE 'UTC')
-      ), globals AS (
+      ), shared AS (
         INSERT INTO usage_counters(key, count, expires_at)
-        SELECT key, 1, expires_at FROM windows WHERE key LIKE 'global:%' ORDER BY key
+        SELECT key, 1, expires_at FROM windows WHERE key NOT LIKE 'ip:%' ORDER BY key
         ON CONFLICT (key) DO UPDATE SET count = LEAST(usage_counters.count::bigint + 1, 2147483647)::int
         RETURNING key, count
       ), ips AS (
         INSERT INTO usage_counters(key, count, expires_at)
         SELECT key, 1, expires_at FROM windows
-        WHERE key LIKE 'ip:%' AND (SELECT count(*) = 2 AND bool_and(g.count <= w.cap) FROM globals g JOIN windows w USING (key))
+        WHERE key LIKE 'ip:%' AND (SELECT count(*) = 4 AND bool_and(s.count <= w.cap) FROM shared s JOIN windows w USING (key))
         ORDER BY key
         ON CONFLICT (key) DO UPDATE SET count = LEAST(usage_counters.count::bigint + 1, 2147483647)::int
         RETURNING key, count
@@ -66,8 +70,8 @@ export class PostgresStore implements DataStore {
           expires_at = CASE WHEN usage_counters.expires_at <= now() THEN EXCLUDED.expires_at ELSE usage_counters.expires_at END
         RETURNING count
       )
-      SELECT count(*) = 1 AND bool_and(count <= 20) AS allowed, (SELECT array_agg(key) FROM globals) AS reserved FROM session
-    `, [input.ipHash, input.sessionHash, input.dailyCap, input.monthlyCap]);
+      SELECT count(*) = 1 AND bool_and(count <= 20) AS allowed, (SELECT array_agg(key) FROM shared) AS reserved FROM session
+    `, [input.ipHash, input.sessionHash, input.dailyCap, input.monthlyCap, input.siteId, input.siteDailyCap, input.siteMonthlyCap]);
     if (rows.length !== 1) return false;
     if (rows[0].allowed === true) return true;
     // A refused request never reaches OpenAI, so it must not use up the shared allowance.
@@ -126,7 +130,7 @@ export class PostgresStore implements DataStore {
       ORDER BY day, site_id`, []);
     const all = await this.query('SELECT coalesce(sum(count), 0) AS count FROM widget_handoff_daily', []);
     const counters = await this.query(`SELECT key, count FROM usage_counters WHERE expires_at > now()
-      AND (key LIKE 'global:%' OR key LIKE 'handoff:site:day:%')`, []);
+      AND (key LIKE 'global:%' OR key LIKE 'site:%' OR key LIKE 'handoff:site:day:%')`, []);
     return {
       daily: daily.map(row => ({ site_id: String(row.site_id), day: String(row.day), questions: Number(row.questions), handoffs: Number(row.handoffs) })),
       handoffsAll: Number(all[0]?.count ?? 0),
@@ -164,11 +168,14 @@ export class MemoryStore implements DataStore {
     const day = now.toISOString().slice(0, 10);
     const month = day.slice(0, 7);
     const nextDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    const nextMonth = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
     const windows: [string, number, number][] = [
       [`ip:minute:${input.ipHash}:${now.toISOString().slice(0, 16)}`, 5, Math.floor(now.getTime() / 60000) * 60000 + 60000],
       [`ip:day:${input.ipHash}:${day}`, 30, nextDay],
       [`global:day:${day}`, input.dailyCap, nextDay],
-      [`global:month:${month}`, input.monthlyCap, Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)]
+      [`global:month:${month}`, input.monthlyCap, nextMonth],
+      [`site:day:${input.siteId}:${day}`, input.siteDailyCap, nextDay],
+      [`site:month:${input.siteId}:${month}`, input.siteMonthlyCap, nextMonth]
     ];
     const increment = ([key, cap, expiresAt]: [string, number, number]) => {
       const previous = this.counters.get(key);
@@ -178,11 +185,11 @@ export class MemoryStore implements DataStore {
       this.counters.set(key, { count, expiresAt });
       return count <= cap;
     };
-    const globals = windows.slice(2);
-    if (globals.map(increment).every(Boolean)
+    const shared = windows.slice(2);
+    if (shared.map(increment).every(Boolean)
       && windows.slice(0, 2).map(increment).every(Boolean)
       && increment([`session:${input.sessionHash}`, 20, now.getTime() + 86400000])) return true;
-    for (const [key] of globals) this.counters.get(key)!.count--;
+    for (const [key] of shared) this.counters.get(key)!.count--;
     return false;
   }
 

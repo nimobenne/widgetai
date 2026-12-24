@@ -36,7 +36,7 @@ export function createChatHandler(deps: { getStore: () => Pick<DataStore, 'reser
       }
       service = 'db';
       const store = deps.getStore();
-      if (!await store.reserveUsage(usageInput(req.headers, input.siteId, input.sessionId))) return limited(429);
+      if (!await store.reserveUsage(usageInput(req.headers, site, input.sessionId))) return limited(429);
       service = 'openai';
       const result = await deps.runAssistant(site, input);
       service = 'db';

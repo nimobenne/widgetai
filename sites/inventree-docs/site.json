@@ -6,5 +6,7 @@
   "starters": ["How do I back up my data?", "How do I make MFA mandatory?", "What is a build output?"],
   "sourceUrls": ["https://docs.inventree.org/en/stable/"],
   "contactUrl": "https://nimobenne.github.io/#contact",
+  "dailyCap": 30,
+  "monthlyCap": 300,
   "docs": { "repo": "inventree/InvenTree", "ref": "1.7.7", "path": "docs/docs", "exclude": ["releases/"], "baseUrl": "https://docs.inventree.org/en/stable/" }
 }

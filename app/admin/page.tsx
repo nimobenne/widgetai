@@ -51,6 +51,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <div className="admin-table"><table><caption>Activity counts</caption><thead><tr><th scope="col">Metric</th><th scope="col">Today</th><th scope="col">7 days</th><th scope="col">30 days</th></tr></thead>
             <tbody><tr><th scope="row">Messages</th><td>{messages.today}</td><td>{messages.week}</td><td>{messages.month}</td></tr>
               <tr><th scope="row">Handoffs</th><td>{handoffs.today}</td><td>{handoffs.week}</td><td>{handoffs.month}</td></tr></tbody></table></div>
+          <p>Message cap: today {count(`site:day:${site.siteId}:${today}`)} / {site.dailyCap}; calendar month {count(`site:month:${site.siteId}:${today.slice(0, 7)}`)} / {site.monthlyCap}.</p>
           <p>Handoff cap reserved today: {count(`handoff:site:day:${site.siteId}:${today}`)} / 20. Each IP hash can reserve 3 per UTC day across all sites.</p>
           <div className="admin-table"><table><caption>Most asked · unanswered first, top 20</caption><thead><tr><th scope="col">Question</th><th scope="col">Asked</th><th scope="col">Unanswered</th><th scope="col">Last (UTC)</th></tr></thead>
             <tbody>{mostAsked(questions).slice(0, 20).map(row => <tr key={row.question}><td className="admin-question">{row.question}</td><td>{row.times}</td><td>{row.unanswered}</td><td>{row.last.toISOString().slice(0, 10)}</td></tr>)}</tbody>

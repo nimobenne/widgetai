@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { UsageInput } from './types';
+import type { SiteConfig, UsageInput } from './types';
 import { ConfigurationError, requiredEnv } from './observability';
 
 function cap(name: 'DAILY_MESSAGE_CAP' | 'MONTHLY_MESSAGE_CAP', fallback: number): number {
@@ -11,10 +11,13 @@ function cap(name: 'DAILY_MESSAGE_CAP' | 'MONTHLY_MESSAGE_CAP', fallback: number
   return Number(value);
 }
 
-export function usageInput(headers: Headers, siteId: string, sessionId: string): UsageInput {
+export function usageInput(headers: Headers, site: Pick<SiteConfig, 'siteId' | 'dailyCap' | 'monthlyCap'>, sessionId: string): UsageInput {
   return {
+    siteId: site.siteId,
+    siteDailyCap: site.dailyCap,
+    siteMonthlyCap: site.monthlyCap,
     ipHash: ipHash(headers),
-    sessionHash: createHash('sha256').update(JSON.stringify([siteId, sessionId])).digest('hex'),
+    sessionHash: createHash('sha256').update(JSON.stringify([site.siteId, sessionId])).digest('hex'),
     ...messageCaps()
   };
 }

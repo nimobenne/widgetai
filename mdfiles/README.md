@@ -24,14 +24,16 @@ Use Node.js 22 or newer (required by the OpenAI SDK). Install with `npm install`
 | `DATABASE_URL` | Neon Postgres connection URL; required in production |
 | `WIDGET_SIGNING_SECRET` | Random secret for site/hostname-bound HMAC tokens; required in all environments |
 | `IP_SALT` | Independent random secret for hashing the first forwarded IP hop; required for chat |
-| `DAILY_MESSAGE_CAP` | Global UTC daily reservation cap, default `60` |
-| `MONTHLY_MESSAGE_CAP` | Global UTC calendar month reservation cap, default `1200` |
+| `DAILY_MESSAGE_CAP` | UTC daily reservation cap for all sites together, default `60`, production `500` |
+| `MONTHLY_MESSAGE_CAP` | UTC calendar month reservation cap for all sites together, default `1200`, production `5000` |
 | `CRON_SECRET` | Bearer secret protecting `/api/cron/prune` |
 | `TELEGRAM_BOT_TOKEN` | Server-only Telegram bot token for handoff notifications |
 | `TELEGRAM_CHAT_ID` | Site owner's Telegram destination; both Telegram settings enable the form |
 | `ADMIN_USER` | Private admin username |
 | `ADMIN_PASS` | Private admin password |
 | `HUB_STATS_KEY` | Server-only bearer key for the hub summary; at least 24 characters |
+
+Each site also has its own `dailyCap` and `monthlyCap` in `sites/<id>/site.json`: 100 and 1,000 for a client, 30 and 300 for a demo. Keep the sum of all sites under the two shared caps; raise those before adding a fourth client. At a cap the widget opens the contact form.
 
 Use separate random values for the signing secret, IP salt, and cron secret. A global cap of `0` blocks all model calls. Invalid caps fail closed. Request failures log fixed error classes, numeric upstream statuses, and safe reason codes such as `openai_401`, `db_timeout`, and `missing_openai_api_key`. Missing required settings are reported on the first request that needs them. Logs never include exception messages, upstream bodies, prompts, IPs, tokens, or session IDs. Without `DATABASE_URL`, development and tests use an in-memory store behind the same interface. Production and Vercel deployments require Postgres and never fall back to memory after an error. Memory counters reset with the local process and are unsuitable for production.
 
@@ -65,7 +67,9 @@ To add a site:
      "greeting": "Hi! Ask me about Example.",
      "starters": ["What is Example?", "What does it do?", "How do I get in touch?"],
      "sourceUrls": ["https://example.com/"],
-     "contactUrl": "https://example.com/#contact"
+     "contactUrl": "https://example.com/#contact",
+     "dailyCap": 100,
+     "monthlyCap": 1000
    }
    ```
 

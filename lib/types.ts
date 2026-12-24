@@ -6,6 +6,9 @@ export interface SiteConfig {
   starters: [string, string, string];
   sourceUrls: string[];
   contactUrl: string;
+  /** This site's own share of the message caps, per UTC day and calendar month. */
+  dailyCap: number;
+  monthlyCap: number;
   github?: { user: string; exclude?: string[]; monorepos?: string[] };
   extraFiles?: string[];
   /** Set when the site is answered by document search instead of a snapshot. */
@@ -16,6 +19,9 @@ export interface Site extends SiteConfig { content: string }
 export interface Source { title: string; url: string }
 export interface HistoryMessage { role: 'user' | 'assistant'; content: string }
 export interface UsageInput {
+  siteId: string;
+  siteDailyCap: number;
+  siteMonthlyCap: number;
   ipHash: string;
   sessionHash: string;
   dailyCap: number;

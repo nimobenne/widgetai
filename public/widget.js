@@ -887,6 +887,7 @@
         addBubble(answer.message || 'The assistant is busy right now. Please try again later.', 'assistant', [], true);
         input.disabled = true;
         send.disabled = true;
+        addHandoff(question);
       } else if (!response.ok) {
         throw new Error(answer.message || 'Your question could not be sent.');
       } else {

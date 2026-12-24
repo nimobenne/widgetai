@@ -35,7 +35,7 @@ test('sync fetches every source and replaces snapshots only after all sources su
     await mkdir(path.join(root, 'sites', 'fixture'), { recursive: true });
     await writeFile(path.join(root, 'sites', 'fixture', 'site.json'), JSON.stringify({
       siteId: 'fixture', name: 'Fixture', allowedDomains: ['example.com'], greeting: 'Hello',
-      starters: ['One', 'Two', 'Three'], sourceUrls: ['https://example.com/one', 'https://example.com/two'], contactUrl: 'https://example.com/#contact'
+      starters: ['One', 'Two', 'Three'], sourceUrls: ['https://example.com/one', 'https://example.com/two'], contactUrl: 'https://example.com/#contact', dailyCap: 1, monthlyCap: 1
     }));
     const snapshot = path.join(root, 'sites', 'fixture', 'content.md');
     await writeFile(snapshot, 'Existing content');
@@ -124,7 +124,7 @@ test('sync renders labeled GitHub metadata and shortens excerpts to keep the sna
     await mkdir(path.join(root, 'sites', 'fixture'), { recursive: true });
     await writeFile(path.join(root, 'sites', 'fixture', 'site.json'), JSON.stringify({
       siteId: 'fixture', name: 'Fixture', allowedDomains: ['example.com'], greeting: 'Hello',
-      starters: ['One', 'Two', 'Three'], sourceUrls: ['https://example.com/'], contactUrl: 'https://example.com/#contact', github: { user: 'nimo' }
+      starters: ['One', 'Two', 'Three'], sourceUrls: ['https://example.com/'], contactUrl: 'https://example.com/#contact', dailyCap: 1, monthlyCap: 1, github: { user: 'nimo' }
     }));
     const sentence = 'This project has useful public documentation. ';
     const markdown = `# Example\n\n${sentence.repeat(90)}`;
@@ -162,7 +162,7 @@ test('GitHub fetch failure does not replace the existing snapshot', async () => 
     await mkdir(path.join(root, 'sites', 'fixture'), { recursive: true });
     await writeFile(path.join(root, 'sites', 'fixture', 'site.json'), JSON.stringify({
       siteId: 'fixture', name: 'Fixture', allowedDomains: ['example.com'], greeting: 'Hello',
-      starters: ['One', 'Two', 'Three'], sourceUrls: ['https://example.com/'], contactUrl: 'https://example.com/#contact', github: { user: 'nimo' }
+      starters: ['One', 'Two', 'Three'], sourceUrls: ['https://example.com/'], contactUrl: 'https://example.com/#contact', dailyCap: 1, monthlyCap: 1, github: { user: 'nimo' }
     }));
     const snapshot = path.join(root, 'sites', 'fixture', 'content.md');
     await writeFile(snapshot, 'Existing snapshot');

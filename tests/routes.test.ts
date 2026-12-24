@@ -86,7 +86,7 @@ test('chat passes trusted headers to reservation so spoofed forwarded IPs share 
   }
   assert.equal(modelCalls, 5);
   assert.equal(new Set(hashes).size, 1);
-  assert.equal(hashes[0], usageInput(new Headers({ 'x-forwarded-for': '192.0.2.1' }), 'nimo', 's').ipHash);
+  assert.equal(hashes[0], usageInput(new Headers({ 'x-forwarded-for': '192.0.2.1' }), { siteId: 'nimo', dailyCap: 9, monthlyCap: 9 }, 's').ipHash);
 });
 
 test('cap and database failure prevent all model calls with friendly contact text', async () => {

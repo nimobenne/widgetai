@@ -7,7 +7,8 @@ import { LONG_RETENTION_FROM, MemoryStore, PostgresStore, getStore } from '../li
 import { usageInput } from '../lib/limits';
 
 const now = new Date('2026-01-31T12:00:00Z');
-const input = (ip = 'ip', session = 'session') => ({ ipHash: ip, sessionHash: session, dailyCap: 200, monthlyCap: 3000 });
+const input = (ip = 'ip', session = 'session') => ({ ipHash: ip, sessionHash: session, dailyCap: 200, monthlyCap: 3000, siteId: 'a', siteDailyCap: 200, siteMonthlyCap: 3000 });
+const site = (siteId: string) => ({ siteId, dailyCap: 9, monthlyCap: 9 });
 
 test('global caps default to 60 daily and 1200 monthly while preserving explicit overrides', t => {
   const names = ['IP_SALT', 'DAILY_MESSAGE_CAP', 'MONTHLY_MESSAGE_CAP'] as const;
@@ -22,13 +23,13 @@ test('global caps default to 60 daily and 1200 monthly while preserving explicit
       if (value === undefined) delete process.env[name];
       else process.env[name] = value;
     }
-    const limits = usageInput(new Headers(), 'widgetai', 's');
+    const limits = usageInput(new Headers(), site('widgetai'), 's');
     assert.equal(limits.dailyCap, 60);
     assert.equal(limits.monthlyCap, 1200);
   }
   process.env.DAILY_MESSAGE_CAP = '0';
   process.env.MONTHLY_MESSAGE_CAP = '7';
-  const limits = usageInput(new Headers(), 'widgetai', 's');
+  const limits = usageInput(new Headers(), site('widgetai'), 's');
   assert.equal(limits.dailyCap, 0);
   assert.equal(limits.monthlyCap, 7);
 });
@@ -80,14 +81,33 @@ test('global daily and monthly caps apply across IPs and sessions', async () => 
   assert.equal(await reserve(8), false);
 });
 
+test('a site at its own daily or monthly cap is refused while another site still answers, in both stores', async () => {
+  const db = new PGlite({ extensions: { vector } });
+  await db.exec(await readFile('db/schema.sql', 'utf8'));
+  const postgres = new PostgresStore(async (text, params) => (await db.query<Record<string, unknown>>(text, params)).rows);
+  for (const store of [new MemoryStore(), postgres]) {
+    let n = 0;
+    const reserve = (siteId: string, siteDailyCap: number, siteMonthlyCap: number) =>
+      store.reserveUsage({ ...input(String(++n), String(n)), siteId, siteDailyCap, siteMonthlyCap });
+    assert.deepEqual([await reserve('a', 2, 9), await reserve('a', 2, 9), await reserve('a', 2, 9)], [true, true, false]);
+    assert.deepEqual([await reserve('m', 9, 1), await reserve('m', 9, 1)], [true, false]);
+    assert.equal(await reserve('b', 2, 9), true);
+    // Refusals hand everything back: 4 answered in total, and site a stays at exactly its cap.
+    const counts = (await store.readStats()).counters;
+    const count = (prefix: string) => counts.find(row => row.key.startsWith(prefix))?.count;
+    assert.deepEqual([count('global:day:'), count('global:month:'), count('site:day:a:'), count('site:month:a:'), count('site:month:m:')], [4, 4, 2, 2, 1]);
+  }
+  await db.close();
+});
+
 test('IP uses first forwarded hop and salt; session keys contain no raw session', () => {
   process.env.IP_SALT = 'test-salt';
-  const a = usageInput(new Headers({ 'x-forwarded-for': '1.2.3.4, 10.0.0.1' }), 'nimo', 'session');
-  assert.equal(a.ipHash, usageInput(new Headers({ 'x-forwarded-for': '1.2.3.4' }), 'widgetai', 'other').ipHash);
+  const a = usageInput(new Headers({ 'x-forwarded-for': '1.2.3.4, 10.0.0.1' }), site('nimo'), 'session');
+  assert.equal(a.ipHash, usageInput(new Headers({ 'x-forwarded-for': '1.2.3.4' }), site('widgetai'), 'other').ipHash);
   assert.match(a.ipHash, /^[a-f0-9]{64}$/);
   assert.match(a.sessionHash, /^[a-f0-9]{64}$/);
   delete process.env.IP_SALT;
-  assert.throws(() => usageInput(new Headers(), 'nimo', 's'));
+  assert.throws(() => usageInput(new Headers(), site('nimo'), 's'));
 });
 
 test('refused requests hand the shared allowance back, so one visitor cannot use it up', async () => {
@@ -103,7 +123,7 @@ test('refused requests hand the shared allowance back, so one visitor cannot use
 
 test('Postgres hands back exactly the shared windows it reserved for a refused request', async () => {
   const calls: unknown[][] = [];
-  const keys = ['global:day:2026-01-31', 'global:month:2026-01'];
+  const keys = ['global:day:2026-01-31', 'global:month:2026-01', 'site:day:a:2026-01-31', 'site:month:a:2026-01'];
   const store = new PostgresStore(async (_sql, params) => { calls.push(params); return calls.length === 1 ? [{ allowed: false, reserved: keys }] : []; });
   assert.equal(await store.reserveUsage(input()), false);
   assert.deepEqual(calls[1], [keys]);
@@ -111,7 +131,7 @@ test('Postgres hands back exactly the shared windows it reserved for a refused r
 
 test('IP headers prefer Vercel, then real IP, then forwarded IP, skipping empty hops', () => {
   process.env.IP_SALT = 'test-salt';
-  const hash = (values: Record<string, string>) => usageInput(new Headers(values), 'nimo', 's').ipHash;
+  const hash = (values: Record<string, string>) => usageInput(new Headers(values), site('nimo'), 's').ipHash;
   const expected = hash({ 'x-forwarded-for': '192.0.2.1' });
   assert.equal(hash({ 'x-vercel-forwarded-for': '192.0.2.1, 10.0.0.1', 'x-real-ip': '192.0.2.2', 'x-forwarded-for': '192.0.2.3' }), expected);
   assert.equal(hash({ 'x-real-ip': '192.0.2.1', 'x-forwarded-for': '192.0.2.3' }), expected);
@@ -126,12 +146,12 @@ test('Postgres atomically gates IP and session upserts; errors and malformed rep
     calls++;
     assert.match(sql, /ON CONFLICT[\s\S]+RETURNING/i);
     assert.match(sql, /AT TIME ZONE 'UTC'/);
-    assert.match(sql, /FROM globals g JOIN windows/);
+    assert.match(sql, /FROM shared s JOIN windows/);
     assert.match(sql, /FROM ips i JOIN windows/);
     assert.match(sql, /now\(\) \+ interval '24 hours'/);
     assert.match(sql, /expires_at <= now\(\) THEN 1/);
     assert.doesNotMatch(sql, /infinity/);
-    assert.deepEqual(params, ['ip', 'session', 200, 3000]);
+    assert.deepEqual(params, ['ip', 'session', 200, 3000, 'a', 200, 3000]);
     return [{ allowed: true }];
   });
   assert.equal(await store.reserveUsage(input()), true);
@@ -157,7 +177,7 @@ test('question log truncates and keeps the thirty days promised before the switc
   assert.deepEqual(Object.keys(store.questions[0]).sort(), ['answered', 'created_at', 'question', 'site_id']);
   await store.reserveUsage(input());
   clock = new Date('2026-03-03T00:00:00Z');
-  assert.deepEqual(await store.prune(), { counters: 5, questions: 1 });
+  assert.deepEqual(await store.prune(), { counters: 7, questions: 1 });
 });
 
 test('questions asked after the switch are kept for twelve months, earlier ones for thirty days, in both stores', async () => {
@@ -195,12 +215,12 @@ test('rejected traffic cannot create fresh session or IP rows beyond the gates',
   const expiring = new MemoryStore(() => clock);
   for (let i = 0; i < 100; i++) await expiring.reserveUsage(input('ip', String(i)));
   clock = new Date('2026-03-03T00:00:00Z');
-  assert.equal((await expiring.prune()).counters, 9); // four shared windows, five admitted sessions
+  assert.equal((await expiring.prune()).counters, 11); // two IP and four shared windows, five admitted sessions
   let blockedClock = now;
   const capped = new MemoryStore(() => blockedClock);
   for (let i = 0; i < 100; i++) await capped.reserveUsage({ ...input(String(i), String(i)), monthlyCap: 0 });
   blockedClock = clock;
-  assert.equal((await capped.prune()).counters, 2);
+  assert.equal((await capped.prune()).counters, 4);
 });
 
 test('schema migrates legacy infinite sessions only and stays idempotent', async () => {

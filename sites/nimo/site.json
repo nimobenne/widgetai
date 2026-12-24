@@ -6,6 +6,8 @@
   "starters": ["What does Nimo work on?", "What projects has Nimo built?", "What is Nimo's technical background?"],
   "sourceUrls": ["https://nimobenne.github.io/"],
   "contactUrl": "https://nimobenne.github.io/#contact",
+  "dailyCap": 30,
+  "monthlyCap": 300,
   "github": {
     "user": "nimobenne",
     "exclude": ["nimobenne", "nimobenne.github.io", "claudeSync", "swipefy"],
