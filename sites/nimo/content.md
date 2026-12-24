@@ -5,7 +5,7 @@ Menu
 
 ## [Ask me who I am or how I got here](https://nimobenne.github.io/#hero)
 
-I work in technical sales at HiveRadar in Toronto. I run calls in Dutch and German and have a computer science degree. Before this I played pro volleyball.
+I sell edge computing hardware at HiveRadar in Toronto, then build things that show what it can do. One is a practice satellite that AI attacks live, all on one box. I run calls in Dutch and German, have a computer science degree and used to play pro volleyball.
 
 Email me
 Message me on LinkedIn
