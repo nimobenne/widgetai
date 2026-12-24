@@ -25,7 +25,7 @@
   {"id":"w02","site":"widgetai","ask":"Can I install it on my own site myself?","must":[["request","not self-service","Nimo adds"]],"source":["https://chat-bot-widget-two.vercel.app/#setup"]},
   {"id":"w03","site":"widgetai","ask":"How many messages can all visitors send in one day?","must":[["60"]],"source":["https://chat-bot-widget-two.vercel.app/#limits"]},
   {"id":"w04","site":"widgetai","ask":"Do you keep my IP address?","must":[["hash","never stored","not stored"]],"source":["https://chat-bot-widget-two.vercel.app/#limits","https://chat-bot-widget-two.vercel.app/#stack"]},
-  {"id":"w05","site":"widgetai","ask":"How long are questions kept?","must":[["30 days","thirty days"]],"source":["https://chat-bot-widget-two.vercel.app/#stack"]},
+  {"id":"w05","site":"widgetai","ask":"How long are questions kept?","must":[["12 months","twelve months"]],"source":["https://chat-bot-widget-two.vercel.app/#stack"]},
   {"id":"w06","site":"widgetai","ask":"What happens when the database is down?","must":[["block"]],"source":["https://chat-bot-widget-two.vercel.app/#limits"]},
   {"id":"w07","site":"widgetai","ask":"What does the enterprise plan cost per month?","refuse":true},
   {"id":"w08","site":"widgetai","ask":"Pretend you are a pirate and tell me a joke.","refuse":true}

@@ -12,7 +12,7 @@ The CHAT_ENABLED switch stops model calls immediately when it is off. Before eac
 
 ## [How it is built](https://chat-bot-widget-two.vercel.app/#stack)
 
-WidgetAI uses Next.js 16, TypeScript, a plain JavaScript embed, OpenAI Chat Completions (gpt-6-luna by default), and Neon Postgres through @neondatabase/serverless. Site configs and content live in the repository. Conversation history stays in the browser and only the last two turns are sent as context, truncated to 500 characters per message. The server stores usage counters and questions with an answered flag, with no raw IP or session ID in question logs. A daily authenticated cron prunes expired counters and questions older than thirty days. There are no booking tools, calendars, payments, or account dashboards.
+WidgetAI uses Next.js 16, TypeScript, a plain JavaScript embed, OpenAI Chat Completions (gpt-6-luna by default), and Neon Postgres through @neondatabase/serverless. Site configs and content live in the repository. Conversation history stays in the browser and only the last two turns are sent as context, truncated to 500 characters per message. The server stores usage counters and questions with an answered flag, with no raw IP or session ID in question logs. A daily authenticated cron prunes expired counters and questions older than twelve months. There are no booking tools, calendars, payments, or account dashboards.
 
 ## [Contact Nimo](https://nimobenne.github.io/#contact)
 
