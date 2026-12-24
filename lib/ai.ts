@@ -81,7 +81,7 @@ function searchText(input: { message: string; history?: HistoryMessage[] }): str
 export async function runAssistant(site: Site, input: { message: string; history?: HistoryMessage[] }, search: SearchOptions = {}) {
   if (/^(?:(?:hi|hello|hey|good morning|good afternoon|good evening)|(?:thanks|thank you|thanks a lot))(?:[\s!.?,]+)?$/i.test(input.message.trim())) {
     const greeting = /^(thanks|thank you)/i.test(input.message.trim()) ? "You're welcome!" : 'Hi!';
-    return { message: `${greeting} Ask me about ${site.name}. Try: ${site.starters.join(' ')}`, sources: [] as Source[], answered: false };
+    return { message: `${greeting} Ask me about ${site.name}. Try: ${site.starters.join(' ')}`, sources: [] as Source[], answered: false, smallTalk: true };
   }
   let embeddingTokens = 0;
   if (site.docs) {

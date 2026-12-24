@@ -11,6 +11,8 @@
   if (!siteId || (mode === 'inline' && !target)) return;
 
   const apiBase = new URL(script.src, location.href).origin;
+  // data-lead: the host site's own form endpoint. Contact details go straight there and never reach WidgetAI.
+  const leadUrl = script.dataset.lead ? new URL(script.dataset.lead, location.href).href : '';
   const sessionKey = `widgetai-session-${siteId}`;
   let sessionId;
 
@@ -302,6 +304,8 @@
     .counter.hidden { visibility: hidden; }
     .footer { text-align: center; color: var(--wa-muted, var(--wa-default-muted)); font-size: 12px; padding: 0 8px 2px; }
     .footer a { color: inherit; }
+    .leave { display: block; min-height: 32px; margin: 0 auto 6px; padding: 4px 8px; border: 0; background: transparent; color: var(--wa-link); font-size: 13px; font-weight: 600; text-decoration: underline; }
+    .leave[hidden] { display: none; }
     .inline { width: min(100%, 420px); height: 560px; }
     .inline .panel-wrap { display: block !important; height: 100%; margin: 0; position: static; visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
     .inline .frame { width: 100%; height: 100%; max-height: 640px; }
@@ -404,14 +408,23 @@
 
   const footer = document.createElement('div');
   footer.className = 'footer';
-  footer.append('AI assistant · answers come from this site · ');
+  footer.append('AI assistant · answers come from this site');
 
-  const brand = document.createElement('a');
-  brand.href = apiBase;
-  brand.textContent = 'Built with WidgetAI';
-  footer.append(brand);
+  if (script.dataset.brand !== 'off') {
+    const brand = document.createElement('a');
+    brand.href = apiBase;
+    brand.textContent = 'Built with WidgetAI';
+    footer.append(' · ', brand);
+  }
 
-  composer.append(form, counter, footer);
+  const leave = document.createElement('button');
+  leave.className = 'leave';
+  leave.type = 'button';
+  leave.textContent = 'Leave your email for a reply';
+  leave.hidden = !leadUrl;
+  leave.addEventListener('click', () => addHandoff(failedMessage)?.focus());
+
+  composer.append(leave, form, counter, footer);
   frame.append(head, messages, starters, composer);
   panelWrap.append(frame);
 
@@ -720,12 +733,14 @@
   }
 
   function addHandoff(question) {
-    if (config?.handoff !== true) return;
+    if (!leadUrl && config?.handoff !== true) return;
+    shadow.querySelectorAll('.handoff').forEach(element => element.remove());
+    leave.hidden = true;
     const handoff = document.createElement('form');
     handoff.className = 'handoff';
     handoff.setAttribute('aria-label', 'Contact the site owner');
     const heading = document.createElement('p');
-    heading.textContent = "Leave your email and I'll get back to you";
+    heading.textContent = leadUrl ? 'Leave your email and we will reply' : "Leave your email and I'll get back to you";
     handoff.append(heading);
     function field(text, tag, type, maxLength, required) {
       const label = document.createElement('label');
@@ -751,12 +766,14 @@
     consent.type = 'checkbox';
     consent.required = true;
     const consentText = document.createElement('span');
-    consentText.textContent = 'Send my email and question to the site owner. It is not stored.';
+    consentText.textContent = leadUrl
+      ? `Send this to ${config?.name || 'the site owner'} so they can reply by email.`
+      : 'Send my email and question to the site owner. It is not stored.';
     consentLabel.append(consent, consentText);
     const submit = document.createElement('button');
     submit.className = 'retry';
     submit.type = 'submit';
-    submit.textContent = 'Send to site owner';
+    submit.textContent = leadUrl ? 'Send' : 'Send to site owner';
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
     status.tabIndex = -1;
@@ -770,27 +787,30 @@
         email.focus();
         return;
       }
-      const body = JSON.stringify({ siteId, sessionId, email: email.value.trim(), name: name.value.trim(), message: message.value.trim(), consent: consent.checked });
+      const details = { email: email.value.trim(), name: name.value.trim(), message: message.value.trim(), consent: consent.checked };
+      const body = JSON.stringify(leadUrl ? { intent: 'chat', ...details } : { siteId, sessionId, ...details });
       sending = true;
       const controls = [email, name, message, consent, submit];
       controls.forEach(control => { control.disabled = true; });
       handoff.setAttribute('aria-busy', 'true');
       status.textContent = 'Sending…';
       try {
-        const post = () => fetch(`${apiBase}/api/widget/handoff`, {
-          method: 'POST', headers: { 'content-type': 'application/json', 'x-widget-token': token }, body
+        const post = () => fetch(leadUrl || `${apiBase}/api/widget/handoff`, {
+          method: 'POST', headers: { 'content-type': 'application/json', ...(leadUrl ? {} : { 'x-widget-token': token }) }, body
         });
         let response = await post();
-        if (response.status === 401) { await refreshToken(); response = await post(); }
+        if (!leadUrl && response.status === 401) { await refreshToken(); response = await post(); }
         const result = await response.json();
-        if (response.status === 503) {
+        if (!leadUrl && response.status === 503) {
           config.handoff = false;
           shadow.querySelectorAll('.handoff').forEach(element => { element.hidden = true; });
           addBubble('The handoff form is unavailable. Please use the site contact link.', 'assistant');
           return;
         }
-        if (!response.ok || !result.ok) throw new Error(result.message || 'The message could not be delivered. Please try again.');
-        status.textContent = 'Sent to the site owner. Your details are not stored by WidgetAI.';
+        if (!response.ok || !result.ok) throw new Error(result.message || result.error || 'The message could not be delivered. Please try again.');
+        status.textContent = leadUrl ? 'Sent. You will get a reply by email.' : 'Sent to the site owner. Your details are not stored by WidgetAI.';
+        // The host page can count the lead. The event carries no personal details.
+        if (leadUrl) root.dispatchEvent(new CustomEvent('widgetai:lead', { bubbles: true }));
         handoff.replaceChildren(status);
         status.focus();
       } catch (error) {
@@ -803,6 +823,8 @@
       }
     });
     messages.append(handoff);
+    messages.scrollTop = messages.scrollHeight;
+    return email;
   }
 
   async function ask(value, refocusAfter = false) {
@@ -858,7 +880,7 @@
         throw new Error(answer.message || 'Your question could not be sent.');
       } else {
         addBubble(answer.message || 'I could not find an answer on this site.', 'assistant', answer.sources || [], true);
-        if (answer.answered === false) addHandoff(question);
+        if (answer.answered === false && !answer.smallTalk) addHandoff(question);
         history.push(
           { role: 'user', content: question },
           { role: 'assistant', content: answer.message || '' },

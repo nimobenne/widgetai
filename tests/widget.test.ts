@@ -23,6 +23,7 @@ class Element {
   remove() { this.removed = true; }
   replaceChildren(...nodes: Element[]) { this.children = nodes; }
   focus() {}
+  dispatchEvent(event: Event) { (this.events ??= []).push(event.type); }
   reportValidity() { return true; }
   getBoundingClientRect() { return { top: 0 }; }
   querySelectorAll(selector?: string): Element[] {
@@ -32,23 +33,24 @@ class Element {
   async submit() { await this.listeners.submit({ preventDefault() {} }); }
 }
 
-async function widget(handoff: boolean, answered = false, handoffStatus = 200) {
+async function widget(handoff: boolean, answered = false, handoffStatus = 200, lead = '', smallTalk = false) {
   const elements: Element[] = [];
   const make = (tag: string) => { const element = new Element(tag); elements.push(element); return element; };
   const target = make('target');
   const requests: { url: string; body: any }[] = [];
-  const script = { src: 'http://localhost/widget.js', dataset: { site: 'widgetai', mode: 'inline', target: '#demo' } };
+  const script = { src: 'http://localhost/widget.js', dataset: { site: 'widgetai', mode: 'inline', target: '#demo', lead } };
   runInNewContext(await readFile('public/widget.js', 'utf8'), {
     document: { currentScript: script, querySelector: () => target, createElement: make, createElementNS: (_ns: string, tag: string) => make(tag), createTextNode: (text: string) => Object.assign(make('text'), { textContent: text }) },
-    location: { href: 'http://localhost/demo' }, URL,
+    location: { href: 'http://localhost/demo' }, URL, CustomEvent,
     crypto: { randomUUID: () => 'test-session' }, CSS: { supports: () => true },
     sessionStorage: { getItem: () => null, setItem() {} }, localStorage: { getItem: () => null },
     window: { addEventListener() {}, innerWidth: 375, matchMedia: () => ({ matches: true }) },
     fetch: async (url: string, options?: RequestInit) => {
       requests.push({ url, body: options?.body ? JSON.parse(String(options.body)) : null });
       if (url.includes('/config')) return Response.json({ handoff, widgetToken: 'test-token', greeting: 'Hello', starters: [] });
+      if (lead && url.endsWith(lead)) return Response.json({ ok: true });
       if (url.endsWith('/handoff')) return Response.json({ ok: handoffStatus === 200, message: 'Delivery unavailable' }, { status: handoffStatus });
-      return Response.json({ message: 'The site content does not cover that.', sources: [], answered });
+      return Response.json({ message: 'The site content does not cover that.', sources: [], answered, smallTalk });
     }
   });
   await new Promise(resolve => setImmediate(resolve));
@@ -99,4 +101,24 @@ test('widget shows retryable delivery errors and hides forms when the endpoint i
     if (status === 503) assert.equal(form!.hidden, true);
     else assert.match(form!.children.at(-1)!.textContent, /Delivery unavailable/);
   }
+});
+
+test('data-lead sends contact details only to the host site, and is offered at any time', async () => {
+  const { elements, requests } = await widget(false, true, 200, '/api/subscribe');
+  const leave = elements.find(node => node.className === 'leave')!;
+  assert.equal(leave.hidden, false);
+  leave.listeners.click({});
+  const form = elements.find(node => node.className === 'handoff')!;
+  const fields = form.children.filter(node => node.tagName === 'label');
+  fields[0].children[0].value = 'visitor@example.com';
+  fields[3].children[0].checked = true;
+  await form.submit();
+  assert.equal(requests.at(-1)?.url, 'http://localhost/api/subscribe');
+  assert.deepEqual(requests.at(-1)?.body, { intent: 'chat', email: 'visitor@example.com', name: '', message: 'A public project question?', consent: true });
+  assert.equal(requests.some(req => req.url.endsWith('/handoff')), false);
+  assert.ok(elements.some(node => node.events?.includes('widgetai:lead')));
+});
+
+test('small talk does not open the contact form', async () => {
+  assert.equal((await widget(true, false, 200, '', true)).form, undefined);
 });

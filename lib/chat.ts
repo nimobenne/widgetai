@@ -41,7 +41,7 @@ export function createChatHandler(deps: { getStore: () => Pick<DataStore, 'reser
       const result = await deps.runAssistant(site, input);
       service = 'db';
       await store.logQuestion(site.siteId, input.message, result.answered);
-      return widgetJson(req, site, { message: result.message, sources: result.sources, answered: result.answered });
+      return widgetJson(req, site, { message: result.message, sources: result.sources, answered: result.answered, ...('smallTalk' in result && { smallTalk: true }) });
     } catch (error) {
       if (error instanceof BodyError) return widgetJson(req, site, { message: error.message }, error.status);
       if (error instanceof z.ZodError) return widgetJson(req, site, { message: 'Please send a message of 1 to 500 characters.' }, 400);

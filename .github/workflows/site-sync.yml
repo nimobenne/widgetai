@@ -23,12 +23,13 @@ jobs:
       - run: npm run site:sync -- nimo
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run site:sync -- hookwerk
       - name: Commit and push snapshot
         run: |
           if ! git diff --quiet -- sites/; then
             git config user.name "nimobenne"
             git config user.email "nimobenne@users.noreply.github.com"
             git add sites/
-            git commit -m "Sync nimo site snapshot"
+            git commit -m "Sync site snapshots"
             git push origin main
           fi

@@ -51,7 +51,7 @@ Vercel runs `/api/cron/prune` once daily at `0 0 * * *` (UTC), compatible with H
 
 ## Content and new sites
 
-The included sites are `nimo` (Nimo's public portfolio) and `widgetai` (the product itself). The Nimo snapshot is generated from the public portfolio HTML and excludes phone numbers. WidgetAI's initial snapshot is maintained by hand.
+The included sites are `nimo` (Nimo's public portfolio), `widgetai` (the product itself) and `hookwerk` (hookwerk.ca; offer text in its `facts.md`). The Nimo snapshot is generated from the public portfolio HTML and excludes phone numbers. WidgetAI's initial snapshot is maintained by hand.
 
 To add a site:
 
@@ -124,6 +124,10 @@ A site with a `docs` setting in `site.json` is answered by search instead of its
 ```
 
 The `nimo` embed works on `nimobenne.github.io` and `localhost`. Create another site config for another hostname. The script and marketing UI are maintained separately from this server implementation.
+
+### Contact form on the host site
+
+Set `data-lead` to the host site's own form endpoint (`/api/subscribe` on Hookwerk) and the widget always shows "Leave your email for a reply". The form posts `{intent:"chat",email,name,message,consent}` straight to that endpoint, never to WidgetAI, and expects `{ok:true}` or `{error}`. The page gets a `widgetai:lead` event without personal details. Small talk replies carry `smallTalk:true` and do not open the form. `data-brand="off"` hides the WidgetAI link.
 
 ### Widget theming
 

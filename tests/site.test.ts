@@ -7,7 +7,7 @@ import { cleanReadme, excerptAtMost, githubProjectEntries, htmlToText, syncSite 
 import { parseSources, trimHistory, validateChatInput } from '../lib/ai';
 
 test('sites load snapshots and reject unknown IDs and path traversal', async () => {
-  for (const id of ['nimo', 'widgetai']) {
+  for (const id of ['nimo', 'widgetai', 'hookwerk']) {
     const site = await getSite(id);
     assert.equal(site?.siteId, id);
     assert.equal(site?.starters.length, 3);
@@ -15,7 +15,7 @@ test('sites load snapshots and reject unknown IDs and path traversal', async () 
   }
   assert.equal(await getSite('../nimo'), null);
   assert.equal(await getSite('missing'), null);
-  assert.equal((await listSites()).length, 3);
+  assert.equal((await listSites()).length, 4);
 });
 
 test('sync extracts headings with real ancestor anchors, text and entities', async () => {
