@@ -15,7 +15,7 @@ What do you sell?
 Where have you worked?
 How did you get here?
 
-AI answers from this site and my public projects. Questions are kept for 30 days without your name.
+AI answers from this site and my public projects. Questions are kept for 12 months without your name.
 
 ## [What have you built?](https://nimobenne.github.io/#projects)
 
