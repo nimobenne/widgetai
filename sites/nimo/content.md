@@ -3,7 +3,7 @@
 Nimo Benne
 Menu
 
-## [I sell hardware and build AI tools](https://nimobenne.github.io/#hero)
+## [Ask me who I am or how I got here](https://nimobenne.github.io/#hero)
 
 I work in technical sales at HiveRadar in Toronto. I run calls in Dutch and German and have a computer science degree. Before this I played pro volleyball.
 
