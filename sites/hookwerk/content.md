@@ -110,6 +110,28 @@ If we manage it for you, you stay the owner. Google explains what to expect in W
 
 Your city and service area on every page and in your structured data, so people searching near you see you
 
+## [Answer questions while you are busy](https://hookwerk.ca/lead-system/#assistant)
+
+Add a website assistant to your lead system. It is the same chat you see in the corner of this page, so ask it something.
+
+### [It answers from your website](https://hookwerk.ca/lead-system/#assistant)
+
+Prices, services, hours and policies, with a link to the page the answer came from. Your own words, not guesses from the web
+
+### [It catches the lead](https://hookwerk.ca/lead-system/#assistant)
+
+Visitors can leave their email and question in the chat. It lands in your lead list and you get an alert
+
+### [It stays out of the way](https://hookwerk.ca/lead-system/#assistant)
+
+A small button in the corner that opens only when someone taps it
+
+### [It knows its limits](https://hookwerk.ca/lead-system/#assistant)
+
+When your site does not cover a question it says so and asks for an email. It does not take bookings or answer calls
+
+An add-on to any build. We add it to your quote after the free audit.
+
 ## [How it works](https://hookwerk.ca/lead-system/)
 
 

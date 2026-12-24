@@ -1,6 +1,6 @@
 # WidgetAI
 
-Embeddable site assistant. One script tag on any site; answers only from that site's content, cites sections, refuses everything else. Nimo's portfolio project. First tenant: his personal site nimobenne.github.io (`sites/nimo`). Second: the product page itself (`sites/widgetai`).
+Embeddable site assistant. One script tag on any site; answers only from that site's content, cites sections, refuses everything else. Nimo's portfolio project. First tenant: his personal site nimobenne.github.io (`sites/nimo`). Second: the product page itself (`sites/widgetai`). Third: hookwerk.ca (`sites/hookwerk`, Hookwerk sells this as a paid add-on; a message cap per site, #13, comes before the first client).
 
 Setup, env vars, adding a site, embed snippet: `mdfiles/README.md`.
 
@@ -17,7 +17,8 @@ Next.js App Router + TypeScript on Vercel Hobby (project `chat-bot-widget`, host
 - A change to the prompt, model or search gets scored with `npm run eval` and `npm run eval:docs` first (`mdfiles/README.md`).
 - Production builds run `vercel-build`: schema, docs index, then `next build`. The model is set in code (`DEFAULT_MODEL`); `CHAT_MODEL` overrides it. After a model or request change, ask one live question right after deploy.
 - Store no IPs (salted hash only), no session ids in the question log, nothing personal. Never log prompts, tokens or upstream bodies.
-- Handoff names, emails and questions go to Telegram only and are never stored by WidgetAI; only anonymous daily handoff counts are stored.
+- With `data-lead` (Hookwerk) contact details go straight to the host site's own endpoint and never reach WidgetAI.
+- Without `data-lead`, handoff names, emails and questions go to Telegram only and are never stored by WidgetAI; only anonymous daily handoff counts are stored.
 - No phone numbers or private contact details anywhere in the app or site snapshots.
 - Widget stays dependency-free, Shadow DOM, no innerHTML of untrusted text. Keep the server contract stable: `GET /api/widget/config`, `POST /api/widget/token/refresh`, `POST /api/chat`.
 - Public repo `nimobenne/widgetai` (fresh history; old private history archived as `nimobenne/chatBotWidget`). Work is tracked as GitHub issues there; fix commits say `Fixes #N`. Never commit secrets or personal data: the repo is public.
