@@ -115,6 +115,28 @@ Next.js
 OpenAI API
 Postgres
 
+### [Lead Agent](https://nimobenne.github.io/#projects)
+
+↗
+
+An AI agent that reads about a company, decides if it is a good fit and drafts a first message. It must back every decision with exact quotes, and a person approves every draft. In a test on 30 made-up companies it got all 30 right, and simple keyword rules got 14. The pages were short, so it was an easy test.
+
+Python
+OpenAI API
+Tool calling
+Evals
+
+### [Clip Finder](https://nimobenne.github.io/#projects)
+
+↗
+
+Finds the best moments in a long talking video and turns them into tall clips with captions. I tested it blind against random clips: I would have posted 6 of its 10 picks and 2 of the 10 random ones. That is promising, but it is one small test.
+
+Python
+Whisper
+ffmpeg
+OpenAI API
+
 ### [Build-Readiness Dashboard](https://nimobenne.github.io/#projects)
 
 ↗
@@ -230,26 +252,6 @@ View LinkedIn
 
 ## [GitHub projects](https://github.com/nimobenne)
 
-### [WidgetAI](https://github.com/nimobenne/widgetai)
-
-Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
-
-Language: TypeScript · Updated: December 2026
-
-A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · document search demo · product page
-
-All limits are reserved in Postgres before any model call, and every check fails closed. An answer passes when it has the expected facts and cites the right section. A question the content does not cover passes when it is refused. Choosing the model.
-
-### [VolleyMaps](https://github.com/nimobenne/volleymaps)
-
-Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
-
-Language: TypeScript · Updated: December 2026
-
-VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
-
-Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
-
 ### [AI-Run Satellite Cybersecurity Testbed on One Box](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
 
 Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
@@ -258,7 +260,7 @@ Stack: NASA cFS, OpenC3 COSMOS, Scapy, Zeek, Suricata, Wazuh, Open vSwitch, Graf
 
 Updated: December 2026
 
-Status: Completed. Demoed live at BEST Defence 2026. You can't attack a real satellite to train or test a security team. A flatsat is a ground copy of a satellite's systems that you can attack safely. Most flatsats are custom lab setups that are hard to copy and move. This testbed runs on one field-deployable box with no cloud. It runs real NASA flight software and a real ground station. One AI picks and launches an attack, sensors try to catch it, and a second AI writes the incident note.
+Status: Completed. Demoed live at BEST Defence 2026. You can't attack a real satellite to train or test a security team. A flatsat is a ground copy of a satellite's systems that you can attack safely. Most flatsats are custom lab setups that are hard to copy and move.
 
 ### [Lead Automation Pipeline](https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline)
 
@@ -268,9 +270,7 @@ Stack: Python, LangGraph, Claude API, Tavily search API, Apollo API, pytest
 
 Updated: December 2026
 
-Status: Built and used in real outreach. Stopped when the company removed access to the contact-data API in July 2026. Outreach to companies in several countries meant the same research for every lead. Is the company a fit? Who should we contact? What is their email? What should the first message say, and in which language? Done by hand, that capped us at a few companies a day. A LangGraph pipeline. Each step does one job:
-
-18 tests, each with the outside APIs mocked.
+Status: Built and used in real outreach. Stopped when the company removed access to the contact-data API in July 2026. Outreach to companies in several countries meant the same research for every lead. Is the company a fit? Who should we contact? What is their email? What should the first message say, and in which language?
 
 ### [Self-Hosted RAG Knowledgebase](https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase)
 
@@ -280,7 +280,7 @@ Stack: Ollama, Open WebUI, Docker Compose, Python, Qwen2.5 7B
 
 Updated: December 2026
 
-Status: Running on a self-hosted VM. Product facts and internal workflows (quoting, invoicing, shipping) were spread across many folders. To get an answer you had to know which file to open. The goal was to ask a question and get an answer that names its source. A bug in the first tool. Open WebUI would not search the knowledge collection automatically. It only worked when you attached files by hand to each message. I tried the documented workaround and a clean downgrade, and neither worked.
+Status: Running on a self-hosted VM. Product facts and internal workflows (quoting, invoicing, shipping) were spread across many folders. To get an answer you had to know which file to open. The goal was to ask a question and get an answer that names its source. A bug in the first tool.
 
 ### [Technical Documentation System](https://github.com/nimobenne/portfolio/tree/main/technical-documentation-system)
 
@@ -290,7 +290,43 @@ Stack: HTML and CSS (print layout), ffmpeg, headless Chromium
 
 Updated: December 2026
 
-Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide. The finished guides also feed the knowledge base as source documents.
+Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide.
+
+### [lead-agent](https://github.com/nimobenne/lead-agent)
+
+AI agent that researches a company, judges fit and drafts a message for a person to approve.
+
+Language: Python · Updated: December 2026
+
+A command-line agent that checks whether a company could resell portable rugged computer kits. It reads local pages, checks past contact and gives a decision with source quotes. A fit gets a short draft in the contact's language. A person can approve, edit or reject it. There is no send function. All companies, pages and contacts are invented.
+
+### [clip-finder](https://github.com/nimobenne/clip-finder)
+
+Finds the best moments in a long video and makes captioned vertical clips.
+
+Language: Python · Updated: December 2026
+
+Turn a talking video into captioned vertical clips. Files stay on disk. There are no accounts, uploads or posting features.
+
+### [WidgetAI](https://github.com/nimobenne/widgetai)
+
+Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
+
+Language: TypeScript · Updated: December 2026
+
+A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · document search demo · product page
+
+Watch as video, 54 seconds, recorded on the live demo.
+
+### [VolleyMaps](https://github.com/nimobenne/volleymaps)
+
+Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
+
+Language: TypeScript · Updated: December 2026
+
+VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
+
+Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000.
 
 ### [Build-Readiness Dashboard for InvenTree](https://github.com/nimobenne/inventree-build-readiness)
 
@@ -298,7 +334,7 @@ Build-readiness dashboard on top of InvenTree: how many kits can ship today, and
 
 Language: Python · Updated: September 2026
 
-How many can we ship today, and what is stopping the rest? InvenTree knows every part and every stock level, but answering that one question still meant opening several BOMs and doing arithmetic by hand. This is a small Flask app that answers it on one screen. For each kit assembly it shows how many are buildable from same-day stock, how many more become buildable once a one-day transfer lands, and which single part is the bottleneck on the rest.
+How many can we ship today, and what is stopping the rest? InvenTree knows every part and every stock level, but answering that one question still meant opening several BOMs and doing arithmetic by hand. This is a small Flask app that answers it on one screen.
 
 
 ## [Projects in private repos](https://nimobenne.github.io/#projects)
