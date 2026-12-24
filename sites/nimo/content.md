@@ -5,7 +5,7 @@ Menu
 
 ## [Ask me who I am or how I got here](https://nimobenne.github.io/#hero)
 
-I sell edge computing hardware at HiveRadar in Toronto, then build things that show what it can do. One is a practice satellite that AI attacks live, all on one box. I run calls in Dutch and German, have a computer science degree and used to play pro volleyball.
+I work in edge computing and AI, from Toronto. I sell the hardware and build the go-to-market systems behind it, from finding leads to outreach. The rest is better on a call, in English, Dutch or German.
 
 Email me
 Message me on LinkedIn
