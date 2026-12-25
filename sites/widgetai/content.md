@@ -1,10 +1,10 @@
 ## [What WidgetAI is](https://chat-bot-widget-two.vercel.app/#top)
 
-WidgetAI is a generic, embeddable site assistant. One script tag adds a chat assistant to a website. Each site has its own config and a checked-in snapshot of its public content. The assistant answers only from that site's snapshot, cites the supporting sections, and says when the content does not cover a question. It refuses unrelated tasks and points visitors to the site's contact URL. WidgetAI is a portfolio project by Nimo Benne.
+WidgetAI is a generic, embeddable site assistant. One script tag adds a chat assistant to a website. Each site has its own config and a saved copy of its public content. The assistant answers only from that site's saved copy, cites the supporting sections, and says when the content does not cover a question. It refuses unrelated tasks and points visitors to the site's contact URL. WidgetAI is a portfolio project by Nimo Benne.
 
 ## [Adding WidgetAI to a site](https://chat-bot-widget-two.vercel.app/#setup)
 
-WidgetAI is not self-service. Nimo adds it to each site on request. Every site gets its own configuration, a snapshot of its public pages, and an allowlist of the exact domains it may run on. Requests carry signed tokens bound to the site and domain, so copying the widget onto another website does not work. There are no public install instructions.
+WidgetAI is not self-service. Nimo adds it to each site on request. Every site gets its own configuration, a saved copy of its public pages, and an allowlist of the exact domains it may run on. Requests carry signed tokens bound to the site and domain, so copying the widget onto another website does not work. There are no public install instructions.
 
 ## [Cost caps](https://chat-bot-widget-two.vercel.app/#limits)
 
