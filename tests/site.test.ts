@@ -28,6 +28,31 @@ test('sync extracts headings with real ancestor anchors, text and entities', asy
   assert.match(text, /## \[Contact\]\(https:\/\/example.com\/#contact\)/);
 });
 
+test('sync leaves out skipped sections with their subsections, and stops on an unknown one', async () => {
+  const original = process.cwd();
+  const root = await mkdtemp(path.join(original, 'tests', '.sync-'));
+  try {
+    const dir = path.join(root, 'sites', 'fixture');
+    await mkdir(dir, { recursive: true });
+    const config = (skipSections: string[]) => writeFile(path.join(dir, 'site.json'), JSON.stringify({
+      siteId: 'fixture', name: 'Fixture', allowedDomains: ['example.com'], greeting: 'Hello', starters: ['One', 'Two', 'Three'],
+      sourceUrls: ['https://example.com/'], skipSections, contactUrl: 'https://example.com/#contact', dailyCap: 1, monthlyCap: 1
+    }));
+    process.chdir(root);
+    const fetcher = (async () => new Response('<h2>Work</h2><p>Keep one</p><h2>Why us?</h2><p>Drop one</p><h3>Detail</h3><p>Drop two</p><h2>Price</h2><p>Keep two</p>')) as typeof fetch;
+    await config(['Why us?']);
+    await syncSite('fixture', fetcher);
+    const snapshot = await readFile(path.join(dir, 'content.md'), 'utf8');
+    assert.match(snapshot, /Keep one[\s\S]*## \[Price\][\s\S]*Keep two/);
+    assert.doesNotMatch(snapshot, /Drop|Why us|Detail/);
+    await config(['Gone']);
+    await assert.rejects(syncSite('fixture', fetcher), /not found: Gone/);
+  } finally {
+    process.chdir(original);
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test('sync fetches every source and replaces snapshots only after all sources succeed', async () => {
   const original = process.cwd();
   const root = await mkdtemp(path.join(original, 'tests', '.sync-'));

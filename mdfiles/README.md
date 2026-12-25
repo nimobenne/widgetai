@@ -82,7 +82,8 @@ To add a site:
        "exclude": ["repository-to-skip"],
        "monorepos": ["repository-with-project-folders"]
      },
-     "extraFiles": ["maintainer-content.md"]
+     "extraFiles": ["maintainer-content.md"],
+     "skipSections": ["Heading of a page section to leave out"]
    }
    ```
 

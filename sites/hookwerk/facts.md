@@ -22,9 +22,9 @@ The chat you are using is something Hookwerk can add to a client's website. It a
 
 Clients are Next Step Selection, a volleyball recruiting service in Alberta, and Edwin Benne & Leadership in the Netherlands. MentalCore is Hookwerk's own channel, with 3M+ views on 230+ Shorts. These are not a promise of results.
 
-## [What the website assistant or chat add-on costs](https://hookwerk.ca/lead-system/#assistant)
+## [What add-ons cost](https://hookwerk.ca/lead-system/#add-ons)
 
-The chat add-on is priced per site. You get the price in your quote after the free audit.
+There are 12 add-ons, the website assistant (this chat) is one of them. Each is priced per site. You get the price in your quote after the free audit.
 
 ## [Guarantee: what is promised and what is not](https://hookwerk.ca/lead-system/#faq)
 

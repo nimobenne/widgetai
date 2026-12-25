@@ -5,6 +5,8 @@ export interface SiteConfig {
   greeting: string;
   starters: [string, string, string];
   sourceUrls: string[];
+  /** Page sections (by heading) left out of the snapshot, to stay under its size limit. */
+  skipSections?: string[];
   contactUrl: string;
   /** This site's own share of the message caps, per UTC day and calendar month. */
   dailyCap: number;

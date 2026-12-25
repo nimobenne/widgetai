@@ -260,7 +260,13 @@ async function buildSnapshot(siteId: string, site: SiteConfig, fetcher: typeof f
     if (!content.trim()) throw new Error('Source has no readable text');
     sections.push(content);
   }
-  const pageSnapshot = sections.join('\n');
+  let pageSnapshot = sections.join('\n');
+  for (const title of site.skipSections ?? []) {
+    const start = pageSnapshot.search(new RegExp(`^## \\[${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\]`, 'm'));
+    if (start < 0) throw new Error(`Section to skip not found: ${title}`);
+    const next = pageSnapshot.indexOf('\n## ', start);
+    pageSnapshot = pageSnapshot.slice(0, start) + (next < 0 ? '' : pageSnapshot.slice(next + 1));
+  }
   const siteDir = path.join(process.cwd(), 'sites', siteId);
   let extraContent = '';
   for (const file of site.extraFiles ?? []) {

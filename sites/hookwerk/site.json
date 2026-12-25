@@ -5,6 +5,7 @@
   "greeting": "Hi! Ask me what Hookwerk does, what it costs or how it works. You can also leave your email and we will reply.",
   "starters": ["What does it cost?", "What is in the free audit?", "Will it work with my booking tool?"],
   "sourceUrls": ["https://hookwerk.ca/lead-system/"],
+  "skipSections": ["One lead, start to finish", "Four places enquiries get lost", "Common questions, answered", "Get my freelead leak audit"],
   "contactUrl": "https://hookwerk.ca/contact/",
   "dailyCap": 100,
   "monthlyCap": 1000,

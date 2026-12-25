@@ -12,6 +12,7 @@ const configSchema = z.object({
   greeting: z.string().min(1),
   starters: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]),
   sourceUrls: z.array(url).min(1),
+  skipSections: z.array(z.string().min(1)).optional(),
   contactUrl: url,
   dailyCap: z.number().int().nonnegative().max(2_147_483_646),
   monthlyCap: z.number().int().nonnegative().max(2_147_483_646),
