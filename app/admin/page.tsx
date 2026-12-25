@@ -1,3 +1,4 @@
+import OwnerFlag from './OwnerFlag';
 import type { Metadata } from 'next';
 import { isAdmin } from '@/lib/adminAuth';
 import { mostAsked, periodCounts } from '@/lib/adminStats';
@@ -33,6 +34,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const count = (key: string) => data?.stats.counters.find(row => row.key === key)?.count ?? 0;
   const unanswered = params.unanswered === '1';
   return <main className="site-shell admin">
+    <OwnerFlag />
     <header className="admin-head"><h1>WidgetAI admin</h1><form action={logout}><button type="submit">Lock</button></form></header>
     <form method="get" className="admin-controls">
       <label><input type="checkbox" name="unanswered" value="1" defaultChecked={unanswered} /> Unanswered only</label>
