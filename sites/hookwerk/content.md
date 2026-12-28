@@ -38,13 +38,10 @@ Pick one build and one monthly plan
 
 Founding price for the last spot $250
 
-
 Founding clients pay $99 a month for 12 months, with a 3-month minimum
-
 
 2 of 3 spots taken
 Normal price from Setup is from $399 once it is taken
-
 
 Ready in 14 days or your setup fee back
 
@@ -52,11 +49,7 @@ Ready in 14 days or your setup fee back
 
 From $599
 
-
-
-
 Everything in the lead page
-
 
 A site of up to 3 pages
 
@@ -64,14 +57,9 @@ A site of up to 3 pages
 
 From $999
 
-
-
-
 Everything in the lead page
 
-
 A site of up to 6 pages
-
 
 Your Google Business Profile set up
 
@@ -83,17 +71,11 @@ Hosting included in both plans
 
 $49 a month
 
-
 Keeps your page live and working
-
-
-
 
 Hosting
 
-
 Fixes when something we built breaks
-
 
 One small change a month
 
@@ -101,31 +83,15 @@ One small change a month
 
 $99 a month
 
-
 Also follows up with your leads
-
-
-
 
 Everything in Care
 
-
 Up to 3 follow-up emails to leads you have not reached yet
-
 
 A weekly test lead
 
-
 A monthly report
-
-
-
-
-
-
-
-
-
 
 What the lead page includes
 
@@ -133,32 +99,17 @@ What the lead page includes
 
 One page for your traffic
 
-
 A short form that keeps partial leads
-
 
 An instant alert and an auto reply to the lead
 
-
 One lead list with the source of each lead
-
 
 One connection to a tool you already use
 
-
 Search basics
 
-
-
-
 The clock starts when we have your deposit, your logins and your answers. It covers the lead page setup and pauses while we wait on you.
-
-
-
-
-
-
-
 
 Get my free audit
 
