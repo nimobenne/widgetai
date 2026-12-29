@@ -38,29 +38,51 @@ Pick one build and one monthly plan
 
 For our next lead page client $250
 
+
 With the $99 a month Leads plan for at least 3 months, so $547 for the first 3 months. Then you can stop or switch to $49 a month
+
 
 Normal price from Setup is from $399 for every client after
 
+
 Ready in 14 days or your setup fee back
+
+Choose Lead page
 
 #### [Small site](https://hookwerk.ca/lead-system/#pricing)
 
 From $599
 
+
+
+
 Everything in the lead page
 
+
 A site of up to 3 pages
+
+
+
+Choose Small site
 
 #### [Full site](https://hookwerk.ca/lead-system/#pricing)
 
 From $999
 
+
+
+
 Everything in the lead page
+
 
 A site of up to 6 pages
 
+
 Your Google Business Profile set up
+
+
+
+Choose Full site
 
 ### [Pay monthly](https://hookwerk.ca/lead-system/#pricing)
 
@@ -70,27 +92,54 @@ Hosting included in both plans. You pay for your own domain
 
 $49 a month
 
+
 Keeps your page live and working
+
+
+
 
 Hosting
 
+
 Fixes when something we built breaks
 
+
 One small change a month
+
+
+
+Choose Care
 
 #### [Leads](https://hookwerk.ca/lead-system/#pricing)
 
 $99 a month
 
+
 Also follows up with your leads
+
+
+
 
 Everything in Care
 
+
 Up to 3 follow-up emails to leads you have not reached yet
+
 
 A weekly test lead
 
+
 A monthly report
+
+
+
+Choose Leads
+
+
+
+
+
+
 
 What the lead page includes
 
@@ -98,17 +147,32 @@ What the lead page includes
 
 One page for your traffic
 
+
 A short form that keeps partial leads
+
 
 An instant alert and an auto reply to the lead
 
+
 One lead list with the source of each lead
+
 
 One connection to a tool you already use
 
+
 Search basics
 
+
+
+
 The clock starts when we have your deposit, your logins and your answers. It covers the lead page setup and pauses while we wait on you.
+
+
+
+
+
+
+
 
 Get my free audit
 
@@ -176,7 +240,7 @@ Get my free audit
 
 
 
-### [Get a free lead leak audit](https://hookwerk.ca/lead-system/)
+### [Get a free audit](https://hookwerk.ca/lead-system/)
 
 We review where your interest comes from, how easy you are to find and how enquiries reach your team
 
@@ -307,13 +371,13 @@ Yes, Shorts are an add-on. See Shorts for podcasts.
 
 Hookwerk is based in Canada and works online with clients anywhere. It sets up and runs lead systems, Shorts and websites for businesses that already get clicks, followers or views. The email address is nimo@hookwerk.ca.
 
-## [Free lead leak audit](https://hookwerk.ca/#audit)
+## [Free audit](https://hookwerk.ca/#audit)
 
 You send your website or social link. A real person follows it like a new customer would and emails you the 3 to 5 places leads slip away within 48 hours. It is free, needs no call and is yours to keep.
 
 ## [Websites](https://hookwerk.ca/websites/)
 
-A small site is from $599 for up to 3 pages. A full site is from $999 for up to 6 pages and includes a Google Business Profile set up. Both include the lead system and run on a monthly plan of $49 (Care) or $99 (Leads), hosting included.
+A small site has up to 3 pages, a full site up to 6. Both include the lead system and run on the Care or Leads plan.
 
 ## [Shorts](https://hookwerk.ca/shorts/)
 
@@ -325,8 +389,8 @@ Clients are Next Step Selection, a volleyball recruiting service in Alberta, and
 
 ## [What add-ons cost](https://hookwerk.ca/lead-system/#add-ons)
 
-There are 12 add-ons, the website assistant (this chat) is one of them. Each is priced per site. You get the price in your quote after the free audit.
+There are 12 add-ons, this chat is one of them. You get the price of each in your quote after the free audit.
 
 ## [Guarantee: what is promised and what is not](https://hookwerk.ca/lead-system/#faq)
 
-Hookwerk does not guarantee a number of leads, sales or rankings, because no one can promise those. Hookwerk guarantees the time: a lead page is ready in 14 days or you get your setup fee back.
+Hookwerk does not guarantee a number of leads, sales or rankings. Hookwerk guarantees the time: a lead page is ready in 14 days or you get your setup fee back.
