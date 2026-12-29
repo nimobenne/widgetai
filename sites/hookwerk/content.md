@@ -36,12 +36,11 @@ Pick one build and one monthly plan
 
 #### [Lead page](https://hookwerk.ca/lead-system/#pricing)
 
-Founding price for the last spot $250
+For our next lead page client $250
 
-Founding clients pay $99 a month for 12 months, with a 3-month minimum
+Leads plan held at $99 a month for 12 months, with a 3-month minimum
 
-2 of 3 spots taken
-Normal price from Setup is from $399 once it is taken
+Normal price from Setup is from $399 after that
 
 Ready in 14 days or your setup fee back
 
@@ -279,7 +278,7 @@ An add-on to any build. We add it to your quote after the free audit.
 ## [Questions](https://hookwerk.ca/lead-system/#faq)
 
 How much does it cost?
-A lead page is from $399, a small site from $599 and a full site from $999. Every build runs on a monthly plan: Care is $49 a month and Leads is $99 a month, hosting included. The last founding spot is $250 for a lead page with a 3-month minimum. Founding clients pay $99 a month for 12 months. You get an exact quote after the free audit.
+A lead page is from $399, a small site from $599 and a full site from $999. Every build runs on a monthly plan: Care is $49 a month and Leads is $99 a month, hosting included. It is $250 for our next lead page client. That client has a 3-month minimum and the Leads plan held at $99 a month for 12 months. You get an exact quote after the free audit.
 Will this work with my current website?
 Usually. We can add a short form or landing page for ad traffic, link to your existing booking page and track the hand-off, or catch the email or webhook your current form already sends.
 What if it isn't ready in time?
