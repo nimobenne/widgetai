@@ -20,7 +20,7 @@ The chat you are using is something Hookwerk can add to a client's website. It a
 
 ## [Work so far](https://hookwerk.ca/work/next-step-selection/)
 
-Clients are Next Step Selection, a volleyball recruiting service in Alberta, and Edwin Benne & Leadership in the Netherlands. MentalCore is Hookwerk's own channel, with 3M+ views on 230+ Shorts. These are not a promise of results.
+Clients are Next Step Selection, a volleyball recruiting service in Alberta, and Edwin Benne & Leadership in the Netherlands. MentalCore is Hookwerk's own channel, with 96 Shorts and 2.9M+ views. These are not a promise of results.
 
 ## [What add-ons cost](https://hookwerk.ca/lead-system/#add-ons)
 
