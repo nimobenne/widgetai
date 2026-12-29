@@ -38,9 +38,9 @@ Pick one build and one monthly plan
 
 For our next lead page client $250
 
-Leads plan held at $99 a month for 12 months, with a 3-month minimum
+With the $99 a month Leads plan for at least 3 months, so $547 for the first 3 months. Then you can stop or switch to $49 a month
 
-Normal price from Setup is from $399 after that
+Normal price from Setup is from $399 for every client after
 
 Ready in 14 days or your setup fee back
 
@@ -64,7 +64,7 @@ Your Google Business Profile set up
 
 ### [Pay monthly](https://hookwerk.ca/lead-system/#pricing)
 
-Hosting included in both plans
+Hosting included in both plans. You pay for your own domain
 
 #### [Care](https://hookwerk.ca/lead-system/#pricing)
 
@@ -278,7 +278,9 @@ An add-on to any build. We add it to your quote after the free audit.
 ## [Questions](https://hookwerk.ca/lead-system/#faq)
 
 How much does it cost?
-A lead page is from $399, a small site from $599 and a full site from $999. Every build runs on a monthly plan: Care is $49 a month and Leads is $99 a month, hosting included. It is $250 for our next lead page client. That client has a 3-month minimum and the Leads plan held at $99 a month for 12 months. You get an exact quote after the free audit.
+A lead page is from $399, a small site from $599 and a full site from $999. Every build runs on a monthly plan: Care is $49 a month and Leads is $99 a month, hosting included. It is $250 for our next lead page client. It comes with the Leads plan at $99 a month for at least 3 months, so $547 for the first 3 months. After that you can stop or switch to Care at $49 a month. The $99 price is held for 12 months. You get an exact quote after the free audit.
+Do I need my own domain?
+Yes. Hosting is included in your monthly plan, your domain is not. You buy it in your own account and pay for it yourself, so it stays yours if you leave. We help you connect it. If you already have one, we use that.
 Will this work with my current website?
 Usually. We can add a short form or landing page for ad traffic, link to your existing booking page and track the hand-off, or catch the email or webhook your current form already sends.
 What if it isn't ready in time?
@@ -316,10 +318,6 @@ A small site is from $599 for up to 3 pages. A full site is from $999 for up to 
 ## [Shorts](https://hookwerk.ca/shorts/)
 
 Shorts are short vertical videos cut from long videos you already have. The pilot is 5 finished Shorts from $100 within 7 days, with captions, titles, descriptions and covers. You approve every one and get a free redo. Hookwerk does not film. Monthly posting to YouTube, Instagram and Facebook is quoted after the audit. TikTok drafts go to your TikTok inbox. You sign in on each platform yourself and never share a password.
-
-## [Website assistant](https://hookwerk.ca/lead-system/#assistant)
-
-The chat you are using is something Hookwerk can add to a client's website. It answers from that website only and lets visitors leave an email, which lands in the client's lead list. It does not take bookings or answer phone calls.
 
 ## [Work so far](https://hookwerk.ca/work/next-step-selection/)
 

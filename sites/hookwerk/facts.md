@@ -14,10 +14,6 @@ A small site is from $599 for up to 3 pages. A full site is from $999 for up to 
 
 Shorts are short vertical videos cut from long videos you already have. The pilot is 5 finished Shorts from $100 within 7 days, with captions, titles, descriptions and covers. You approve every one and get a free redo. Hookwerk does not film. Monthly posting to YouTube, Instagram and Facebook is quoted after the audit. TikTok drafts go to your TikTok inbox. You sign in on each platform yourself and never share a password.
 
-## [Website assistant](https://hookwerk.ca/lead-system/#assistant)
-
-The chat you are using is something Hookwerk can add to a client's website. It answers from that website only and lets visitors leave an email, which lands in the client's lead list. It does not take bookings or answer phone calls.
-
 ## [Work so far](https://hookwerk.ca/work/next-step-selection/)
 
 Clients are Next Step Selection, a volleyball recruiting service in Alberta, and Edwin Benne & Leadership in the Netherlands. MentalCore is Hookwerk's own channel, with 96 Shorts and 2.9M+ views. These are not a promise of results.
