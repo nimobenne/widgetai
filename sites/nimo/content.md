@@ -77,7 +77,7 @@ I answer the technical questions, make the quote and stay on the deal after deli
 
 ## [Where have you worked?](https://nimobenne.github.io/#jobs)
 
-HiveRadar, technical sales May 2026 to now
+HiveRadar, sales engineer May 2026 to now
 
 Baden Volleys, pro volleyball September 2025 to May 2026
 
@@ -95,7 +95,7 @@ I was born in the Netherlands and grew up in many countries. I got my computer s
 
 May 2026 to now
 
-### [Technical Sales Specialist](https://nimobenne.github.io/#experience)
+### [Sales Engineer](https://nimobenne.github.io/#experience)
 
 HiveRadar, Toronto
 
@@ -171,16 +171,6 @@ Ask for my resume
 
 ## [GitHub projects](https://github.com/nimobenne)
 
-### [VolleyMaps](https://github.com/nimobenne/volleymaps)
-
-Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
-
-Language: TypeScript · Updated: December 2026
-
-VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
-
-Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
-
 ### [WidgetAI](https://github.com/nimobenne/widgetai)
 
 Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
@@ -190,6 +180,16 @@ Language: TypeScript · Updated: December 2026
 A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · document search demo · product page
 
 Watch as video, 54 seconds, recorded on the live demo. All limits are reserved in Postgres before any model call, and every check fails closed. An answer passes when it has the expected facts and cites the right section.
+
+### [VolleyMaps](https://github.com/nimobenne/volleymaps)
+
+Map of pickup volleyball in Toronto: beach, grass and indoor games, City of Toronto drop-ins, RSVPs. Next.js + Neon + MapLibre.
+
+Language: TypeScript · Updated: December 2026
+
+VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
+
+Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
 
 ### [lead-agent](https://github.com/nimobenne/lead-agent)
 
