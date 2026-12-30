@@ -7,3 +7,8 @@ npm-debug.log*
 tsconfig.tsbuildinfo
 .vercel
 .cache/
+
+# local working notes
+/CLAUDE.md
+/AGENTS.md
+/.claude/
