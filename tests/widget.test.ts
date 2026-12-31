@@ -41,7 +41,7 @@ async function widget(handoff: boolean, answered = false, handoffStatus = 200, l
   const script = { src: 'http://localhost/widget.js', dataset: { site: 'widgetai', mode: 'inline', target: '#demo', lead } };
   runInNewContext(await readFile('public/widget.js', 'utf8'), {
     document: { currentScript: script, querySelector: () => target, createElement: make, createElementNS: (_ns: string, tag: string) => make(tag), createTextNode: (text: string) => Object.assign(make('text'), { textContent: text }) },
-    location: { href: 'http://localhost/demo' }, URL, CustomEvent,
+    location: { href: 'http://localhost/demo', hostname: 'www.client.example' }, URL, CustomEvent,
     crypto: { randomUUID: () => 'test-session' }, CSS: { supports: () => true },
     sessionStorage: { getItem: () => null, setItem() {} }, localStorage: { getItem: () => null },
     window: { addEventListener() {}, innerWidth: 375, matchMedia: () => ({ matches: true }) },
@@ -134,7 +134,7 @@ test('the Hookwerk link shows under the chat box only when the site config turns
   const links = async (hookwerkLink: boolean) => (await widget(false, true, 200, '', false, false, { hookwerkLink })).elements.filter(node => node.tagName === 'a');
   const on = (await links(true)).filter(node => node.textContent === 'Chat by Hookwerk');
   assert.equal(on.length, 1);
-  assert.equal(on[0].href, 'https://hookwerk.ca/?utm_source=widgetai&utm_medium=chat');
+  assert.equal(on[0].href, 'https://hookwerk.ca/?utm_source=client.example&utm_medium=footer');
   assert.equal(on[0].target, '_blank');
   assert.equal(on[0].rel, 'noopener noreferrer');
   assert.deepEqual((await links(false)).map(node => node.textContent), ['Built with WidgetAI']);

@@ -725,7 +725,8 @@
       // Takes the place of the WidgetAI credit, so the footer never carries two.
       const link = brand || document.createElement('a');
       if (!brand) footer.append(' · ', link);
-      link.href = 'https://hookwerk.ca/?utm_source=widgetai&utm_medium=chat';
+      // Tagged like the footer link on client sites, so hookwerk.ca lists the visit under this site's name.
+      link.href = `https://hookwerk.ca/?utm_source=${location.hostname.replace(/^www\./, '')}&utm_medium=footer`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'Chat by Hookwerk';
