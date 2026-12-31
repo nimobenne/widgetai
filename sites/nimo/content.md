@@ -33,13 +33,13 @@ A chat for any website that answers only from that site's own content. It answer
 
 Reads about a company, decides if it is a good fit and shows its proof. A person approves every draft.
 
+### [Logistics planner](https://nimobenne.github.io/#projects)
+
+Close an airport and it re-plans every flight, truck and boat. The AI explains the new plan. It all runs on one box, with no cloud AI.
+
 ### [Build-Readiness Dashboard](https://nimobenne.github.io/#projects)
 
 Counts how many products you can build from the parts on the shelf and names the part you run out of first. The public version runs on made-up data.
-
-### [Lead Automation Pipeline](https://nimobenne.github.io/#projects)
-
-Looks up a lead, checks the fit and drafts a message in their language. A bad fit stops early.
 
 ### [More projects](https://nimobenne.github.io/#projects)
 
@@ -48,6 +48,10 @@ Looks up a lead, checks the fit and drafts a message in their language. A bad fi
 ### [Clip Finder](https://nimobenne.github.io/#projects)
 
 Finds the best moments in a long video and turns them into tall clips with captions
+
+### [Lead Automation Pipeline](https://nimobenne.github.io/#projects)
+
+Looks up a lead, checks the fit and drafts a message in their language. A bad fit stops early
 
 ### [Autoclipper](https://nimobenne.github.io/#projects)
 
@@ -64,10 +68,6 @@ Answers questions about your documents and names the file it used. It runs witho
 ### [Technical Documentation System](https://nimobenne.github.io/#projects)
 
 One print-ready template for hardware service guides
-
-### [NewsDigest](https://nimobenne.github.io/#projects)
-
-Collects the day's news, removes repeats and writes a short summary
 
 ## [What do you sell?](https://nimobenne.github.io/#sell)
 
@@ -171,6 +171,74 @@ Ask for my resume
 
 ## [GitHub projects](https://github.com/nimobenne)
 
+### [Build-Readiness Dashboard for InvenTree](https://github.com/nimobenne/inventree-build-readiness)
+
+Build-readiness dashboard on top of InvenTree: how many kits can ship today, and which part is the bottleneck on the rest. Read-only by default.
+
+Language: Python · Updated: December 2026
+
+How many can we ship today, and what is stopping the rest? InvenTree knows every part and every stock level, but answering that one question still meant opening several BOMs and doing arithmetic by hand. This is a small Flask app that answers it on one screen. For each kit assembly it shows how many are buildable from same-day stock, how many more become buildable once a one-day transfer lands, and which single part is the bottleneck on the rest.
+
+### [AI-Run Satellite Cybersecurity Testbed on One Box](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: NASA cFS, OpenC3 COSMOS, Scapy, Zeek, Suricata, Wazuh, Open vSwitch, Grafana, Prometheus, Loki, local LLM (Qwen 3.6 35B), Python
+
+Updated: December 2026
+
+Status: Completed. Demoed live at BEST Defence 2026. You can't attack a real satellite to train or test a security team. A flatsat is a ground copy of a satellite's systems that you can attack safely. Most flatsats are custom lab setups that are hard to copy and move. This testbed runs on one field-deployable box with no cloud. It runs real NASA flight software and a real ground station.
+
+### [Lead Automation Pipeline](https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: Python, LangGraph, Claude API, Tavily search API, Apollo API, pytest
+
+Updated: December 2026
+
+Status: Built and used in real outreach. Stopped in July 2026, when access to the contact-data API ended. Outreach to companies in several countries meant the same research for every lead. Is the company a fit? Who should we contact? What is their email? What should the first message say, and in which language? Done by hand, that capped us at a few companies a day. A LangGraph pipeline. Each step does one job:
+
+18 tests, each with the outside APIs mocked.
+
+### [Logistics Planner: Re-planning Relief Cargo on One Box](https://github.com/nimobenne/portfolio/tree/main/logistics-planner)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: Python, Google OR-Tools CP-SAT, Ray, FastAPI, PostgreSQL with PostGIS, LiteLLM, vLLM, local LLMs (gpt-oss-120b and Qwen3.6 35B), Docker, Prometheus, Grafana
+
+Updated: December 2026
+
+When an airport closes, every plan that used it is wrong. Someone has to work out which cargo is now late, what can take another route and what can't be saved. This demo does that on one portable box with no cloud AI. " A planner builds a new schedule for the flights, trucks and boats. A local AI model explains what changed.
+
+### [Self-Hosted RAG Knowledgebase](https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: Ollama, Open WebUI, Docker Compose, Python, Qwen2.5 7B
+
+Updated: December 2026
+
+Status: Running on a self-hosted VM. Product facts and how-to notes were spread across many folders. To get an answer you had to know which file to open. The goal was to ask a question and get an answer that names its source. A bug in the first tool. Open WebUI would not search the knowledge collection automatically. It only worked when you attached files by hand to each message. I tried the documented workaround and a clean downgrade, and neither worked.
+
+### [Technical Documentation System](https://github.com/nimobenne/portfolio/tree/main/technical-documentation-system)
+
+Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
+
+Stack: HTML and CSS (print layout), ffmpeg, headless Chromium
+
+Updated: December 2026
+
+Status: In use as the standard format for a hardware team's service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide. The finished guides also feed the knowledge base as source documents.
+
+### [clip-finder](https://github.com/nimobenne/clip-finder)
+
+Finds the best moments in a long video and makes captioned vertical clips.
+
+Language: Python · Updated: December 2026
+
+Turn a talking video into captioned vertical clips. Files stay on disk. There are no accounts, uploads or posting features.
+
 ### [WidgetAI](https://github.com/nimobenne/widgetai)
 
 Embeddable AI site assistant: answers only from the site's own content, cites sources, hard-capped costs. Live on nimobenne.github.io.
@@ -179,7 +247,15 @@ Language: TypeScript · Updated: December 2026
 
 A small AI assistant that any website can add with one script tag. It answers visitor questions using only that site's own content, links to the section it used, and declines everything else. io (chat button, bottom right) · document search demo · product page
 
-Watch as video, 54 seconds, recorded on the live demo. All limits are reserved in Postgres before any model call, and every check fails closed. An answer passes when it has the expected facts and cites the right section.
+Watch as video, 54 seconds, recorded on the live demo. All limits are reserved in Postgres before any model call, and every check fails closed.
+
+### [lead-agent](https://github.com/nimobenne/lead-agent)
+
+AI agent that researches a company, judges fit and drafts a message for a person to approve.
+
+Language: Python · Updated: December 2026
+
+A command-line agent that checks whether a company could resell portable rugged computer kits. It reads local pages, checks past contact and gives a decision with source quotes. A fit gets a short draft in the contact's language. A person can approve, edit or reject it. There is no send function. All companies, pages and contacts are invented. com. This is a portfolio project, with no claims about real sales results. 12 and uv.
 
 ### [VolleyMaps](https://github.com/nimobenne/volleymaps)
 
@@ -190,74 +266,6 @@ Language: TypeScript · Updated: December 2026
 VolleyMaps helps people find pickup volleyball games around Toronto. Browse games on a map, check venue schedules, and RSVP. Open the live site
 
 Organizers can submit games and venues through the site. Approved listings appear on the map. City of Toronto adult drop-in volleyball schedules are synced from the city's open data catalogue. Open http://localhost:3000. Without DATABASEURL, the site uses built-in mock data. No secrets are needed to explore it locally.
-
-### [lead-agent](https://github.com/nimobenne/lead-agent)
-
-AI agent that researches a company, judges fit and drafts a message for a person to approve.
-
-Language: Python · Updated: December 2026
-
-A command-line agent that checks whether a company could resell portable rugged computer kits. It reads local pages, checks past contact and gives a decision with source quotes. A fit gets a short draft in the contact's language. A person can approve, edit or reject it. There is no send function. All companies, pages and contacts are invented. com. This is a portfolio project, with no claims about real sales results. 12 and uv. Run commands from the
-
-The demo needs no API key.
-
-### [AI-Run Satellite Cybersecurity Testbed on One Box](https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed)
-
-Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
-
-Stack: NASA cFS, OpenC3 COSMOS, Scapy, Zeek, Suricata, Wazuh, Open vSwitch, Grafana, Prometheus, Loki, local LLM (Qwen 3.6 35B), Python
-
-Updated: December 2026
-
-Status: Completed. Demoed live at BEST Defence 2026. You can't attack a real satellite to train or test a security team. A flatsat is a ground copy of a satellite's systems that you can attack safely. Most flatsats are custom lab setups that are hard to copy and move. This testbed runs on one field-deployable box with no cloud. It runs real NASA flight software and a real ground station. One AI picks and launches an attack, sensors try to catch it, and a second AI writes the incident note.
-
-### [Lead Automation Pipeline](https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline)
-
-Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
-
-Stack: Python, LangGraph, Claude API, Tavily search API, Apollo API, pytest
-
-Updated: December 2026
-
-Status: Built and used in real outreach. Stopped when the company removed access to the contact-data API in July 2026. Outreach to companies in several countries meant the same research for every lead. Is the company a fit? Who should we contact? What is their email? What should the first message say, and in which language? Done by hand, that capped us at a few companies a day. A LangGraph pipeline. Each step does one job:
-
-18 tests, each with the outside APIs mocked.
-
-### [Self-Hosted RAG Knowledgebase](https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase)
-
-Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
-
-Stack: Ollama, Open WebUI, Docker Compose, Python, Qwen2.5 7B
-
-Updated: December 2026
-
-Status: Running on a self-hosted VM. Product facts and internal workflows (quoting, invoicing, shipping) were spread across many folders. To get an answer you had to know which file to open. The goal was to ask a question and get an answer that names its source. A bug in the first tool. Open WebUI would not search the knowledge collection automatically. It only worked when you attached files by hand to each message. I tried the documented workaround and a clean downgrade, and neither worked.
-
-### [Technical Documentation System](https://github.com/nimobenne/portfolio/tree/main/technical-documentation-system)
-
-Write-ups of systems I built in technical sales: lead automation, a self-hosted RAG knowledge base, a documentation system and a satellite security testbed.
-
-Stack: HTML and CSS (print layout), ffmpeg, headless Chromium
-
-Updated: December 2026
-
-Status: The standard format for the company's hardware service guides. Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use. A reusable HTML template, not a one-off document. The template is now used for every new hardware service guide. The finished guides also feed the knowledge base as source documents.
-
-### [clip-finder](https://github.com/nimobenne/clip-finder)
-
-Finds the best moments in a long video and makes captioned vertical clips.
-
-Language: Python · Updated: December 2026
-
-Turn a talking video into captioned vertical clips. Files stay on disk. There are no accounts, uploads or posting features.
-
-### [Build-Readiness Dashboard for InvenTree](https://github.com/nimobenne/inventree-build-readiness)
-
-Build-readiness dashboard on top of InvenTree: how many kits can ship today, and which part is the bottleneck on the rest. Read-only by default.
-
-Language: Python · Updated: September 2026
-
-How many can we ship today, and what is stopping the rest? InvenTree knows every part and every stock level, but answering that one question still meant opening several BOMs and doing arithmetic by hand. This is a small Flask app that answers it on one screen. For each kit assembly it shows how many are buildable from same-day stock, how many more become buildable once a one-day transfer lands, and which single part is the bottleneck on the rest.
 
 
 ## [Projects in private repos](https://nimobenne.github.io/#projects)
