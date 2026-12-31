@@ -20,7 +20,7 @@ Clients are Next Step Selection, a volleyball recruiting service in Alberta, and
 
 ## [What add-ons cost](https://hookwerk.ca/lead-system/#add-ons)
 
-There are 12 add-ons, this chat is one of them. You get the price of each in your quote after the free audit.
+There are 13 add-ons, this chat is one of them. You get the price of each in your quote after the free audit.
 
 ## [Guarantee: what is promised and what is not](https://hookwerk.ca/lead-system/#faq)
 

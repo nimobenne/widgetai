@@ -4,28 +4,6 @@ Hookwerk turns that interest into customers you can see, answer and count, using
 
 Get my free auditSee what it costs
 
-## [What we set up](https://hookwerk.ca/lead-system/)
-
-
-
-### [A short path from ad to enquiry](https://hookwerk.ca/lead-system/)
-
-A short form or landing page for ad traffic, connected to the booking tool, inbox or CRM you already use
-
-### [An instant alert](https://hookwerk.ca/lead-system/)
-
-The owner or front desk gets an alert when an enquiry arrives
-
-### [One list with the source](https://hookwerk.ca/lead-system/)
-
-Every enquiry is recorded with the ad or page it came from when tracking allows
-
-### [A monthly report](https://hookwerk.ca/lead-system/)
-
-On the Leads plan you get one page with your leads, their sources and how fast you answered
-
-Example: the same 5 people, all on one list
-
 ## [What it costs](https://hookwerk.ca/lead-system/#pricing)
 
 Pick one build and one monthly plan
@@ -38,12 +16,9 @@ Pick one build and one monthly plan
 
 For our next lead page client $250
 
-
 With the $99 a month Leads plan for at least 3 months, so $547 for the first 3 months. Then you can stop or switch to $49 a month
 
-
 Normal price from Setup is from $399 for every client after
-
 
 Ready in 14 days or your setup fee back
 
@@ -53,15 +28,9 @@ Choose Lead page
 
 From $599
 
-
-
-
 Everything in the lead page
 
-
 A site of up to 3 pages
-
-
 
 Choose Small site
 
@@ -69,18 +38,11 @@ Choose Small site
 
 From $999
 
-
-
-
 Everything in the lead page
-
 
 A site of up to 6 pages
 
-
 Your Google Business Profile set up
-
-
 
 Choose Full site
 
@@ -92,21 +54,13 @@ Hosting included in both plans. You pay for your own domain
 
 $49 a month
 
-
 Keeps your page live and working
-
-
-
 
 Hosting
 
-
 Fixes when something we built breaks
 
-
 One small change a month
-
-
 
 Choose Care
 
@@ -114,32 +68,17 @@ Choose Care
 
 $99 a month
 
-
 Also follows up with your leads
-
-
-
 
 Everything in Care
 
-
 Up to 3 follow-up emails to leads you have not reached yet
-
 
 A weekly test lead
 
-
 A monthly report
 
-
-
 Choose Leads
-
-
-
-
-
-
 
 What the lead page includes
 
@@ -147,32 +86,17 @@ What the lead page includes
 
 One page for your traffic
 
-
 A short form that keeps partial leads
-
 
 An instant alert and an auto reply to the lead
 
-
 One lead list with the source of each lead
-
 
 One connection to a tool you already use
 
-
 Search basics
 
-
-
-
 The clock starts when we have your deposit, your logins and your answers. It covers the lead page setup and pauses while we wait on you.
-
-
-
-
-
-
-
 
 Get my free audit
 
@@ -203,7 +127,7 @@ Keep your Wix, Squarespace or WordPress site and add our short form
 
 Its leads land in the same list
 
-See all 12 add-ons
+See all 13 add-ons
 
 ### [Lead form ads into your list](https://hookwerk.ca/lead-system/#add-ons)
 
@@ -228,6 +152,10 @@ We bring your spreadsheet into the new list
 ### [Rush setup](https://hookwerk.ca/lead-system/#add-ons)
 
 Live in 5 business days when a campaign is about to start
+
+### [Page that knows who came back](https://hookwerk.ca/lead-system/#add-ons)
+
+Matches the ad they clicked and picks up where they left off when they return
 
 ### [Shorts](https://hookwerk.ca/lead-system/#add-ons)
 
@@ -345,6 +273,8 @@ How much does it cost?
 A lead page is from $399, a small site from $599 and a full site from $999. Every build runs on a monthly plan: Care is $49 a month and Leads is $99 a month, hosting included. It is $250 for our next lead page client. It comes with the Leads plan at $99 a month for at least 3 months, so $547 for the first 3 months. After that you can stop or switch to Care at $49 a month. The $99 price is held for 12 months. You get an exact quote after the free audit.
 Do I need my own domain?
 Yes. Hosting is included in your monthly plan, your domain is not. You buy it in your own account and pay for it yourself, so it stays yours if you leave. We help you connect it. If you already have one, we use that.
+Can I keep my page if I stop?
+Yes, you can buy it. A lead page is $199, a small site $299 and a full site $499, paid once. It's free after 12 paid months on a plan. Ask while your plan runs or within 30 days after it ends, with every invoice paid, and you get the page and its code within 14 days. Our form, alerts, lead list and hosting are not part of it. If you don't buy it, your page goes offline when the plan ends. You keep your domain, photos and leads either way.
 Will this work with my current website?
 Usually. We can add a short form or landing page for ad traffic, link to your existing booking page and track the hand-off, or catch the email or webhook your current form already sends.
 What if it isn't ready in time?
@@ -389,7 +319,7 @@ Clients are Next Step Selection, a volleyball recruiting service in Alberta, and
 
 ## [What add-ons cost](https://hookwerk.ca/lead-system/#add-ons)
 
-There are 12 add-ons, this chat is one of them. You get the price of each in your quote after the free audit.
+There are 13 add-ons, this chat is one of them. You get the price of each in your quote after the free audit.
 
 ## [Guarantee: what is promised and what is not](https://hookwerk.ca/lead-system/#faq)
 
