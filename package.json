@@ -17,7 +17,8 @@
     "site:sync": "tsx scripts/site-sync.ts",
     "docs:index": "tsx --env-file-if-exists=.env.local scripts/docs-index.ts",
     "eval": "tsx --env-file-if-exists=.env.local scripts/eval.ts",
-    "eval:docs": "tsx --env-file-if-exists=.env.local scripts/eval-docs.ts"
+    "eval:docs": "tsx --env-file-if-exists=.env.local scripts/eval-docs.ts",
+    "eval:wixqa": "tsx --env-file-if-exists=.env.local scripts/eval-wixqa.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.1",

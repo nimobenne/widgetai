@@ -117,6 +117,7 @@ A site with a `docs` setting in `site.json` is answered by search instead of its
 
 - `npm run eval` asks the 30 questions in `evals/site-questions.json` about the two snapshot sites.
 - `npm run eval:docs` checks whether search finds the right page for 50 questions about the InvenTree docs, in a local in-memory Postgres. Add `-- --answers` to score full answers too, including 5 questions the docs do not cover.
+- `npm run eval:wixqa` checks search on [WixQA](https://huggingface.co/datasets/Wix/WixQA) (MIT, Wix.com AI Research): 400 support questions over 6,221 help articles, each with a list of the articles that answer it. Keyword search needs no key. Add `-- --vector` to score the app's vector search too; it embeds the articles once, stops before spending if the estimate is over $0.20, and reads them from `.cache/` after that. These counts are not the paper's Context Recall, which an AI model grades.
 - An answer passes when it has the expected words and cites the right section. A question the content does not cover passes when it is refused. The word check is simple, so read the saved answers before trusting a small difference.
 - Results go to `evals/results/`. A run stops at $0.10. These runs use the API key directly and do not touch the live message counters or question log.
 
