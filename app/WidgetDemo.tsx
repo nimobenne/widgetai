@@ -12,7 +12,7 @@ export default function WidgetDemo({ site, label }: { site: string; label: strin
     script.dataset.mode = 'inline';
     script.dataset.target = '#widgetai-demo';
     script.dataset.theme = 'auto';
-    script.dataset.accent = '#8c442c';
+    script.dataset.accent = 'var(--accent)';
     host.append(script);
   }, [site]);
   return <div id="widgetai-demo" className="demo-mount" aria-label={label} />;
