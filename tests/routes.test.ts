@@ -153,7 +153,7 @@ test('config contract, same-host allowlist, refresh authentication and preflight
   const response = await config(new NextRequest(url, { headers }));
   assert.equal(response.status, 200);
   const body = await response.json();
-  assert.deepEqual(Object.keys(body).sort(), ['greeting', 'handoff', 'name', 'siteId', 'starters', 'widgetToken']);
+  assert.deepEqual(Object.keys(body).sort(), ['greeting', 'handoff', 'hookwerkLink', 'name', 'siteId', 'starters', 'widgetToken']);
   assert.equal(body.starters.length, 3);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal((await config(new NextRequest(url, { headers: { origin: 'https://chat-bot-widget-two.vercel.app' } }))).status, 403);

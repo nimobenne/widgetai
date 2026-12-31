@@ -22,6 +22,7 @@ const configSchema = z.object({
     monorepos: z.array(z.string()).optional()
   }).optional(),
   extraFiles: z.array(z.string().min(1)).optional(),
+  hookwerkLink: z.boolean().optional(),
   docs: z.object({
     repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/), ref: z.string().min(1), path: z.string().min(1),
     exclude: z.array(z.string()), baseUrl: url

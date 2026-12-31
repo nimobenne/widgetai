@@ -87,6 +87,8 @@ To add a site:
    }
    ```
 
+   `"hookwerkLink": true` puts a "Chat by Hookwerk" link under the chat box, in place of the WidgetAI credit. It is off unless set; set it only once the site owner has said yes.
+
    GitHub sync includes public, non-fork, non-archived repositories, excluding the configured names. A configured monorepo contributes one entry for each top-level directory with a `README.md`. Extra files are appended from the site's directory with their text preserved except phone numbers are scrubbed; missing files are skipped. The full snapshot is limited to 14,000 characters, with README excerpts shortened evenly when needed.
 
 2. Create a plain-text `content.md` snapshot, or run `npm run site:sync -- example`. Each section heading uses `[Title](https://example.com/#real-anchor)` so the assistant can cite it. The sync script fetches all configured source URLs, removes scripts/navigation and phone numbers, and extracts readable text with headings and existing IDs. Pages without section IDs link to the page URL. JavaScript-rendered content is not executed. All fetches must succeed before the snapshot is replaced.

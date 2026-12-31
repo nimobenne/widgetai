@@ -33,7 +33,7 @@ class Element {
   async submit() { await this.listeners.submit({ preventDefault() {} }); }
 }
 
-async function widget(handoff: boolean, answered = false, handoffStatus = 200, lead = '', smallTalk = false, limited = false) {
+async function widget(handoff: boolean, answered = false, handoffStatus = 200, lead = '', smallTalk = false, limited = false, configExtra: object = {}) {
   const elements: Element[] = [];
   const make = (tag: string) => { const element = new Element(tag); elements.push(element); return element; };
   const target = make('target');
@@ -47,7 +47,7 @@ async function widget(handoff: boolean, answered = false, handoffStatus = 200, l
     window: { addEventListener() {}, innerWidth: 375, matchMedia: () => ({ matches: true }) },
     fetch: async (url: string, options?: RequestInit) => {
       requests.push({ url, body: options?.body ? JSON.parse(String(options.body)) : null });
-      if (url.includes('/config')) return Response.json({ handoff, widgetToken: 'test-token', greeting: 'Hello', starters: [] });
+      if (url.includes('/config')) return Response.json({ handoff, widgetToken: 'test-token', greeting: 'Hello', starters: [], ...configExtra });
       if (lead && url.endsWith(lead)) return Response.json({ ok: true });
       if (url.endsWith('/handoff')) return Response.json({ ok: handoffStatus === 200, message: 'Delivery unavailable' }, { status: handoffStatus });
       if (limited) return Response.json({ message: 'Taking a break', limited: true }, { status: 429 });
@@ -128,4 +128,14 @@ test('at the message cap the contact form opens with the question in it', async 
 
 test('small talk does not open the contact form', async () => {
   assert.equal((await widget(true, false, 200, '', true)).form, undefined);
+});
+
+test('the Hookwerk link shows under the chat box only when the site config turns it on', async () => {
+  const links = async (hookwerkLink: boolean) => (await widget(false, true, 200, '', false, false, { hookwerkLink })).elements.filter(node => node.tagName === 'a');
+  const on = (await links(true)).filter(node => node.textContent === 'Chat by Hookwerk');
+  assert.equal(on.length, 1);
+  assert.equal(on[0].href, 'https://hookwerk.ca/?utm_source=widgetai&utm_medium=chat');
+  assert.equal(on[0].target, '_blank');
+  assert.equal(on[0].rel, 'noopener noreferrer');
+  assert.deepEqual((await links(false)).map(node => node.textContent), ['Built with WidgetAI']);
 });

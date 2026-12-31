@@ -9,5 +9,6 @@
   "contactUrl": "https://hookwerk.ca/contact/",
   "dailyCap": 100,
   "monthlyCap": 1000,
-  "extraFiles": ["facts.md"]
+  "extraFiles": ["facts.md"],
+  "hookwerkLink": true
 }

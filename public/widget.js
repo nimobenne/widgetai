@@ -314,7 +314,7 @@
     .counter { text-align: right; color: var(--wa-muted, var(--wa-default-muted)); font-size: 12px; height: 16px; }
     .counter.hidden { visibility: hidden; }
     .footer { text-align: center; color: var(--wa-muted, var(--wa-default-muted)); font-size: 12px; padding: 0 8px 2px; }
-    .footer a { color: inherit; }
+    .footer a { color: inherit; white-space: nowrap; }
     .leave { display: block; min-height: 32px; margin: 0 auto 6px; padding: 4px 8px; border: 0; background: transparent; color: var(--wa-link); font-size: 13px; font-weight: 600; text-decoration: underline; }
     .leave[hidden] { display: none; }
     .inline { width: min(100%, 420px); height: 560px; }
@@ -421,8 +421,9 @@
   footer.className = 'footer';
   footer.append('AI assistant · answers come from this site');
 
+  let brand;
   if (script.dataset.brand !== 'off') {
-    const brand = document.createElement('a');
+    brand = document.createElement('a');
     brand.href = apiBase;
     brand.textContent = 'Built with WidgetAI';
     footer.append(' · ', brand);
@@ -720,6 +721,15 @@
     config = await response.json();
     token = config.widgetToken;
     title.textContent = script.dataset.title || config.name || 'Ask about this site';
+    if (config.hookwerkLink) {
+      // Takes the place of the WidgetAI credit, so the footer never carries two.
+      const link = brand || document.createElement('a');
+      if (!brand) footer.append(' · ', link);
+      link.href = 'https://hookwerk.ca/?utm_source=widgetai&utm_medium=chat';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Chat by Hookwerk';
+    }
     if (!script.dataset.label && config.label) labelText.textContent = config.label;
     if (config.greeting) addBubble(config.greeting, 'assistant');
 

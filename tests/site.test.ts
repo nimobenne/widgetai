@@ -18,6 +18,10 @@ test('sites load snapshots and reject unknown IDs and path traversal', async () 
   assert.equal((await listSites()).length, 4);
 });
 
+test('only Hookwerk\'s own site shows the Hookwerk link', async () => {
+  assert.deepEqual((await listSites()).filter(site => site.hookwerkLink).map(site => site.siteId), ['hookwerk']);
+});
+
 test('sync extracts headings with real ancestor anchors, text and entities', async () => {
   const html = await readFile('tests/fixtures/site.html', 'utf8');
   const text = htmlToText(html, 'https://example.com/');

@@ -13,6 +13,8 @@ export interface SiteConfig {
   monthlyCap: number;
   github?: { user: string; exclude?: string[]; monorepos?: string[] };
   extraFiles?: string[];
+  /** Shows "Chat by Hookwerk" under the chat box. Off unless the site owner has said yes. */
+  hookwerkLink?: boolean;
   /** Set when the site is answered by document search instead of a snapshot. */
   docs?: { repo: string; ref: string; path: string; exclude: string[]; baseUrl: string };
 }
