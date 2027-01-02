@@ -1,6 +1,6 @@
 ## [What Hookwerk is](https://hookwerk.ca/about/)
 
-Hookwerk is based in Canada and works online with clients anywhere. It sets up and runs lead systems, Shorts and websites for businesses that already get clicks, followers or views. The email address is nimo@hookwerk.ca.
+Hookwerk is based in Canada and works online with clients anywhere. It builds and runs landing pages for ads and followers, edits and posts social media videos, and builds small websites. A landing page with its form, alerts and lead list is also called the lead system. The email address is nimo@hookwerk.ca.
 
 ## [Free audit](https://hookwerk.ca/#audit)
 
@@ -10,9 +10,9 @@ You send your website or social link. A real person follows it like a new custom
 
 A small site has up to 3 pages, a full site up to 6. Both include the lead system and run on the Care or Leads plan.
 
-## [Shorts](https://hookwerk.ca/shorts/)
+## [Social media: Shorts, Reels and TikToks](https://hookwerk.ca/shorts/)
 
-Shorts are short vertical videos cut from long videos you already have. The pilot is 5 finished Shorts from $100 within 7 days, with captions, titles, descriptions and covers. You approve every one and get a free redo. Hookwerk does not film. Monthly posting to YouTube, Instagram and Facebook is quoted after the audit. TikTok drafts go to your TikTok inbox. You sign in on each platform yourself and never share a password.
+Hookwerk does social media video editing and posting. It cuts Shorts, Reels and TikToks from long videos you already have. An AI clip finder suggests moments, a person picks and checks every video. The pilot is 5 finished videos from $100 within 7 days, with captions, titles, descriptions and covers. You approve every one and get a free redo. Hookwerk does not film and does not answer comments or messages. Monthly posting to YouTube, Instagram and Facebook is quoted after the audit. TikTok drafts go to your TikTok inbox. You sign in on each platform yourself and never share a password.
 
 ## [Work so far](https://hookwerk.ca/work/next-step-selection/)
 

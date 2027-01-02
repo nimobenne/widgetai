@@ -1,6 +1,6 @@
-## [Stop losing the interest you already have](https://hookwerk.ca/lead-system/)
+## [Landing pages for your ads and followers](https://hookwerk.ca/lead-system/)
 
-Hookwerk turns that interest into customers you can see, answer and count, using the tools you already have.
+We design and run the page people open from your ad or profile. Every request goes into one list with the ad or post it came from, when tracking allows. You keep the tools you already use.
 
 Get my free auditSee what it costs
 
@@ -157,10 +157,10 @@ Live in 5 business days when a campaign is about to start
 
 Matches the ad they clicked and picks up where they left off when they return
 
-### [Shorts](https://hookwerk.ca/lead-system/#add-ons)
+### [Social media](https://hookwerk.ca/lead-system/#add-ons)
 
-Five Shorts cut from your long videos to start, then monthly posting if you want it
-See Shorts
+Five short videos cut from your long ones to start, then monthly posting if you want it
+See social media
 
 Get my free audit
 
@@ -179,15 +179,6 @@ We connect the form or landing page, booking hand-off, alerts and tracking
 ### [We run it](https://hookwerk.ca/lead-system/)
 
 We host it and fix what breaks. On the Leads plan we also test it every week and send a monthly report
-
-## [A real example](https://hookwerk.ca/lead-system/)
-
-
-
-### [Next Step Selection](https://hookwerk.ca/lead-system/)
-
-The case study shows a two-field start saved after step one, a short intake, an email for every lead, a booking link and one private dashboard with leads, bookings and site stats.
-Read the case study
 
 ## [Works with what you already use](https://hookwerk.ca/lead-system/#tools)
 
@@ -231,7 +222,7 @@ Clear page titles and descriptions, fast pages, a sitemap and Google Search Cons
 
 ### [Answers AI assistants can quote](https://hookwerk.ca/lead-system/#visibility)
 
-Short, plain answers to the questions your customers ask, with structured data that tells Google, ChatGPT and other assistants who you are, what you do and where
+Short, plain answers to the questions your customers ask, on pages that Google and AI assistants can read. Nobody can promise they will name you
 
 ### [Your Google Business Profile](https://hookwerk.ca/lead-system/#visibility)
 
@@ -247,11 +238,11 @@ Your city and service area on every page and in your structured data, so people 
 
 The website assistant, an add-on
 
-Add a website assistant to your lead system. It is the same chat you see in the corner of this page, so ask it something.
+An AI chat for your website. It is the same one you see in the corner of this page, so ask it something.
 
 ### [It answers from your website](https://hookwerk.ca/lead-system/#assistant)
 
-Prices, services, hours and policies, with a link to the page the answer came from. Your own words, not guesses from the web
+Prices, services, hours and policies, with a link to the page the answer came from. It does not search the rest of the web
 
 ### [It catches the lead](https://hookwerk.ca/lead-system/#assistant)
 
@@ -265,7 +256,7 @@ A small button in the corner that opens only when someone taps it
 
 When your site does not cover a question it says so and asks for an email. It does not take bookings or answer calls
 
-An add-on to any build. We add it to your quote after the free audit.
+An add-on to any build, except for clinics. We add it to your quote after the free audit.
 
 ## [Questions](https://hookwerk.ca/lead-system/#faq)
 
@@ -274,11 +265,11 @@ A lead page is from $399, a small site from $599 and a full site from $999. Ever
 Do I need my own domain?
 Yes. Hosting is included in your monthly plan, your domain is not. You buy it in your own account and pay for it yourself, so it stays yours if you leave. We help you connect it. If you already have one, we use that.
 Can I keep my page if I stop?
-Yes, you can buy it. A lead page is $199, a small site $299 and a full site $499, paid once. It's free after 12 paid months on a plan. Ask while your plan runs or within 30 days after it ends, with every invoice paid, and you get the page and its code within 14 days. Our form, alerts, lead list and hosting are not part of it. If you don't buy it, your page goes offline when the plan ends. You keep your domain, photos and leads either way.
+Yes, you can buy it. A lead page is $199, a small site $299 and a full site $499, paid once. It's free after 12 paid months on a plan, counted per page. Ask while your plan runs or within 30 days after it ends, with every invoice paid, and you get the page and its code within 14 days. Our form, alerts, lead list and hosting are not part of it. If you don't buy it, your page goes offline when the plan ends. You keep your domain, photos and leads either way.
 Will this work with my current website?
 Usually. We can add a short form or landing page for ad traffic, link to your existing booking page and track the hand-off, or catch the email or webhook your current form already sends.
 What if it isn't ready in time?
-Ready in 14 days or your setup fee back. You get back the setup fee you paid, you don't owe the second half and we still finish the job. The clock starts when we have your deposit, your logins and your answers, and it pauses while we wait on you. Ready means your page, form, alert, auto reply, lead list and one connection all work with a test lead and are waiting for your OK. Extra connections and add-ons get their own date in your quote.
+Ready in 14 days or your setup fee back. You get back the setup fee you paid, you don't pay for plan days until it's live, you don't owe the second half and we still finish the job. The clock starts when we have your deposit, your logins and your answers, and it pauses while we wait on you. Ready means your page, form, alert, auto reply, lead list and one connection all work with a test lead and are waiting for your OK. Extra connections and add-ons get their own date in your quote.
 Do I have to switch CRMs or booking tools?
 No. Hookwerk works around the booking tool, inbox or CRM your business already uses.
 I don't run ads. Is this for me?
@@ -291,15 +282,15 @@ We record which ad or page each lead came from when the available links and trac
 Do you run the ads?
 No. We make sure the clicks you already buy get caught and we can work with whoever runs them.
 Will this help people find me on Google and ChatGPT?
-It helps. Every page we host gets clear titles, a sitemap, structured data and plain answers AI assistants can quote, and we set up Google Search Console. No one can promise rankings, so the monthly report on the Leads plan shows what changes.
+It helps. Every page we host gets clear titles, a sitemap and plain answers, and we set up Google Search Console. No one can promise a place in Google or in AI answers. The monthly report on the Leads plan shows your Google Search numbers.
 Do you also make videos?
-Yes, Shorts are an add-on. See Shorts for podcasts.
+Yes. We cut short videos from your long ones and can post them for you. They are an add-on.
 
 
 
 ## [What Hookwerk is](https://hookwerk.ca/about/)
 
-Hookwerk is based in Canada and works online with clients anywhere. It sets up and runs lead systems, Shorts and websites for businesses that already get clicks, followers or views. The email address is nimo@hookwerk.ca.
+Hookwerk is based in Canada and works online with clients anywhere. It builds and runs landing pages for ads and followers, edits and posts social media videos, and builds small websites. A landing page with its form, alerts and lead list is also called the lead system. The email address is nimo@hookwerk.ca.
 
 ## [Free audit](https://hookwerk.ca/#audit)
 
@@ -309,9 +300,9 @@ You send your website or social link. A real person follows it like a new custom
 
 A small site has up to 3 pages, a full site up to 6. Both include the lead system and run on the Care or Leads plan.
 
-## [Shorts](https://hookwerk.ca/shorts/)
+## [Social media: Shorts, Reels and TikToks](https://hookwerk.ca/shorts/)
 
-Shorts are short vertical videos cut from long videos you already have. The pilot is 5 finished Shorts from $100 within 7 days, with captions, titles, descriptions and covers. You approve every one and get a free redo. Hookwerk does not film. Monthly posting to YouTube, Instagram and Facebook is quoted after the audit. TikTok drafts go to your TikTok inbox. You sign in on each platform yourself and never share a password.
+Hookwerk does social media video editing and posting. It cuts Shorts, Reels and TikToks from long videos you already have. An AI clip finder suggests moments, a person picks and checks every video. The pilot is 5 finished videos from $100 within 7 days, with captions, titles, descriptions and covers. You approve every one and get a free redo. Hookwerk does not film and does not answer comments or messages. Monthly posting to YouTube, Instagram and Facebook is quoted after the audit. TikTok drafts go to your TikTok inbox. You sign in on each platform yourself and never share a password.
 
 ## [Work so far](https://hookwerk.ca/work/next-step-selection/)
 
